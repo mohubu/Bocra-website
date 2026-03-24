@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Settings | BOCRA Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/bocra-shell.css" />
+    <link rel="stylesheet" href="./src/dashboard.css" />
+    <link rel="stylesheet" href="./src/auth-forms.css" />
+    <script type="module" src="./src/account.js"></script>
+  </head>
+  <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <header class="bocra-dashboard-header" role="banner">
+      <div class="bocra-shell__contain bocra-dashboard-header__inner">
+        <a href="./dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="./assets/bocra-logo.svg" alt="" width="81" height="32" />
+        </a>
+        <div class="bocra-dashboard-header__actions">
+          <a href="./dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="./my-complaints.html" class="bocra-dashboard-header__link">My Complaints</a>
+          <a href="./complaints.html" class="bocra-dashboard-header__link">File Complaint</a>
+          <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocra-dashboard-main" id="main-content">
+      <div class="bocra-shell__contain">
+        <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:1rem;font-size:.8125rem;color:#525252">
+          <a href="./dashboard.html" style="color:var(--bocra-primary,#0073ae);text-decoration:none">Dashboard</a>
+          <span aria-hidden="true"> / </span> Account settings
+        </nav>
+
+        <h1 class="bocra-dashboard-title">Account settings</h1>
+        <p class="bocra-dashboard-lead" style="margin-bottom:2rem">Manage your profile, change your password, or delete your account.</p>
+
+        <!-- Profile section -->
+        <section class="account-section">
+          <h2 class="account-section__title">Profile</h2>
+          <div class="account-card">
+            <form id="profile-form">
+              <div class="account-field">
+                <label for="profile-name">Full name</label>
+                <input type="text" id="profile-name" placeholder="Your name" />
+              </div>
+              <div class="account-field">
+                <label for="profile-email">Email</label>
+                <input type="email" id="profile-email" disabled />
+                <span class="account-field__help">Email cannot be changed. Contact BOCRA support if needed.</span>
+              </div>
+              <div class="account-field">
+                <label for="profile-phone">Phone</label>
+                <input type="tel" id="profile-phone" placeholder="+267..." />
+              </div>
+              <div id="profile-msg" class="auth-success" hidden></div>
+              <button type="submit" class="account-btn account-btn--primary">Save changes</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Change password section -->
+        <section class="account-section">
+          <h2 class="account-section__title">Change password</h2>
+          <div class="account-card">
+            <form id="password-form">
+              <div class="account-field">
+                <label for="pw-current">Current password</label>
+                <input type="password" id="pw-current" autocomplete="current-password" required />
+              </div>
+              <div class="account-field">
+                <label for="pw-new">New password</label>
+                <input type="password" id="pw-new" autocomplete="new-password" required minlength="8" placeholder="Minimum 8 characters" />
+              </div>
+              <div class="account-field">
+                <label for="pw-confirm">Confirm new password</label>
+                <input type="password" id="pw-confirm" autocomplete="new-password" required />
+              </div>
+              <div id="password-error" class="auth-error" hidden></div>
+              <div id="password-success" class="auth-success" hidden></div>
+              <button type="submit" class="account-btn account-btn--primary">Update password</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Active sessions -->
+        <section class="account-section">
+          <h2 class="account-section__title">Active sessions</h2>
+          <div class="account-card">
+            <p style="font-size:.8125rem;color:#525252;margin:0 0 1rem">You are currently signed in. Sign out of all other sessions if you suspect unauthorized access.</p>
+            <button type="button" class="account-btn account-btn--secondary" id="btn-revoke-sessions">Sign out all other sessions</button>
+            <div id="sessions-msg" class="auth-success" hidden style="margin-top:.75rem"></div>
+          </div>
+        </section>
+
+        <!-- Danger zone -->
+        <section class="account-section account-section--danger">
+          <h2 class="account-section__title" style="color:#da1e28">Delete account</h2>
+          <div class="account-card" style="border-color:#da1e28">
+            <p style="font-size:.8125rem;color:#525252;margin:0 0 .75rem">
+              This action is permanent. All your data — complaints, applications, and profile — will be permanently deleted.
+            </p>
+            <button type="button" class="account-btn account-btn--danger" id="btn-delete-account">Delete my account</button>
+            <div id="delete-error" class="auth-error" hidden style="margin-top:.75rem"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bocra-dashboard-footer">
+      <div class="bocra-shell__contain bocra-dashboard-footer__inner">
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <nav aria-label="Dashboard footer">
+          <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
+          <a href="./dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

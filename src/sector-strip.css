@@ -1,0 +1,115 @@
+/* Sector cards — same horizontal shell as leadspace / page content */
+
+.bocra-sector-strip {
+  width: 100%;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.bocra-sector-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1055px) {
+  .bocra-sector-strip__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 671px) {
+  .bocra-sector-strip__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bocra-sector-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 18rem;
+  padding: 2rem 1.75rem 2.25rem;
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  box-sizing: border-box;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+a.bocra-sector-card:hover {
+  filter: brightness(1.06);
+}
+
+a.bocra-sector-card:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+.bocra-sector-card--internet {
+  background-color: rgba(255, 210, 4, 1);
+  --bocra-sector-cta-text: #b37500;
+}
+
+.bocra-sector-card--postal {
+  background: #c60751;
+  --bocra-sector-cta-text: #c60751;
+}
+
+.bocra-sector-card--broadcasting {
+  background: #0d5c2e;
+  --bocra-sector-cta-text: #0d5c2e;
+}
+
+.bocra-sector-card--telecom {
+  background: #0073ae;
+  --bocra-sector-cta-text: #0073ae;
+}
+
+.bocra-sector-card__title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  color: #ffffff;
+}
+
+.bocra-sector-card__body {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  flex: 1;
+}
+
+.bocra-sector-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0.5rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--bocra-sector-cta-text, #161616);
+  background: #ffffff;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+a.bocra-sector-card:hover .bocra-sector-card__cta,
+a.bocra-sector-card:focus .bocra-sector-card__cta {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+button.bocra-sector-card__cta:hover {
+  background: rgba(255, 255, 255, 0.92);
+}

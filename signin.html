@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in | BOCRA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/bocra-shell.css" />
+    <link rel="stylesheet" href="./src/signin.css" />
+    <link rel="modulepreload" href="./src/signin.js" />
+    <script type="module" src="./src/signin.js"></script>
+  </head>
+  <body class="bocra-signin-body">
+    <header aria-label="IBM" data-autoid="dds--masthead" class="cds--header">
+      <div class="bocra-shell__contain cds--header__inner">
+        <div class="bx--header__logo">
+          <a aria-label="IBM" data-autoid="dds--masthead-alt__l0-logo" href="/">
+            <img src="./assets/bocra-logo.svg" alt="BOCRA" width="81" height="32" />
+          </a>
+        </div>
+        <a class="bx--skip-to-content" href="#main-content" tabindex="0">Skip to main content</a>
+      </div>
+    </header>
+
+    <main class="bocra-signin" id="main-content">
+      <div class="bocra-shell__contain bocra-signin__inner">
+        <section class="bocra-signin__panel" aria-labelledby="signin-title">
+          <div class="bocra-signin__content">
+          <h1 id="signin-title" class="bocra-signin__title">Log in to BOCRA</h1>
+          <p class="bocra-signin__subtitle">
+            Don't have an account? <a href="#">Create one</a>
+          </p>
+
+          <form class="bocra-signin__form" action="#" method="post">
+            <div class="bocra-signin__field">
+              <label for="signin-email">Email or username</label>
+              <input id="signin-email" name="email" type="text" autocomplete="username" />
+            </div>
+            <button class="bocra-signin__submit" type="submit">
+              Continue
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+
+          <label class="bocra-signin__remember">
+            <input type="checkbox" name="remember" />
+            Remember me
+          </label>
+
+          <div class="bocra-signin__alt">
+            <p>Alternative login</p>
+            <button type="button" class="bocra-signin__google">
+              Continue with Google
+              <span aria-hidden="true">G</span>
+            </button>
+          </div>
+
+            <p class="bocra-signin__help">
+              Forgot account?
+              <a href="#">Contact BOCRA help desk</a>
+            </p>
+          </div>
+        </section>
+
+        <section class="bocra-signin__visual" aria-hidden="true">
+          <div class="bocra-visual bocra-visual--orb"></div>
+          <div class="bocra-visual bocra-visual--path"></div>
+          <div class="bocra-visual bocra-visual--diamond-lg"></div>
+          <div class="bocra-visual bocra-visual--diamond-sm"></div>
+          <div class="bocra-visual bocra-visual--node-a"></div>
+          <div class="bocra-visual bocra-visual--node-b"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bocra-signin-footer">
+      <nav aria-label="Footer">
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms of use</a>
+        <a href="#">Accessibility</a>
+      </nav>
+      <p>Powered by BOCRA security</p>
+    </footer>
+  </body>
+</html>

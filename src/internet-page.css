@@ -1,0 +1,329 @@
+.bocra-internet-page {
+  --internet-yellow: #ddb00b;
+  --internet-yellow-dark: #b37500;
+  --internet-yellow-soft: #fff7d6;
+  --internet-ink: #2f2200;
+  --internet-border: #e8d48a;
+  background-color: var(--cds-layer-background);
+}
+
+.bocra-internet-hero {
+  background: #fffef8;
+  background-image: url('/Internet.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom-width: 0;
+  border-bottom-color: rgba(0, 0, 0, 0);
+  border-bottom-style: none;
+  border-image: none;
+}
+
+.bocra-internet-hero > .bocra-shell__contain {
+  background: transparent;
+}
+
+.bocra-internet-hero__row {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1056px) {
+  .bocra-internet-hero__row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+    align-items: stretch;
+  }
+}
+
+.bocra-internet-hero__content {
+  padding: 4rem 1.25rem 3.5rem 0;
+}
+
+.bocra-internet-hero__media {
+  min-height: 360px;
+}
+
+@media (min-width: 1056px) {
+  .bocra-internet-hero__media {
+    min-height: 480px;
+  }
+}
+
+.bocra-internet-hero__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cds-layer-background);
+}
+
+.bocra-internet-hero__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--cds-layer-background);
+  max-width: 18ch;
+}
+
+.bocra-internet-hero__lead {
+  margin: 1.25rem 0 0;
+  max-width: 62ch;
+  color: var(--cds-layer-background);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.bocra-internet-hero__cta {
+  margin-top: 1.75rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.bocra-internet-hero__cta .bocra-internet-btn--primary {
+  background: #ffd204;
+  color: var(--internet-ink);
+  border: 1px solid #ffd204;
+}
+
+.bocra-internet-hero__cta .bocra-internet-btn--primary:hover {
+  background: #e6bd00;
+}
+
+.bocra-internet-hero__cta .bocra-internet-btn--ghost {
+  background: transparent;
+  color: #ffd204;
+  border: 1px solid #ffd204;
+}
+
+.bocra-internet-hero__cta .bocra-internet-btn--ghost:hover {
+  background: rgba(255, 210, 4, 0.16);
+}
+
+.bocra-internet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1rem;
+  border-radius: 0;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background 0.12s ease;
+}
+
+.bocra-internet-btn--primary {
+  color: #ffffff;
+  background: var(--internet-yellow-dark);
+}
+
+.bocra-internet-btn--primary:hover {
+  background: #8f5b00;
+}
+
+.bocra-internet-btn--ghost {
+  color: var(--internet-ink);
+  border: 1px solid #8f7000;
+}
+
+.bocra-internet-btn--ghost:hover {
+  background: rgba(143, 112, 0, 0.08);
+}
+
+.bocra-internet-section {
+  padding: 3.5rem 0;
+}
+
+.bocra-internet-section--tight {
+  padding-top: 2.5rem;
+}
+
+.bocra-internet-section__title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  font-weight: 300;
+  color: #1f1700;
+}
+
+.bocra-internet-section__intro {
+  margin: 0;
+  max-width: 68ch;
+  color: #4d3a08;
+  line-height: 1.65;
+}
+
+.bocra-internet-focus-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bocra-internet-focus-card {
+  background: #ffffff;
+  border-top: 4px solid var(--internet-yellow);
+  border: 1px solid var(--internet-border);
+  border-top-width: 4px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.bocra-internet-focus-card__media {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+  color: #8a3ffc;
+}
+
+.bocra-internet-focus-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #211700;
+}
+
+.bocra-internet-focus-card p {
+  margin: 0.75rem 0 1rem;
+  color: #4c3906;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.bocra-internet-focus-card a {
+  margin-top: auto;
+  color: #7a4f00;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bocra-internet-focus-card a:hover {
+  text-decoration: underline;
+}
+
+.bocra-internet-panels {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.bocra-internet-panel {
+  background: #fffef8;
+  border: 1px solid var(--internet-border);
+  padding: 1.25rem;
+}
+
+.bocra-internet-panel h3 {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: #231900;
+}
+
+.bocra-internet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bocra-internet-list li {
+  padding: 0.875rem 0;
+  border-bottom: 1px solid #f0e2af;
+  color: #4d3a08;
+  line-height: 1.5;
+}
+
+.bocra-internet-list li:last-child {
+  border-bottom: none;
+}
+
+.bocra-internet-list a {
+  color: #7a4f00;
+  text-decoration: none;
+}
+
+.bocra-internet-list a:hover {
+  text-decoration: underline;
+}
+
+.bocra-internet-accordion {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bocra-internet-article {
+  border: 1px solid var(--internet-border);
+  background: #ffffff;
+  padding: 1.25rem;
+}
+
+.bocra-internet-article h3 {
+  margin: 0 0 0.75rem;
+  color: #1f1700;
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+
+.bocra-internet-article p {
+  margin: 0 0 0.75rem;
+  color: #4d3a08;
+  line-height: 1.62;
+}
+
+.bocra-internet-article p:last-child {
+  margin-bottom: 0;
+}
+
+.bocra-internet-links {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.bocra-internet-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  border: 1px solid #d6b33f;
+  background: #fff8de;
+  padding: 0.4rem 0.75rem;
+  color: #5f4200;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.bocra-internet-links a:hover {
+  background: #f4e1a1;
+}
+
+@media (max-width: 1055px) {
+  .bocra-internet-focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bocra-internet-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 671px) {
+  .bocra-internet-hero__content,
+  .bocra-internet-section {
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .bocra-internet-focus-grid {
+    grid-template-columns: 1fr;
+  }
+}

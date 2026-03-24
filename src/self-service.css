@@ -1,0 +1,113 @@
+/* Self-service shortcuts — home page */
+
+.bocra-self-service {
+  width: 100%;
+  padding: 3.5rem 0 4rem;
+  background: var(--cds-layer-01, #f4f4f4);
+}
+
+.bocra-self-service__intro {
+  margin-bottom: 2rem;
+  max-width: 40rem;
+}
+
+.bocra-self-service__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.32px;
+  text-transform: uppercase;
+  color: var(--cds-text-secondary, #525252);
+  margin: 0 0 0.5rem;
+}
+
+.bocra-self-service__title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+  margin: 0;
+}
+
+.bocra-self-service__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1055px) {
+  .bocra-self-service__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 671px) {
+  .bocra-self-service__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bocra-self-service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 8.5rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  background: var(--cds-layer-02, #ffffff);
+  border: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.bocra-self-service-card:hover {
+  border-color: var(--cds-border-interactive, #0f62fe);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.bocra-self-service-card:focus {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+.bocra-self-service-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cds-text-primary, #161616);
+  margin: 0;
+  padding-right: 1.75rem;
+  position: relative;
+  width: 100%;
+}
+
+.bocra-self-service-card__title .bocra-carbon-icon-slot {
+  position: absolute;
+  right: 0;
+  top: 0.1rem;
+  color: var(--cds-link-primary, #0f62fe);
+}
+
+.bocra-self-service-card__title svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+.bocra-self-service-card__desc {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--cds-text-secondary, #525252);
+  margin: 0;
+  flex: 1;
+}

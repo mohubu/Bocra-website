@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Complaints | BOCRA Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/bocra-shell.css" />
+    <link rel="stylesheet" href="./src/dashboard.css" />
+    <link rel="stylesheet" href="./src/my-complaints.css" />
+    <script type="module" src="./src/my-complaints.js"></script>
+  </head>
+  <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <a href="#main-content" class="cds--assistive-text bocra-dashboard-skip">Skip to main content</a>
+
+    <header class="bocra-dashboard-header" role="banner">
+      <div class="bocra-shell__contain bocra-dashboard-header__inner">
+        <a href="./dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="./assets/bocra-logo.svg" alt="" width="81" height="32" />
+        </a>
+        <div class="bocra-dashboard-header__actions">
+          <a href="./dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="./complaints.html" class="bocra-dashboard-header__link">File Complaint</a>
+          <a href="./account.html" class="bocra-dashboard-header__link">Account</a>
+          <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocra-dashboard-main" id="main-content">
+      <div class="bocra-shell__contain">
+        <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="./dashboard.html">Dashboard</a> <span aria-hidden="true">/</span> My complaints
+        </nav>
+
+        <div class="bocra-dashboard-intro" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+          <div>
+            <h1 class="bocra-dashboard-title">My complaints</h1>
+            <p class="bocra-dashboard-lead">View and track all complaints you have submitted to BOCRA.</p>
+          </div>
+          <a href="./complaints.html" class="bocra-btn bocra-btn--primary" style="white-space:nowrap">
+            File new complaint <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Filters -->
+        <div class="mc-filters" id="mc-filters">
+          <div class="mc-filter">
+            <label for="mc-status">Status</label>
+            <select id="mc-status">
+              <option value="all">All statuses</option>
+              <option value="submitted">Submitted</option>
+              <option value="under_review">Under review</option>
+              <option value="investigation">Investigation</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <div class="mc-filter">
+            <label for="mc-search">Search</label>
+            <input type="text" id="mc-search" placeholder="Reference or subject..." />
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="mc-loading" id="mc-loading">Loading complaints...</div>
+
+        <!-- Empty state -->
+        <div class="mc-empty" id="mc-empty" hidden>
+          <p>You haven't filed any complaints yet.</p>
+          <a href="./complaints.html" class="bocra-btn bocra-btn--primary">File a complaint <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <!-- Complaints table -->
+        <div class="mc-table-wrap" id="mc-table-wrap" hidden>
+          <table class="mc-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Subject</th>
+                <th>Provider</th>
+                <th>Status</th>
+                <th>Date filed</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="mc-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mc-pagination" id="mc-pagination" hidden>
+          <button type="button" class="bocra-btn bocra-btn--ghost" id="mc-prev" disabled>&larr; Previous</button>
+          <span id="mc-page-info">Page 1</span>
+          <button type="button" class="bocra-btn bocra-btn--ghost" id="mc-next">Next &rarr;</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bocra-dashboard-footer">
+      <div class="bocra-shell__contain bocra-dashboard-footer__inner">
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <nav aria-label="Dashboard footer">
+          <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
+          <a href="./dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

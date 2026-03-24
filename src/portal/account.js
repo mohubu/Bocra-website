@@ -1,34 +1,16 @@
 import '@carbon/styles/css/styles.min.css';
+import { requireAuth, setupSignOutButton } from '../lib/auth.js';
+import { API } from '../lib/api.js';
+import { injectYear } from '../lib/utils.js';
 
-const API = 'http://localhost:3000';
 const SESSION_KEY = 'bocra_dashboard_session';
 
-async function checkAuth() {
-  try {
-    const res = await fetch(`${API}/api/auth/get-session`, { credentials: 'include' });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.user || null;
-  } catch { return null; }
-}
-
-function setupSignOut() {
-  document.getElementById('btn-sign-out')?.addEventListener('click', async () => {
-    try { await fetch(`${API}/api/auth/sign-out`, { method: 'POST', credentials: 'include' }); } catch {}
-    sessionStorage.removeItem(SESSION_KEY);
-    window.location.href = './signin.html';
-  });
-}
-
 document.addEventListener('DOMContentLoaded', async () => {
-  const user = await checkAuth();
-  if (!user) {
-    window.location.href = './signin.html?next=account.html';
-    return;
-  }
+  injectYear();
+  const user = await requireAuth();
+  if (!user) return;
 
-  document.querySelectorAll('[data-bocra-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
-  setupSignOut();
+  setupSignOutButton();
 
   // Populate profile
   document.getElementById('profile-name').value = user.name || '';
@@ -54,7 +36,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (!res.ok) throw new Error('Failed to update profile.');
 
-      // Update session storage
       try {
         const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || '{}');
         session.displayName = name;
@@ -144,7 +125,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
 
       sessionStorage.removeItem(SESSION_KEY);
-      window.location.href = './signin.html';
+      window.location.href = '/auth/signin.html';
     } catch (err) {
       const errorEl = document.getElementById('delete-error');
       errorEl.textContent = err.message;

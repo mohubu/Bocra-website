@@ -1,14 +1,14 @@
 import '@carbon/styles/css/styles.min.css';
+import { API } from '../lib/api.js';
 
-const API = 'http://localhost:3000';
 const SESSION_KEY = 'bocra_dashboard_session';
 
 function nextPathFromQuery() {
   const params = new URLSearchParams(window.location.search);
   const next = params.get('next');
-  if (!next || next.includes('://') || next.startsWith('//')) return './dashboard.html';
-  if (next.endsWith('.html')) return next.startsWith('./') ? next : `./${next.replace(/^\//, '')}`;
-  return './dashboard.html';
+  if (!next || next.includes('://') || next.startsWith('//')) return '/portal/dashboard.html';
+  if (next.endsWith('.html')) return `/portal/${next.replace(/^\.?\//, '')}`;
+  return '/portal/dashboard.html';
 }
 
 function showError(msg) {

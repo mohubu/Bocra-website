@@ -1,6 +1,6 @@
 import '@carbon/styles/css/styles.min.css';
+import { API } from '../lib/api.js';
 
-const API = 'http://localhost:3000';
 const SESSION_KEY = 'bocra_dashboard_session';
 
 function showError(msg) {
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload)); } catch {}
 
-      window.location.href = './dashboard.html';
+      window.location.href = '/portal/dashboard.html';
     } catch (err) {
       showError(err.message);
       btn.disabled = false;

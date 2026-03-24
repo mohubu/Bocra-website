@@ -1,6 +1,8 @@
 import '@carbon/styles/css/styles.min.css';
+import { requireAuth, setupSignOutButton } from '../lib/auth.js';
+import { API } from '../lib/api.js';
+import { injectYear } from '../lib/utils.js';
 
-const API = 'http://localhost:3000';
 const SESSION_KEY = 'bocra_dashboard_session';
 
 const ACTIONS = [
@@ -8,42 +10,42 @@ const ACTIONS = [
     id: 'complaints',
     title: 'My Complaints',
     desc: 'View and track your submitted complaints.',
-    href: './my-complaints.html',
+    href: '/portal/my-complaints.html',
     countKey: 'complaints',
   },
   {
     id: 'file-complaint',
     title: 'File a Complaint',
     desc: 'Submit a new complaint to BOCRA.',
-    href: './complaints.html',
+    href: '/portal/complaints.html',
     countKey: null,
   },
   {
     id: 'track',
     title: 'Track Complaint',
     desc: 'Track any complaint by reference number.',
-    href: './track-complaint.html',
+    href: '/portal/track-complaint.html',
     countKey: null,
   },
   {
     id: 'licences',
     title: 'Licences',
     desc: 'Active licences and renewals due.',
-    href: './ict-licensing-frameworks.html',
+    href: '/ict-licensing-frameworks.html',
     countKey: 'licences',
   },
   {
     id: 'applications',
     title: 'Applications',
     desc: 'Draft and submitted licence applications.',
-    href: './dashboard.html',
+    href: '/portal/dashboard.html',
     countKey: 'applications',
   },
   {
     id: 'type-approval',
     title: 'Type Approval',
     desc: 'Equipment approvals in progress.',
-    href: './dashboard.html',
+    href: '/portal/dashboard.html',
     countKey: 'typeApproval',
   },
   {
@@ -57,14 +59,14 @@ const ACTIONS = [
     id: 'payments',
     title: 'Payments & Invoices',
     desc: 'Outstanding fees and receipts.',
-    href: './dashboard.html',
+    href: '/portal/dashboard.html',
     countKey: 'payments',
   },
   {
     id: 'messages',
     title: 'Messages',
     desc: 'Notices and updates from BOCRA.',
-    href: './dashboard.html',
+    href: '/portal/dashboard.html',
     countKey: 'messages',
   },
 ];
@@ -84,15 +86,11 @@ function displayNameFromEmail(email) {
 }
 
 function formatWhen(iso) {
-  if (!iso) return '—';
+  if (!iso) return '\u2014';
   try {
     const d = new Date(iso);
     return isNaN(d.getTime()) ? iso : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
   } catch { return iso; }
-}
-
-function redirectToSignIn() {
-  window.location.href = './signin.html?next=dashboard.html';
 }
 
 async function fetchComplaintCount() {
@@ -118,7 +116,7 @@ function renderDashboard(session, counts) {
   const elType = document.getElementById('dashboard-user-type');
   const elLogin = document.getElementById('dashboard-user-last-login');
   if (elName) elName.textContent = name;
-  if (elEmail) elEmail.textContent = email || '—';
+  if (elEmail) elEmail.textContent = email || '\u2014';
   if (elType) elType.textContent = session.accountType || 'Individual';
   if (elLogin) elLogin.textContent = formatWhen(session.signedInAt);
 
@@ -149,34 +147,15 @@ function renderDashboard(session, counts) {
   }).join('');
 }
 
-function setupSignOut() {
-  const btn = document.getElementById('dashboard-sign-out');
-  if (!btn) return;
-  btn.addEventListener('click', async () => {
-    try { await fetch(`${API}/api/auth/sign-out`, { method: 'POST', credentials: 'include' }); } catch {}
-    sessionStorage.removeItem(SESSION_KEY);
-    window.location.href = './signin.html';
-  });
-}
-
-function setFooterYear() {
-  document.querySelectorAll('[data-bocra-year]').forEach(el => {
-    el.textContent = String(new Date().getFullYear());
-  });
-}
-
 document.addEventListener('DOMContentLoaded', async () => {
-  const session = readSession();
-  if (!session || !session.email) {
-    redirectToSignIn();
-    return;
-  }
+  injectYear();
+  const user = await requireAuth();
+  if (!user) return;
+  setupSignOutButton('#dashboard-sign-out');
 
-  // Fetch real complaint count from API
+  const session = readSession();
   const complaintCount = await fetchComplaintCount();
   const counts = { complaints: complaintCount, licences: 0, applications: 0, typeApproval: 0, domains: 0, payments: 0, messages: 0 };
 
-  renderDashboard(session, counts);
-  setupSignOut();
-  setFooterYear();
+  renderDashboard(session || { email: user.email, displayName: user.name }, counts);
 });

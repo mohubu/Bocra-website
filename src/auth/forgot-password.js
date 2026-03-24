@@ -1,6 +1,5 @@
 import '@carbon/styles/css/styles.min.css';
-
-const API = 'http://localhost:3000';
+import { API } from '../lib/api.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('forgot-form');
@@ -30,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email,
-          redirectTo: `${window.location.origin}/reset-password.html`,
+          redirectTo: `${window.location.origin}/auth/reset-password.html`,
         }),
       });
     } catch {

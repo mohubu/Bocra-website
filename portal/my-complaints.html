@@ -7,23 +7,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./src/bocra-shell.css" />
-    <link rel="stylesheet" href="./src/dashboard.css" />
-    <link rel="stylesheet" href="./src/my-complaints.css" />
-    <script type="module" src="./src/my-complaints.js"></script>
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/portal/dashboard.css" />
+    <link rel="stylesheet" href="../src/styles/portal/my-complaints.css" />
+    <script type="module" src="../src/portal/my-complaints.js"></script>
   </head>
   <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
     <a href="#main-content" class="cds--assistive-text bocra-dashboard-skip">Skip to main content</a>
 
     <header class="bocra-dashboard-header" role="banner">
       <div class="bocra-shell__contain bocra-dashboard-header__inner">
-        <a href="./dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
-          <img src="./assets/bocra-logo.svg" alt="" width="81" height="32" />
+        <a href="/portal/dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="/assets/bocra-logo.svg" alt="" width="81" height="32" />
         </a>
         <div class="bocra-dashboard-header__actions">
-          <a href="./dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
-          <a href="./complaints.html" class="bocra-dashboard-header__link">File Complaint</a>
-          <a href="./account.html" class="bocra-dashboard-header__link">Account</a>
+          <a href="/portal/dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="/portal/complaints.html" class="bocra-dashboard-header__link">File Complaint</a>
+          <a href="/portal/account.html" class="bocra-dashboard-header__link">Account</a>
           <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
         </div>
       </div>
@@ -32,7 +32,7 @@
     <main class="bocra-dashboard-main" id="main-content">
       <div class="bocra-shell__contain">
         <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb">
-          <a href="./dashboard.html">Dashboard</a> <span aria-hidden="true">/</span> My complaints
+          <a href="/portal/dashboard.html">Dashboard</a> <span aria-hidden="true">/</span> My complaints
         </nav>
 
         <div class="bocra-dashboard-intro" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
@@ -40,7 +40,7 @@
             <h1 class="bocra-dashboard-title">My complaints</h1>
             <p class="bocra-dashboard-lead">View and track all complaints you have submitted to BOCRA.</p>
           </div>
-          <a href="./complaints.html" class="bocra-btn bocra-btn--primary" style="white-space:nowrap">
+          <a href="/portal/complaints.html" class="bocra-btn bocra-btn--primary" style="white-space:nowrap">
             File new complaint <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -70,7 +70,7 @@
         <!-- Empty state -->
         <div class="mc-empty" id="mc-empty" hidden>
           <p>You haven't filed any complaints yet.</p>
-          <a href="./complaints.html" class="bocra-btn bocra-btn--primary">File a complaint <span aria-hidden="true">&rarr;</span></a>
+          <a href="/portal/complaints.html" class="bocra-btn bocra-btn--primary">File a complaint <span aria-hidden="true">&rarr;</span></a>
         </div>
 
         <!-- Complaints table -->
@@ -104,7 +104,7 @@
         <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
         <nav aria-label="Dashboard footer">
           <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
-          <a href="./dashboard.html">Dashboard</a>
+          <a href="/portal/dashboard.html">Dashboard</a>
         </nav>
       </div>
     </footer>

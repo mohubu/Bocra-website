@@ -1,6 +1,5 @@
 import '@carbon/styles/css/styles.min.css';
-
-const API = 'http://localhost:3000';
+import { API } from '../lib/api.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
@@ -58,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Success — hide the form entirely, show confirmation
       form.hidden = true;
       successEl.innerHTML =
-        'Your password has been reset successfully. <a href="./signin.html">Sign in with your new password</a>';
+        'Your password has been reset successfully. <a href="/auth/signin.html">Sign in with your new password</a>';
       successEl.hidden = false;
     } catch (err) {
       errorEl.textContent = err.message;

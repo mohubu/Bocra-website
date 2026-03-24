@@ -7,13 +7,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./src/bocra-shell.css" />
-    <link rel="stylesheet" href="./src/leadspace-expanded.css" />
-    <link rel="stylesheet" href="./src/sector-strip.css" />
-    <link rel="stylesheet" href="./src/self-service.css" />
-    <link rel="stylesheet" href="./src/internet-page.css" />
-    <link rel="modulepreload" href="./src/shell.js" />
-    <script type="module" src="./src/shell.js"></script>
+    <link rel="stylesheet" href="./src/styles/shell.css" />
+    <link rel="stylesheet" href="./src/styles/home/leadspace.css" />
+    <link rel="stylesheet" href="./src/styles/home/sectors.css" />
+    <link rel="stylesheet" href="./src/styles/home/self-service.css" />
+    <link rel="stylesheet" href="./src/styles/pages/internet.css" />
+    <link rel="modulepreload" href="./src/home/shell.js" />
+    <script type="module" src="./src/home/shell.js"></script>
   </head>
   <body class="bocra-site" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
     <a href="#main-content" class="cds--assistive-text" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0">Skip to main content</a>
@@ -73,7 +73,7 @@
           <a class="cds--header__action" href="/ict-licensing-frameworks.html#doc-keyword" aria-label="Search documents">
             <span class="bocra-carbon-icon-slot" data-carbon-icon="Search" data-carbon-size="20" aria-hidden="true"></span>
           </a>
-          <a class="cds--btn--primary signin" href="/signin.html">Sign in</a>
+          <a class="cds--btn--primary signin" href="/auth/signin.html">Sign in</a>
         </div>
       </div>
     </header>
@@ -88,7 +88,7 @@
           <div class="cds--mega-menu__content" id="mm-content"></div>
           <div class="cds--mega-menu__aside">
             <div class="cds--mega-menu__aside-title">Quick actions</div>
-            <a class="cds--mega-menu__action" href="/signin.html"> Online Portal <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
+            <a class="cds--mega-menu__action" href="/auth/signin.html"> Online Portal <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
             <a class="cds--mega-menu__action" href="https://www.bocra.org.bw/"> Type Approval <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
             <a class="cds--mega-menu__action" href="https://www.bocra.org.bw/"> Licence Verification <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
             <a class="cds--mega-menu__action" href="https://nic.bw/"> Register a Domain <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
@@ -286,7 +286,7 @@
           </div>
           <div class="cds--footer__col">
             <h4>Services</h4>
-            <a href="/signin.html">Apply for a Licence</a>
+            <a href="/auth/signin.html">Apply for a Licence</a>
             <a href="https://www.bocra.org.bw/">File a Complaint</a>
             <a href="https://www.bocra.org.bw/">Track Application</a>
             <a href="https://www.bocra.org.bw/">Verify a Licence</a>
@@ -313,7 +313,7 @@
           </div>
           <div class="cds--footer__col">
             <h4>Digital Services</h4>
-            <a href="/signin.html">BOCRA Portal Login</a>
+            <a href="/auth/signin.html">BOCRA Portal Login</a>
             <a href="https://www.bocra.org.bw/">QoS Monitoring</a>
             <a href="https://www.bocra.org.bw/">Cybersecurity Alerts</a>
             <a href="https://nic.bw/">Domain Registry</a>

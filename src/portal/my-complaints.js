@@ -1,6 +1,7 @@
 import '@carbon/styles/css/styles.min.css';
-
-const API = 'http://localhost:3000';
+import { requireAuth, setupSignOutButton } from '../lib/auth.js';
+import { API } from '../lib/api.js';
+import { formatDate, injectYear } from '../lib/utils.js';
 
 const STATUS_LABELS = {
   submitted: 'Submitted',
@@ -23,24 +24,6 @@ const STATUS_COLORS = {
 let currentPage = 1;
 const LIMIT = 10;
 let totalPages = 1;
-
-function formatDate(ts) {
-  if (!ts) return '—';
-  const d = new Date(typeof ts === 'number' ? ts * 1000 : ts);
-  if (isNaN(d.getTime())) return String(ts);
-  return d.toLocaleDateString(undefined, { dateStyle: 'medium' });
-}
-
-async function checkAuth() {
-  try {
-    const res = await fetch(`${API}/api/auth/get-session`, { credentials: 'include' });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.user || null;
-  } catch {
-    return null;
-  }
-}
 
 async function loadComplaints() {
   const loading = document.getElementById('mc-loading');
@@ -94,14 +77,13 @@ async function loadComplaints() {
           <td><span class="mc-status-badge" style="background:${statusColor}">${statusLabel}</span></td>
           <td>${formatDate(c.createdAt)}</td>
           <td>
-            <a href="./track-complaint.html?ref=${encodeURIComponent(c.referenceNumber)}" class="mc-view-link">Track &rarr;</a>
+            <a href="/portal/track-complaint.html?ref=${encodeURIComponent(c.referenceNumber)}" class="mc-view-link">Track &rarr;</a>
           </td>
         </tr>`;
     }).join('');
 
     tableWrap.hidden = false;
 
-    // Pagination
     if (totalPages > 1) {
       pagination.hidden = false;
       document.getElementById('mc-page-info').textContent = `Page ${currentPage} of ${totalPages}`;
@@ -115,27 +97,13 @@ async function loadComplaints() {
   }
 }
 
-function setupSignOut() {
-  const btn = document.getElementById('btn-sign-out');
-  if (!btn) return;
-  btn.addEventListener('click', async () => {
-    try { await fetch(`${API}/api/auth/sign-out`, { method: 'POST', credentials: 'include' }); } catch {}
-    sessionStorage.removeItem('bocra_dashboard_session');
-    window.location.href = './signin.html';
-  });
-}
-
 document.addEventListener('DOMContentLoaded', async () => {
-  const user = await checkAuth();
-  if (!user) {
-    window.location.href = './signin.html?next=my-complaints.html';
-    return;
-  }
+  injectYear();
+  const user = await requireAuth();
+  if (!user) return;
 
-  document.querySelectorAll('[data-bocra-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
-  setupSignOut();
+  setupSignOutButton();
 
-  // Filters
   document.getElementById('mc-status')?.addEventListener('change', () => { currentPage = 1; loadComplaints(); });
   let searchTimeout;
   document.getElementById('mc-search')?.addEventListener('input', () => {
@@ -143,7 +111,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     searchTimeout = setTimeout(() => { currentPage = 1; loadComplaints(); }, 400);
   });
 
-  // Pagination
   document.getElementById('mc-prev')?.addEventListener('click', () => { if (currentPage > 1) { currentPage--; loadComplaints(); } });
   document.getElementById('mc-next')?.addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; loadComplaints(); } });
 

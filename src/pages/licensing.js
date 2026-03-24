@@ -1,8 +1,8 @@
 import '@carbon/styles/css/styles.min.css';
 // Shell + page CSS: see <link> tags in ict-licensing-frameworks.html
-import { mountCarbonIcons } from './carbon-icons.jsx';
-import './mega-menu.js';
-import { mountLicensingFaq } from './faq-licensing.js';
+import { mountCarbonIcons } from '../home/icons.jsx';
+import '../home/mega-menu.js';
+import { mountLicensingFaq } from './faq.js';
 
 const DOCS_BASE = 'https://www.bocra.org.bw/sites/default/files/documents';
 

@@ -7,10 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./src/bocra-shell.css" />
-    <link rel="stylesheet" href="./src/ict-licensing.css" />
-    <link rel="modulepreload" href="./src/licensing-page.js" />
-    <script type="module" src="./src/licensing-page.js"></script>
+    <link rel="stylesheet" href="./src/styles/shell.css" />
+    <link rel="stylesheet" href="./src/styles/pages/licensing.css" />
+    <link rel="modulepreload" href="./src/pages/licensing.js" />
+    <script type="module" src="./src/pages/licensing.js"></script>
   </head>
   <body class="bocra-site" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
     <a href="#main-content" class="cds--assistive-text" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0">Skip to main content</a>
@@ -85,7 +85,7 @@
           <div class="cds--mega-menu__content" id="mm-content"></div>
           <div class="cds--mega-menu__aside">
             <div class="cds--mega-menu__aside-title">Quick actions</div>
-            <a class="cds--mega-menu__action" href="/signin.html"> Online Portal <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
+            <a class="cds--mega-menu__action" href="/auth/signin.html"> Online Portal <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
             <a class="cds--mega-menu__action" href="https://www.bocra.org.bw/"> Type Approval <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
             <a class="cds--mega-menu__action" href="https://www.bocra.org.bw/"> Licence Verification <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
             <a class="cds--mega-menu__action" href="https://nic.bw/"> Register a Domain <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
@@ -204,12 +204,12 @@
             <a href="https://www.bocra.org.bw/">bocra.org.bw</a>.
           </p>
           <div class="bocra-license-chips">
-            <a class="bocra-license-chip" href="/signin.html">Aircraft Radio Licence</a>
-            <a class="bocra-license-chip" href="/signin.html">Amateur Radio License</a>
-            <a class="bocra-license-chip" href="/signin.html">Broadcasting Licence</a>
-            <a class="bocra-license-chip" href="/signin.html">Cellular Licence</a>
-            <a class="bocra-license-chip" href="/signin.html">Type Approval Licence</a>
-            <a class="bocra-license-chip" href="/signin.html">VANS Licence</a>
+            <a class="bocra-license-chip" href="/auth/signin.html">Aircraft Radio Licence</a>
+            <a class="bocra-license-chip" href="/auth/signin.html">Amateur Radio License</a>
+            <a class="bocra-license-chip" href="/auth/signin.html">Broadcasting Licence</a>
+            <a class="bocra-license-chip" href="/auth/signin.html">Cellular Licence</a>
+            <a class="bocra-license-chip" href="/auth/signin.html">Type Approval Licence</a>
+            <a class="bocra-license-chip" href="/auth/signin.html">VANS Licence</a>
           </div>
         </section>
 
@@ -254,7 +254,7 @@
           </div>
           <div class="cds--footer__col">
             <h4>Services</h4>
-            <a href="/signin.html">Apply for a Licence</a>
+            <a href="/auth/signin.html">Apply for a Licence</a>
             <a href="https://www.bocra.org.bw/">File a Complaint</a>
             <a href="https://www.bocra.org.bw/">Track Application</a>
             <a href="https://www.bocra.org.bw/">Verify a Licence</a>
@@ -281,7 +281,7 @@
           </div>
           <div class="cds--footer__col">
             <h4>Digital Services</h4>
-            <a href="/signin.html">BOCRA Portal Login</a>
+            <a href="/auth/signin.html">BOCRA Portal Login</a>
             <a href="https://www.bocra.org.bw/">QoS Monitoring</a>
             <a href="https://www.bocra.org.bw/">Cybersecurity Alerts</a>
             <a href="https://nic.bw/">Domain Registry</a>

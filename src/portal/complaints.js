@@ -1,6 +1,8 @@
 import '@carbon/styles/css/styles.min.css';
+import { requireAuth, setupSignOutButton } from '../lib/auth.js';
+import { API } from '../lib/api.js';
+import { injectYear } from '../lib/utils.js';
 
-const API = 'http://localhost:3000';
 let currentStep = 1;
 
 function showStep(n) {
@@ -46,17 +48,6 @@ function populateReview() {
   document.getElementById('review-relief').textContent = val('reliefSought') || '(none)';
 }
 
-async function checkAuth() {
-  try {
-    const res = await fetch(`${API}/api/auth/get-session`, { credentials: 'include' });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.user || null;
-  } catch {
-    return null;
-  }
-}
-
 async function submitComplaint() {
   const btn = document.getElementById('btn-submit');
   btn.disabled = true;
@@ -85,12 +76,11 @@ async function submitComplaint() {
     const data = await res.json();
     const ref = data.referenceNumber || data.complaint?.referenceNumber || '';
 
-    // Show success
     const successEl = document.getElementById('form-success');
     successEl.innerHTML = `
       <strong>Complaint submitted successfully!</strong><br/>
       Your reference number is <strong>${ref}</strong>. Save this — you can use it to
-      <a href="./track-complaint.html?ref=${encodeURIComponent(ref)}">track your complaint status</a>.
+      <a href="/portal/track-complaint.html?ref=${encodeURIComponent(ref)}">track your complaint status</a>.
     `;
     successEl.hidden = false;
     document.getElementById('form-error').hidden = true;
@@ -100,35 +90,18 @@ async function submitComplaint() {
   } catch (e) {
     showError(e.message);
     btn.disabled = false;
-    btn.textContent = 'Submit complaint →';
+    btn.textContent = 'Submit complaint \u2192';
   }
-}
-
-function setupSignOut() {
-  const btn = document.getElementById('btn-sign-out');
-  if (!btn) return;
-  btn.addEventListener('click', async () => {
-    try { await fetch(`${API}/api/auth/sign-out`, { method: 'POST', credentials: 'include' }); } catch {}
-    sessionStorage.removeItem('bocra_dashboard_session');
-    window.location.href = './signin.html';
-  });
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Auth check
-  const user = await checkAuth();
-  if (!user) {
-    window.location.href = `./signin.html?next=complaints.html`;
-    return;
-  }
+  injectYear();
+  const user = await requireAuth();
+  if (!user) return;
 
-  // Footer year
-  document.querySelectorAll('[data-bocra-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
-
-  setupSignOut();
+  setupSignOutButton();
   showStep(1);
 
-  // Step 1 → 2
   document.getElementById('btn-next-1')?.addEventListener('click', () => {
     hideAlerts();
     if (!val('serviceProvider')) return showError('Please select a service provider.');
@@ -136,7 +109,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     showStep(2);
   });
 
-  // Step 2 → 3
   document.getElementById('btn-next-2')?.addEventListener('click', () => {
     hideAlerts();
     if (!val('subject')) return showError('Please enter a subject for your complaint.');
@@ -145,11 +117,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     showStep(3);
   });
 
-  // Back buttons
   document.getElementById('btn-back-2')?.addEventListener('click', () => { hideAlerts(); showStep(1); });
   document.getElementById('btn-back-3')?.addEventListener('click', () => { hideAlerts(); showStep(2); });
 
-  // Submit
   document.getElementById('complaint-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     submitComplaint();

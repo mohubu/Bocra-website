@@ -7,17 +7,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./src/bocra-shell.css" />
-    <link rel="stylesheet" href="./src/signin.css" />
-    <link rel="stylesheet" href="./src/auth-forms.css" />
-    <script type="module" src="./src/signup.js"></script>
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/auth/signin.css" />
+    <link rel="stylesheet" href="../src/styles/auth/forms.css" />
+    <script type="module" src="../src/auth/signup.js"></script>
   </head>
   <body class="bocra-signin-body">
     <header aria-label="BOCRA" class="cds--header">
       <div class="bocra-shell__contain cds--header__inner">
         <div class="bx--header__logo">
           <a aria-label="BOCRA" href="/">
-            <img src="./assets/bocra-logo.svg" alt="BOCRA" width="81" height="32" />
+            <img src="/assets/bocra-logo.svg" alt="BOCRA" width="81" height="32" />
           </a>
         </div>
       </div>
@@ -29,7 +29,7 @@
           <div class="bocra-signin__content">
             <h1 id="signup-title" class="bocra-signin__title">Create a BOCRA account</h1>
             <p class="bocra-signin__subtitle">
-              Already have an account? <a href="./signin.html">Sign in</a>
+              Already have an account? <a href="/auth/signin.html">Sign in</a>
             </p>
 
             <form class="bocra-signin__form" id="signup-form" novalidate>

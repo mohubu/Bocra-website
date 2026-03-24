@@ -1,6 +1,7 @@
 import '@carbon/styles/css/styles.min.css';
-
-const API = 'http://localhost:3000';
+import { requireAuth, setupSignOutButton } from '../lib/auth.js';
+import { API } from '../lib/api.js';
+import { formatDate, formatDateTime, injectYear } from '../lib/utils.js';
 
 const STATUS_LABELS = {
   submitted: 'Submitted',
@@ -19,20 +20,6 @@ const STATUS_COLORS = {
   closed: '#6f6f6f',
   rejected: '#da1e28',
 };
-
-function formatDate(ts) {
-  if (!ts) return '—';
-  const d = new Date(typeof ts === 'number' ? ts * 1000 : ts);
-  if (isNaN(d.getTime())) return String(ts);
-  return d.toLocaleDateString(undefined, { dateStyle: 'medium' });
-}
-
-function formatDateTime(ts) {
-  if (!ts) return '—';
-  const d = new Date(typeof ts === 'number' ? ts * 1000 : ts);
-  if (isNaN(d.getTime())) return String(ts);
-  return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-}
 
 function showError(msg) {
   const el = document.getElementById('track-error');
@@ -64,7 +51,6 @@ async function trackComplaint(ref) {
     statusEl.textContent = STATUS_LABELS[data.status] || data.status;
     statusEl.style.background = STATUS_COLORS[data.status] || '#525252';
 
-    // Timeline
     const timeline = document.getElementById('result-timeline');
     const updates = data.updates || [];
     if (updates.length === 0) {
@@ -88,57 +74,12 @@ async function trackComplaint(ref) {
   }
 }
 
-async function checkAuthAndUpdateNav() {
-  try {
-    const res = await fetch(`${API}/api/auth/get-session`, { credentials: 'include' });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (!data?.user) return;
+document.addEventListener('DOMContentLoaded', async () => {
+  injectYear();
+  const user = await requireAuth();
+  if (!user) return;
 
-    // User is authenticated — swap to dashboard nav
-    const brand = document.getElementById('header-brand');
-    if (brand) brand.href = './dashboard.html';
-
-    const breadcrumbNav = document.querySelector('.bocra-breadcrumb-nav');
-    if (breadcrumbNav) {
-      const homeLink = breadcrumbNav.querySelector('a');
-      if (homeLink) {
-        homeLink.href = './dashboard.html';
-        homeLink.textContent = 'Dashboard';
-      }
-    }
-
-    const actions = document.getElementById('header-actions');
-    if (actions) {
-      actions.innerHTML = `
-        <a href="./dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
-        <a href="./my-complaints.html" class="bocra-dashboard-header__link">My Complaints</a>
-        <a href="./account.html" class="bocra-dashboard-header__link">Account</a>
-        <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
-      `;
-      document.getElementById('btn-sign-out')?.addEventListener('click', async () => {
-        await fetch(`${API}/api/auth/sign-out`, { method: 'POST', credentials: 'include' });
-        window.location.href = './index.html';
-      });
-    }
-
-    const footerNav = document.getElementById('footer-nav');
-    if (footerNav) {
-      footerNav.innerHTML = `
-        <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
-        <a href="./dashboard.html">Dashboard</a>
-      `;
-    }
-  } catch {
-    // Not authenticated — keep public nav
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('[data-bocra-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
-
-  // Check auth state and update nav accordingly
-  checkAuthAndUpdateNav();
+  setupSignOutButton();
 
   // Check URL param
   const params = new URLSearchParams(window.location.search);

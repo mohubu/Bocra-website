@@ -1,0 +1,153 @@
+/* Full-width promo banner below regulated sectors (home) */
+
+.bocra-home-banner {
+  width: 100%;
+  padding: 0 0 4rem;
+}
+
+.bocra-home-banner .bocra-shell__contain {
+  height: 177px;
+}
+
+.bocra-home-banner .banner-wrapper {
+  height: 100%;
+  display: grid;
+  /* First column sized for 16×9 banner art (2880×1620) */
+  grid-template-columns: minmax(14rem, min(48vw, 28rem)) minmax(0, 1fr) auto;
+  gap: 0;
+  align-items: stretch;
+  max-width: 100%;
+  background: var(--bocra-primary-subtle, #e4f2f9);
+  color: var(--bocra-navy, #0a1f44);
+  border-radius: 2px;
+  overflow: hidden;
+  border: none;
+  box-shadow: none;
+}
+
+.bocra-home-banner .banner-image {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  background: unset;
+}
+
+.bocra-home-banner .banner-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+}
+
+.bocra-home-banner .banner-content {
+  padding: 2rem 1.75rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.bocra-home-banner .banner-content__eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.32px;
+  text-transform: uppercase;
+  color: var(--bocra-primary, #0073ae);
+}
+
+.bocra-home-banner .banner-content h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--bocra-navy, #0a1f44);
+  max-width: 42rem;
+}
+
+.bocra-home-banner .banner-cta {
+  padding: 2rem 2rem 2rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bocra-home-banner .banner-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #ffffff;
+  background: var(--bocra-primary, #0073ae);
+  border-radius: 2px;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.bocra-home-banner .banner-cta a:hover {
+  background: var(--bocra-primary-hover, #005c8c);
+  box-shadow: 0 2px 10px rgba(0, 115, 174, 0.28);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--bocra-primary) 35%, transparent);
+}
+
+.bocra-home-banner .banner-cta a:focus {
+  outline: 2px solid var(--bocra-primary-active, #004a72);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1055px) {
+  .bocra-home-banner .banner-wrapper {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .bocra-home-banner .banner-image {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    max-height: min(72vh, 32rem);
+  }
+
+  .bocra-home-banner .banner-content {
+    padding: 1.75rem 1.5rem 1rem;
+  }
+
+  .bocra-home-banner .banner-cta {
+    padding: 0 1.5rem 1.75rem;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 671px) {
+  .bocra-home-banner .banner-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .bocra-home-banner .banner-image {
+    aspect-ratio: 16 / 9;
+    max-height: min(65vh, 26rem);
+  }
+
+  .bocra-home-banner .banner-content {
+    padding: 1.5rem 1.25rem 0.5rem;
+  }
+
+  .bocra-home-banner .banner-cta {
+    padding: 0 1.25rem 1.5rem;
+  }
+
+  .bocra-home-banner .banner-cta a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

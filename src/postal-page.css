@@ -1,0 +1,61 @@
+/* Postal sector theme (shared layout: sector-page.css). */
+
+.bocra-postal-page {
+  --bocra-sector-primary: #c60751;
+  --bocra-sector-primary-hover: #a50645;
+  --bocra-sector-ink: #3d051c;
+}
+
+.cmp-leadspace__wrapper.bocra-postal-hero {
+  width: 100%;
+  border-bottom: 1px solid var(--bocra-sector-border, #e0e0e0);
+}
+
+.bocra-postal-hero__container {
+  position: relative;
+  min-height: clamp(20rem, 48vw, 34rem);
+  overflow: hidden;
+}
+
+.bocra-postal-hero__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bocra-postal-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.bocra-postal-hero__overlay {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(20rem, 48vw, 34rem);
+  display: flex;
+  align-items: center;
+  background: transparent;
+}
+
+.bocra-postal-hero__content {
+  padding-top: 2.75rem;
+  padding-bottom: 3.25rem;
+}
+
+.bocra-postal-hero__heading {
+  color: var(--bocra-sector-ink);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4vw, 3.75rem);
+}
+
+.bocra-postal-hero #postal-leadspace-subheading {
+  color: #ffffff;
+}
+
+.bocra-postal-page .bocra-leadspace__btn-tertiary {
+  background: #ffffff;
+}

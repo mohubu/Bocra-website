@@ -3,7 +3,6 @@ import '@carbon/styles/css/styles.min.css';
 // fetch CSS in parallel with JS (faster first paint than CSS-only-via-imports).
 import { mountCarbonIcons } from './icons.jsx';
 import './mega-menu.js';
-import './newsfeed.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   mountCarbonIcons(document.body);

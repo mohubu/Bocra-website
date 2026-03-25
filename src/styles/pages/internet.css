@@ -1,5 +1,5 @@
 .bocra-internet-page {
-  --internet-yellow: #ddb00b;
+  --internet-yellow: #ffd204;
   --internet-yellow-dark: #b37500;
   --internet-yellow-soft: #fff7d6;
   --internet-ink: #2f2200;
@@ -83,9 +83,9 @@
 }
 
 .bocra-internet-hero__cta .bocra-internet-btn--primary {
-  background: #ffd204;
+  background: var(--internet-yellow);
   color: var(--internet-ink);
-  border: 1px solid #ffd204;
+  border: 1px solid var(--internet-yellow);
 }
 
 .bocra-internet-hero__cta .bocra-internet-btn--primary:hover {
@@ -94,8 +94,8 @@
 
 .bocra-internet-hero__cta .bocra-internet-btn--ghost {
   background: transparent;
-  color: #ffd204;
-  border: 1px solid #ffd204;
+  color: var(--internet-yellow);
+  border: 1px solid var(--internet-yellow);
 }
 
 .bocra-internet-hero__cta .bocra-internet-btn--ghost:hover {

@@ -7,6 +7,9 @@
   --bocra-primary: #0073ae;
   --bocra-primary-hover: #005c8c;
   --bocra-primary-active: #004a72;
+  /* Light surfaces derived from primary (banners, callouts) */
+  --bocra-primary-subtle: color-mix(in srgb, var(--bocra-primary) 18%, white);
+  --bocra-primary-subtle-deep: color-mix(in srgb, var(--bocra-primary) 28%, white);
   /* Align with Carbon max breakpoint / grid */
   --bocra-content-max-width: 1584px;
   --bocra-content-inline-padding: 1rem;
@@ -48,8 +51,8 @@ body.bocra-site,
 }
 
 .bocra-shell__contain.cds--header__inner {
-  padding-left: 0;
-  padding-right: 0;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 *,

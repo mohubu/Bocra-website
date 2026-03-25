@@ -11,9 +11,14 @@
     <link rel="stylesheet" href="./src/styles/shell.css" />
     <link rel="stylesheet" href="./src/styles/home/leadspace.css" />
     <link rel="stylesheet" href="./src/styles/home/sectors.css" />
+    <link rel="stylesheet" href="./src/bocra-home-banner.css" />
     <link rel="stylesheet" href="./src/styles/home/self-service.css" />
+    <link rel="stylesheet" href="./src/telecom-stats.css" />
+    <link rel="stylesheet" href="./src/complaints-process.css" />
     <link rel="modulepreload" href="./src/home/shell.js" />
     <script type="module" src="./src/home/shell.js"></script>
+    <script type="module" src="./src/hero-industry-rotate.js"></script>
+    <script type="module" src="./src/telecom-stats.js"></script>
   </head>
   <body class="bocra-site" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
     <a href="#main-content" class="cds--assistive-text" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0">Skip to main content</a>
@@ -110,8 +115,11 @@
                 <div class="leadspace-expanded__navigation leadspace-expanded__navigation--tags" aria-hidden="true"></div>
                 <div id="mbox-heading">
                   <h1 class="leadspace-expanded__heading expressive-heading-05" id="leadspaceSimpleTitle">
-                    <span class="enhanced-title text-color-blue-60">Connecting Botswana</span>
-                    to a trusted digital future
+                    <span
+                      id="bocraHeroRotating"
+                      class="enhanced-title text-color-blue-60 bocra-hero-industry-rotate"
+                      >Communications oversight</span>
+                    for Botswana's public good
                   </h1>
                 </div>
               </div>
@@ -161,113 +169,221 @@
       <section class="cds--grid theme-white bocra-latest-news" aria-labelledby="bocra-latest-news-heading">
         <div class="bocra-shell__contain">
           <div class="bocra-latest-news__inner">
-            <div class="leadspace-newsfeed leadspace-newsfeed--section">
-              <h2 id="bocra-latest-news-heading" class="leadspace-newsfeed__heading">Latest</h2>
-              <ul class="leadspace-newsfeed__list">
-                <li class="newsfeed__item" data-news-page="0">
-                  <p>Q4 telecoms statistics published — subscriber and tariff data now available.</p>
-                  <a class="newsfeed__item-footer" href="https://www.bocra.org.bw/">
-                    Read more
-                    <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="20" aria-hidden="true"></span>
-                  </a>
-                </li>
-                <li class="newsfeed__item" data-news-page="0">
-                  <p>Public consultation opens on draft broadband policy — comments invited from industry and citizens.</p>
-                  <a class="newsfeed__item-footer" href="https://www.bocra.org.bw/">
-                    Submit response
-                    <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="20" aria-hidden="true"></span>
-                  </a>
-                </li>
-                <li class="newsfeed__item" data-news-page="1">
-                  <p>Type approval: updated guidelines for equipment marketed in Botswana.</p>
-                  <a class="newsfeed__item-footer" href="https://www.bocra.org.bw/">
-                    View guidelines
-                    <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="20" aria-hidden="true"></span>
-                  </a>
-                </li>
-                <li class="newsfeed__item" data-news-page="1">
-                  <p>Consumer advisory: know your rights for mobile and internet services.</p>
-                  <a class="newsfeed__item-footer" href="https://www.bocra.org.bw/">
-                    Consumer hub
-                    <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="20" aria-hidden="true"></span>
-                  </a>
-                </li>
-                <li class="newsfeed__item" data-news-page="2">
-                  <p>.bw domain registry: registrar updates and policy notices.</p>
-                  <a class="newsfeed__item-footer" href="https://nic.bw/">
-                    Registry
-                    <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="20" aria-hidden="true"></span>
-                  </a>
-                </li>
-                <li class="newsfeed__item" data-news-page="2">
-                  <p>Spectrum planning: national radio frequency plan consultation materials.</p>
-                  <a class="newsfeed__item-footer" href="https://www.bocra.org.bw/">
-                    Documents
-                    <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="20" aria-hidden="true"></span>
-                  </a>
-                </li>
-                <li class="newsfeed__item" data-news-page="3">
-                  <p>Annual report: BOCRA performance and sector highlights.</p>
-                  <a class="newsfeed__item-footer" href="https://www.bocra.org.bw/">
-                    Download
-                    <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="20" aria-hidden="true"></span>
-                  </a>
-                </li>
-                <li class="newsfeed__item" data-news-page="3">
-                  <p>Careers: vacancies and procurement opportunities at BOCRA.</p>
-                  <a class="newsfeed__item-footer" href="https://www.bocra.org.bw/">
-                    Open roles
-                    <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="20" aria-hidden="true"></span>
-                  </a>
-                </li>
-              </ul>
-              <div class="newsfeed__pagination-container" role="navigation" aria-label="News pages">
-                <button type="button" class="active" data-page="0">1</button>
-                <button type="button" data-page="1">2</button>
-                <button type="button" data-page="2">3</button>
-                <button type="button" data-page="3">4</button>
+            <div class="leadspace-newsfeed leadspace-newsfeed--tiles">
+              <h2 id="bocra-latest-news-heading" class="bocra-tile-group__heading expressive-heading-02">Latest news</h2>
+              <div class="ibmcom-tile-group" role="list">
+                <article class="ibmcom-tile bocra-tile" role="listitem">
+                  <div class="ibmcom-tile__outer">
+                    <div class="ibmcom-tile__wrapper">
+                      <div class="ibmcom-tile__image">
+                        <img
+                          class="ibmcom-tile__image-el"
+                          src="./assets/Q4%20news.png"
+                          alt=""
+                          width="320"
+                          height="320"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="ibmcom-tile__content">
+                        <span class="ibmcom-tile__label">News</span>
+                        <div class="ibmcom-tile__text">
+                          <p class="ibmcom-tile__text-inner">Q4 telecoms statistics published — subscriber and tariff data now available.</p>
+                        </div>
+                        <a
+                          class="cds--link cds--link--lg cds--link-with-icon cds--link-with-icon--inline-icon ibmcom-tile__action ibmcom-tile__action--external"
+                          href="https://www.bocra.org.bw/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Q4 telecoms statistics — read more (opens in new tab)"
+                        >
+                          <span class="cds--assistive-text">Read more</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+                            <path
+                              d="M26,28H6a2.0027,2.0027,0,0,1-2-2V6A2.0027,2.0027,0,0,1,6,4H16V6H6V26H26V16h2V26A2.0027,2.0027,0,0,1,26,28Z"
+                            ></path>
+                            <path d="M20 2L20 4 26.586 4 18 12.586 19.414 14 28 5.414 28 12 30 12 30 2 20 2z"></path>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="ibmcom-tile bocra-tile" role="listitem">
+                  <div class="ibmcom-tile__outer">
+                    <div class="ibmcom-tile__wrapper">
+                      <div class="ibmcom-tile__image">
+                        <img
+                          class="ibmcom-tile__image-el ibmcom-tile__image-el--pos-1"
+                          src="./assets/news%202.jpg"
+                          alt=""
+                          width="320"
+                          height="320"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="ibmcom-tile__content">
+                        <span class="ibmcom-tile__label">Policy</span>
+                        <div class="ibmcom-tile__text">
+                          <p class="ibmcom-tile__text-inner">
+                            Public consultation opens on draft broadband policy — comments invited from industry and citizens.
+                          </p>
+                        </div>
+                        <a
+                          class="cds--link cds--link--lg cds--link-with-icon cds--link-with-icon--inline-icon ibmcom-tile__action"
+                          href="https://www.bocra.org.bw/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Broadband policy consultation — submit response (opens in new tab)"
+                        >
+                          <span class="cds--assistive-text">Submit response</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="ibmcom-tile bocra-tile" role="listitem">
+                  <div class="ibmcom-tile__outer">
+                    <div class="ibmcom-tile__wrapper">
+                      <div class="ibmcom-tile__image">
+                        <img
+                          class="ibmcom-tile__image-el ibmcom-tile__image-el--pos-2"
+                          src="./assets/news%203.png"
+                          alt=""
+                          width="320"
+                          height="320"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="ibmcom-tile__content">
+                        <span class="ibmcom-tile__label">Guidance</span>
+                        <div class="ibmcom-tile__text">
+                          <p class="ibmcom-tile__text-inner">Type approval: updated guidelines for equipment marketed in Botswana.</p>
+                        </div>
+                        <a
+                          class="cds--link cds--link--lg cds--link-with-icon cds--link-with-icon--inline-icon ibmcom-tile__action"
+                          href="https://www.bocra.org.bw/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Type approval guidelines — view (opens in new tab)"
+                        >
+                          <span class="cds--assistive-text">View guidelines</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="ibmcom-tile bocra-tile" role="listitem">
+                  <div class="ibmcom-tile__outer">
+                    <div class="ibmcom-tile__wrapper">
+                      <div class="ibmcom-tile__image">
+                        <img
+                          class="ibmcom-tile__image-el ibmcom-tile__image-el--pos-3"
+                          src="./assets/news4.png"
+                          alt=""
+                          width="320"
+                          height="320"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div class="ibmcom-tile__content">
+                        <span class="ibmcom-tile__label">Consumer</span>
+                        <div class="ibmcom-tile__text">
+                          <p class="ibmcom-tile__text-inner">Consumer advisory: know your rights for mobile and internet services.</p>
+                        </div>
+                        <a
+                          class="cds--link cds--link--lg cds--link-with-icon cds--link-with-icon--inline-icon ibmcom-tile__action"
+                          href="https://www.bocra.org.bw/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Consumer advisory — consumer hub (opens in new tab)"
+                        >
+                          <span class="cds--assistive-text">Consumer hub</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" focusable="false" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="bocra-sector-strip" aria-labelledby="bocra-sector-strip-heading">
+      <section class="bocra-sector-strip" id="sectors" aria-labelledby="bocra-sector-strip-heading">
         <div class="bocra-shell__contain">
-          <h2 id="bocra-sector-strip-heading" class="cds--visually-hidden" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0">
-            Regulated sectors
-          </h2>
+          <header class="bocra-sector-strip__intro">
+            <h2 id="bocra-sector-strip-heading" class="bocra-sector-strip__heading bocra-tile-group__heading expressive-heading-02">
+              Regulated sectors
+            </h2>
+          </header>
           <div class="bocra-sector-strip__grid" role="list">
           <a class="bocra-sector-card bocra-sector-card--internet" href="/internet.html" role="listitem">
             <h3 class="bocra-sector-card__title">Internet</h3>
             <p class="bocra-sector-card__body">
-              The preamble of the Communications Regulatory Authority Act 2012 suggests that BOCRA is responsible for the regulation of the communications sector in Botswana, comprising among others the
-              Internet and Information and Communications Technologies (ICTs).
+              BOCRA regulates internet and ICT services for Botswana under the Communications Regulatory Authority Act.
             </p>
             <span class="bocra-sector-card__cta">Learn more</span>
           </a>
-          <a class="bocra-sector-card bocra-sector-card--postal" href="https://www.bocra.org.bw/" role="listitem">
+          <a class="bocra-sector-card bocra-sector-card--postal" href="/postal.html" role="listitem">
             <h3 class="bocra-sector-card__title">Postal</h3>
             <p class="bocra-sector-card__body">
-              The CRA Act, 2012 ushered in a new dawn of regulation for the postal sector as BOCRA assumed the mandate of supervising the provision of postal services in Botswana.
+              BOCRA supervises postal services and providers across Botswana.
             </p>
             <span class="bocra-sector-card__cta">Learn more</span>
           </a>
-          <a class="bocra-sector-card bocra-sector-card--broadcasting" href="https://www.bocra.org.bw/" role="listitem">
+          <a class="bocra-sector-card bocra-sector-card--broadcasting" href="/broadcasting.html" role="listitem">
             <h3 class="bocra-sector-card__title">Broadcasting</h3>
             <p class="bocra-sector-card__body">
-              The CRA Act mandates BOCRA to regulate all broadcasting; subscription management services and re-broadcasting activities save for the state broadcasting.
+              BOCRA regulates broadcasting and related services, except state broadcasting.
             </p>
             <span class="bocra-sector-card__cta">Learn more</span>
           </a>
-          <a class="bocra-sector-card bocra-sector-card--telecom" href="https://www.bocra.org.bw/" role="listitem">
+          <a class="bocra-sector-card bocra-sector-card--telecom" href="/telecommunications.html" role="listitem">
             <h3 class="bocra-sector-card__title">Telecommunications</h3>
             <p class="bocra-sector-card__body">
-              Under the Communications Regulatory Authority Act 2012, BOCRA has authority — within the guidelines established by the 1995 Telecommunication Policy — to regulate telecommunications, among other
-              sub-sectors of communications.
+              BOCRA regulates telecommunications in line with national policy and the Communications Regulatory Authority Act.
             </p>
             <span class="bocra-sector-card__cta">Learn more</span>
           </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="bocra-home-banner" aria-labelledby="bocra-home-banner-heading">
+        <div class="bocra-shell__contain">
+          <div class="banner-wrapper" part="wrapper">
+            <div class="banner-image" part="image">
+              <img
+                src="./assets/Untitled%20design%20(22).png"
+                alt="Ms. Basedi Mosinyi, Botswana&apos;s candidate to the ITU Radio Regulation Board"
+                width="2880"
+                height="1620"
+                loading="lazy"
+              />
+            </div>
+            <div class="banner-content" part="content">
+              <p class="banner-content__eyebrow">Vote Now!</p>
+              <h2 id="bocra-home-banner-heading">
+                Vote Ms. Basedi Mosinyi - Botswana&apos;s Candidate to the ITU - Radio Regulation Board (RRB)
+              </h2>
+            </div>
+            <div class="banner-cta" part="cta">
+              <a href="https://www.bocra.org.bw/" target="_blank" rel="noopener noreferrer">Find Out More</a>
+            </div>
           </div>
         </div>
       </section>
@@ -325,15 +441,219 @@
         </div>
       </section>
 
-      <div class="bocra-shell__contain bocra-page-wrap">
-        <p class="bocra-breadcrumb"><a href="/">Home</a> · Welcome</p>
-        <h2 class="bocra-page-title" style="font-size: 1.5rem">Prototype site</h2>
-        <p class="bocra-page-lead">
-          IBM Carbon styles come from <code>@carbon/styles</code> (<a href="https://github.com/carbon-design-system/carbon">carbon-design-system/carbon</a>). The leadspace above follows an
-          <strong>expanded leadspace</strong> pattern (6 / 8 columns at large breakpoints), with latest news in a separate band below, aligned to the same <code>1584px</code> shell as the header and mega-menu.
-        </p>
-        <p><a class="bocra-doc-link" href="/ict-licensing-frameworks.html">Open ICT Licensing Frameworks <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span></a></p>
-      </div>
+      <section class="bocra-telecom-stats" id="telecom-statistics" aria-labelledby="bocra-telecom-stats-heading">
+        <div class="bocra-shell__contain">
+          <header class="bocra-telecom-stats__intro">
+            <p class="bocra-telecom-stats__eyebrow">Market snapshot</p>
+            <h2 id="bocra-telecom-stats-heading" class="bocra-telecom-stats__title">Telecom statistics overview</h2>
+            <p class="bocra-telecom-stats__lede">
+              Explore indicative comparisons across networks (Total and major operators). Authoritative figures and charts are published by BOCRA.
+            </p>
+          </header>
+
+          <div class="bocra-telecom-stats__tabs-container">
+            <div class="bocra-telecom-stats__tablist-scroll">
+              <ul class="bocra-telecom-stats__tablist" role="tablist" aria-label="Telecom statistic categories">
+                <li class="bocra-telecom-stats__tab" role="none">
+                  <button
+                    type="button"
+                    class="bocra-telecom-stats__tab-btn"
+                    role="tab"
+                    id="tab-telecom-0"
+                    aria-selected="true"
+                    aria-controls="panel-telecom-0"
+                  >
+                    Mobile telephony
+                  </button>
+                </li>
+                <li class="bocra-telecom-stats__tab" role="none">
+                  <button
+                    type="button"
+                    class="bocra-telecom-stats__tab-btn"
+                    role="tab"
+                    id="tab-telecom-1"
+                    aria-selected="false"
+                    aria-controls="panel-telecom-1"
+                    tabindex="-1"
+                  >
+                    Mobile broadband
+                  </button>
+                </li>
+                <li class="bocra-telecom-stats__tab" role="none">
+                  <button
+                    type="button"
+                    class="bocra-telecom-stats__tab-btn"
+                    role="tab"
+                    id="tab-telecom-2"
+                    aria-selected="false"
+                    aria-controls="panel-telecom-2"
+                    tabindex="-1"
+                  >
+                    Fixed broadband
+                  </button>
+                </li>
+                <li class="bocra-telecom-stats__tab" role="none">
+                  <button
+                    type="button"
+                    class="bocra-telecom-stats__tab-btn"
+                    role="tab"
+                    id="tab-telecom-3"
+                    aria-selected="false"
+                    aria-controls="panel-telecom-3"
+                    tabindex="-1"
+                  >
+                    Mobile money
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bocra-telecom-stats__panels">
+              <div
+                class="bocra-telecom-stats__panel is-active"
+                role="tabpanel"
+                id="panel-telecom-0"
+                aria-labelledby="tab-telecom-0"
+              >
+                <div class="bocra-telecom-stats__panel-inner">
+                  <h3 class="bocra-telecom-stats__chart-title">Mobile telephony subscriptions</h3>
+                  <p class="bocra-telecom-stats__chart-sub">Indicative network comparison (Total and operators) — BOCRA publishes official telecom statistics.</p>
+                  <div class="bocra-telecom-stats__chart-tools">
+                    <p class="bocra-telecom-stats__chart-tools-label" id="telecom-chart-type-lbl-0">Chart style</p>
+                    <div class="bocra-telecom-stats__chart-type" role="group" aria-labelledby="telecom-chart-type-lbl-0">
+                      <button type="button" class="bocra-telecom-stats__type-btn is-selected" data-chart-type="line" aria-pressed="true">Line</button>
+                      <button type="button" class="bocra-telecom-stats__type-btn" data-chart-type="bar" aria-pressed="false">Bar</button>
+                    </div>
+                  </div>
+                  <div class="bocra-telecom-stats__canvas-wrap">
+                    <canvas class="bocra-telecom-stats__chart-canvas" aria-hidden="true"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bocra-telecom-stats__panel"
+                role="tabpanel"
+                id="panel-telecom-1"
+                aria-labelledby="tab-telecom-1"
+                hidden
+              >
+                <div class="bocra-telecom-stats__panel-inner">
+                  <h3 class="bocra-telecom-stats__chart-title">Mobile broadband subscriptions</h3>
+                  <p class="bocra-telecom-stats__chart-sub">Indicative network comparison — see BOCRA for verified figures.</p>
+                  <div class="bocra-telecom-stats__chart-tools">
+                    <p class="bocra-telecom-stats__chart-tools-label" id="telecom-chart-type-lbl-1">Chart style</p>
+                    <div class="bocra-telecom-stats__chart-type" role="group" aria-labelledby="telecom-chart-type-lbl-1">
+                      <button type="button" class="bocra-telecom-stats__type-btn is-selected" data-chart-type="line" aria-pressed="true">Line</button>
+                      <button type="button" class="bocra-telecom-stats__type-btn" data-chart-type="bar" aria-pressed="false">Bar</button>
+                    </div>
+                  </div>
+                  <div class="bocra-telecom-stats__canvas-wrap">
+                    <canvas class="bocra-telecom-stats__chart-canvas" aria-hidden="true"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bocra-telecom-stats__panel"
+                role="tabpanel"
+                id="panel-telecom-2"
+                aria-labelledby="tab-telecom-2"
+                hidden
+              >
+                <div class="bocra-telecom-stats__panel-inner">
+                  <h3 class="bocra-telecom-stats__chart-title">Fixed broadband subscriptions</h3>
+                  <p class="bocra-telecom-stats__chart-sub">Indicative network comparison — official charts on the BOCRA site.</p>
+                  <div class="bocra-telecom-stats__chart-tools">
+                    <p class="bocra-telecom-stats__chart-tools-label" id="telecom-chart-type-lbl-2">Chart style</p>
+                    <div class="bocra-telecom-stats__chart-type" role="group" aria-labelledby="telecom-chart-type-lbl-2">
+                      <button type="button" class="bocra-telecom-stats__type-btn is-selected" data-chart-type="line" aria-pressed="true">Line</button>
+                      <button type="button" class="bocra-telecom-stats__type-btn" data-chart-type="bar" aria-pressed="false">Bar</button>
+                    </div>
+                  </div>
+                  <div class="bocra-telecom-stats__canvas-wrap">
+                    <canvas class="bocra-telecom-stats__chart-canvas" aria-hidden="true"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bocra-telecom-stats__panel"
+                role="tabpanel"
+                id="panel-telecom-3"
+                aria-labelledby="tab-telecom-3"
+                hidden
+              >
+                <div class="bocra-telecom-stats__panel-inner">
+                  <h3 class="bocra-telecom-stats__chart-title">Mobile money registered users</h3>
+                  <p class="bocra-telecom-stats__chart-sub">Indicative network comparison (as in BOCRA mobile-money charts) — full detail on telecom statistics.</p>
+                  <div class="bocra-telecom-stats__chart-tools">
+                    <p class="bocra-telecom-stats__chart-tools-label" id="telecom-chart-type-lbl-3">Chart style</p>
+                    <div class="bocra-telecom-stats__chart-type" role="group" aria-labelledby="telecom-chart-type-lbl-3">
+                      <button type="button" class="bocra-telecom-stats__type-btn is-selected" data-chart-type="line" aria-pressed="true">Line</button>
+                      <button type="button" class="bocra-telecom-stats__type-btn" data-chart-type="bar" aria-pressed="false">Bar</button>
+                    </div>
+                  </div>
+                  <div class="bocra-telecom-stats__canvas-wrap">
+                    <canvas class="bocra-telecom-stats__chart-canvas" aria-hidden="true"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="bocra-telecom-stats__footnote">
+            The series above are illustrative snapshots for this website preview only. For regulatory reporting, market analysis, and the latest published charts (including March 2024 and subsequent releases), use the official BOCRA statistics page.
+          </p>
+          <a class="bocra-telecom-stats__cta" href="https://www.bocra.org.bw/telecoms-statistics">View full telecom statistics on BOCRA</a>
+        </div>
+      </section>
+
+      <section class="bocra-complaints-process" id="complaints-process" aria-labelledby="bocra-complaints-heading">
+        <div class="bocra-shell__contain">
+          <h2 id="bocra-complaints-heading" class="bocra-complaints-process__title">Complaints Process</h2>
+          <div class="bocra-complaints-process__grid">
+            <div class="bocra-complaints-process__visual" aria-hidden="true">
+              <div class="bocra-complaints-process__faces">
+                <div class="bocra-complaints-process__face bocra-complaints-process__face--internet">
+                  <span class="bocra-carbon-icon-slot" data-carbon-icon="FaceDissatisfied" data-carbon-size="32" aria-hidden="true"></span>
+                </div>
+                <div class="bocra-complaints-process__face bocra-complaints-process__face--postal">
+                  <span class="bocra-carbon-icon-slot" data-carbon-icon="FaceNeutral" data-carbon-size="32" aria-hidden="true"></span>
+                </div>
+                <div class="bocra-complaints-process__face bocra-complaints-process__face--broadcasting">
+                  <span class="bocra-carbon-icon-slot" data-carbon-icon="FaceSatisfied" data-carbon-size="32" aria-hidden="true"></span>
+                </div>
+                <div class="bocra-complaints-process__face bocra-complaints-process__face--telecom">
+                  <span class="bocra-carbon-icon-slot" data-carbon-icon="FaceDissatisfied" data-carbon-size="32" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <div class="bocra-complaints-process__content">
+              <p class="bocra-complaints-process__text">
+                BOCRA will investigate a consumer complaint against a service provider when there is sufficient evidence to establish a prima facie case of
+                possible breaches under the Communications Regulatory Authority Act and applicable regulations.
+              </p>
+              <div class="bocra-complaints-process__field">
+                <label class="bocra-complaints-process__label" for="bocra-complaints-ref">Reference number (optional)</label>
+                <input
+                  id="bocra-complaints-ref"
+                  class="bocra-complaints-process__input"
+                  type="text"
+                  name="complaint-ref"
+                  autocomplete="off"
+                  placeholder="Case or reference ID"
+                />
+                <p class="bocra-complaints-process__helper">If BOCRA has already given you a case number, you can include it when you file.</p>
+              </div>
+              <p class="bocra-complaints-process__text">
+                If your issue falls within BOCRA's mandate, you can submit a complaint through the official channel and include any reference or evidence you
+                already hold.
+              </p>
+              <div class="bocra-complaints-process__actions">
+                <a class="bocra-btn bocra-btn--primary" href="https://www.bocra.org.bw/">File a Complaint</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer id="footer" class="cds--footer" role="contentinfo" aria-label="footer">

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOCRA Postal | Botswana Communications Regulatory Authority</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles/shell.css" />
+    <link rel="stylesheet" href="./src/sector-page.css" />
+    <link rel="stylesheet" href="./src/postal-page.css" />
+    <link rel="modulepreload" href="./src/home/shell.js" />
+    <script type="module" src="./src/home/shell.js"></script>
+  </head>
+  <body class="bocra-site" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <a href="#main-content" class="cds--assistive-text" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0">Skip to main content</a>
+
+    <header class="cds--header" role="banner">
+      <div class="bocra-shell__contain cds--header__inner">
+        <a href="/" class="cds--header__name" aria-label="BOCRA Home">
+          <img class="bocra-logo" src="./assets/bocra-logo.svg" width="81" height="32" alt="" />
+        </a>
+
+        <button
+          type="button"
+          class="bocra-header__menu-toggle"
+          id="bocra-menu-toggle"
+          aria-expanded="false"
+          aria-controls="bocra-header-nav"
+          aria-label="Open menu"
+        >
+          <span
+            class="bocra-carbon-icon-slot bocra-header__menu-toggle-icon bocra-header__menu-toggle-icon--open"
+            data-carbon-icon="Menu"
+            data-carbon-size="20"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="bocra-carbon-icon-slot bocra-header__menu-toggle-icon bocra-header__menu-toggle-icon--close"
+            data-carbon-icon="Close"
+            data-carbon-size="20"
+            aria-hidden="true"
+          ></span>
+        </button>
+
+        <nav class="cds--header__nav" id="bocra-header-nav" aria-label="BOCRA main navigation">
+          <button type="button" class="cds--header__menu-item" data-menu="about" aria-expanded="false" aria-haspopup="true">
+            About
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="cds--header__menu-item" data-menu="licensing" aria-expanded="false" aria-haspopup="true">
+            Licensing
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="cds--header__menu-item" data-menu="consumer" aria-expanded="false" aria-haspopup="true">
+            Consumer Protection
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="cds--header__menu-item" data-menu="digital" aria-expanded="false" aria-haspopup="true">
+            Digital Services
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="cds--header__menu-item" data-menu="media" aria-expanded="false" aria-haspopup="true">
+            Media
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+        </nav>
+
+        <div class="cds--header__global">
+          <a class="cds--header__action" href="/ict-licensing-frameworks.html#doc-keyword" aria-label="Search documents">
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="Search" data-carbon-size="20" aria-hidden="true"></span>
+          </a>
+          <a class="cds--btn--primary signin" href="/signin.html">Sign in</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="cds--mega-menu" id="mega-menu" role="navigation" aria-label="Sub-navigation">
+      <div class="bocra-shell__contain">
+        <div class="cds--mega-menu__layout">
+          <div class="cds--mega-menu__sidebar">
+            <div class="cds--mega-menu__sidebar-title" id="mm-sidebar-title"></div>
+            <div id="mm-sidebar-items"></div>
+          </div>
+          <div class="cds--mega-menu__content" id="mm-content"></div>
+          <div class="cds--mega-menu__aside">
+            <div class="cds--mega-menu__aside-title">Quick actions</div>
+            <a class="cds--mega-menu__action" href="/signin.html"> Online Portal <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
+            <a class="cds--mega-menu__action" href="https://www.bocra.org.bw/"> Type Approval <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
+            <a class="cds--mega-menu__action" href="https://www.bocra.org.bw/"> Licence Verification <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
+            <a class="cds--mega-menu__action" href="https://nic.bw/"> Register a Domain <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span> </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cds--mega-menu__overlay" id="mm-overlay" aria-hidden="true"></div>
+
+    <main class="bocra-main bocra-sector-page bocra-postal-page" id="main-content">
+      <div class="cmp-leadspace__wrapper bocra-postal-hero">
+        <section class="cmp-leadspace__section" aria-labelledby="postal-leadspace-heading">
+          <div class="cmp-leadspace__container bocra-postal-hero__container">
+            <div class="cmp-leadspace__overlay cmp-leadspace__overlay--no-gradient bocra-postal-hero__overlay">
+              <div class="cmp-leadspace__content bocra-shell__contain bocra-postal-hero__content">
+                <div class="cmp-leadspace__row cmp-leadspace__content-header bocra-leadspace__content-header">
+                  <h1 class="cmp-leadspace__heading bocra-leadspace__heading bocra-postal-hero__heading" id="postal-leadspace-heading" type-style="fluid-heading-05">
+                    Postal services regulation
+                  </h1>
+                </div>
+                <div class="cmp-leadspace__content-body">
+                  <div class="cmp-leadspace__row">
+                    <div class="cmp-leadspace__description">
+                      <div class="cmp-leadspace__copy bocra-leadspace__copy" id="postal-leadspace-subheading">
+                        <div class="cms-richtext">
+                          <p>Safe, reliable, efficient and affordable postal services across Botswana</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cmp-leadspace__action bocra-leadspace__action" role="group" aria-label="Postal actions">
+                    <a class="bocra-btn bocra-btn--primary" href="/ict-licensing-frameworks.html">Postal licensing framework</a>
+                    <a class="bocra-btn bocra-leadspace__btn-tertiary" href="/signin.html">Apply for a licence</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cmp-leadspace__background-image bocra-postal-hero__background" aria-hidden="true">
+              <img
+                class="bocra-postal-hero__img"
+                src="./assets/Postal.png"
+                width="1920"
+                height="1080"
+                alt=""
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="cds--tableofcontents__content" role="region" aria-label="Postal sector content">
+        <div class="cds--tableofcontents__content-wrapper bocra-shell__contain">
+          <div class="bocra-toc-layout">
+            <aside class="bocra-toc-sidebar" aria-label="On this page">
+              <p class="bocra-toc-sidebar__title">On this page</p>
+              <ul class="bocra-toc-sidebar__list">
+                <li><a href="#postal-overview">Overview</a></li>
+                <li><a href="#postal-market-structure">Current market structure</a></li>
+                <li><a href="#postal-licensing">Licensing of postal operators</a></li>
+                <li><a href="#postal-interconnection">Interconnection &amp; designation</a></li>
+              </ul>
+            </aside>
+            <div class="bocra-toc-content">
+              <section class="bocra-toc-content__section" id="postal-overview" aria-labelledby="postal-overview-title">
+                <h2 class="bocra-toc-content__title" id="postal-overview-title">Postal</h2>
+                <p class="bocra-toc-content__prose">
+                  The CRA Act, 2012 ushered in a new dawn of regulation for the postal sector as BOCRA assumed the mandate of supervising the provision of
+                  postal services in Botswana. The CRA Act prohibits any person to provide postal services without a valid licence issued by BOCRA. The
+                  Authority is also mandated to ensure that there is provision of safe, reliable, efficient and affordable postal services throughout
+                  Botswana.
+                </p>
+                <p class="bocra-toc-content__prose">
+                  In line with this, the Authority has prepared the ground for regulation of postal services by putting in place regulatory instruments and
+                  tools that allows ease of market entry and supports innovation for the provision of varied postal service offerings. These regulatory
+                  instruments include among others, the Postal Sector Licensing Framework to guide the provision of postal services in the country and
+                  Licence Application Requirements for licensing of courier service providers.
+                </p>
+              </section>
+
+              <section class="bocra-toc-content__section" id="postal-market-structure" aria-labelledby="postal-market-title">
+                <h2 class="bocra-toc-content__title" id="postal-market-title">Current market structure</h2>
+                <p class="bocra-toc-content__prose">The Botswana postal market comprises of two main categories of postal services which include the following:</p>
+                <p class="bocra-toc-content__list-item">
+                  <strong>i.</strong> Ordinary Mail Services or Universal Postal Services: These are mail services provided nation-wide, under the same conditions
+                  for all citizens and customers and delivered into the P.O. Box. These services are only provided by the Designated Public Postal Operator.
+                </p>
+                <p class="bocra-toc-content__list-item">
+                  <strong>ii.</strong> Courier Services or Value-added Services: These are services provided on a commercial basis and delivered directly to the
+                  addressee. These services are mainly provided by courier service providers. However, the Designated Public Postal Operator can also provide
+                  these services on a commercial basis.
+                </p>
+              </section>
+
+              <section class="bocra-toc-content__section" id="postal-licensing" aria-labelledby="postal-licensing-title">
+                <h2 class="bocra-toc-content__title" id="postal-licensing-title">Licensing of postal operators</h2>
+                <p class="bocra-toc-content__prose">
+                  The licensing framework for the Postal Sector in Botswana comprises of two licence categories as outlined below:
+                </p>
+                <p class="bocra-toc-content__list-item">
+                  <strong>i.</strong> Public Postal Operator Licence: This licence is issued to only one postal service provider, designated by the Minister
+                  responsible for the Communication Sector. The licence is valid for a period of fifteen (15) years and may be renewed upon expiry of the
+                  15-year licence period. The current Designated Public Postal Operator is Botswana Postal Services Limited.
+                </p>
+                <p class="bocra-toc-content__list-item">
+                  <strong>ii.</strong> Commercial Postal Operator Licence: This licence is issued to operators providing courier services or value-added services.
+                  Application for Commercial Postal Operator licence is open at any time and there is no limit on the number of operators to be licensed. The
+                  licence is valid for a period of ten (10) years and may be renewed upon expiry of the 10-year licence period.
+                </p>
+              </section>
+
+              <section class="bocra-toc-content__section" id="postal-interconnection" aria-labelledby="postal-interconnection-title">
+                <h2 class="bocra-toc-content__title" id="postal-interconnection-title">Postal service operators offering interconnection</h2>
+                <h3 class="bocra-toc-content__subtitle" id="designation-public-operator">Designation of a Public Postal Operator</h3>
+                <p class="bocra-toc-content__prose">
+                  Pursuant to Section 67 of the CRA Act, the Minister responsible for Communications shall, on the recommendation of the Authority designate one
+                  postal service provider as a Public Postal Operator. A Public Postal Operator carries a number of universal service obligations aimed at
+                  ensuring that, so far as it is practicable, postal services reach all inhabitants of Botswana. Invariably, this mandate includes provision of
+                  universal postal services in areas that are not commercially viable.
+                </p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer" class="cds--footer" role="contentinfo" aria-label="footer">
+      <div class="cds--footer__inner">
+        <div class="cds--footer__top">
+          <div class="cds--footer__brand">
+            <div class="cds--footer__wordmark">
+              <img class="cds--footer__brand-logo" src="./assets/bocra-logo-light.svg" width="81" height="32" alt="BOCRA" />
+            </div>
+            <p class="cds--footer__tagline">Regulating Botswana's communications sector in the public interest</p>
+            <div class="cds--footer__newsletter">
+              <p>Subscribe to regulatory updates</p>
+              <div class="cds--footer__newsletter-row">
+                <input class="cds--footer__newsletter-input" type="email" placeholder="your@email.com" aria-label="Email for newsletter" />
+                <button class="cds--footer__newsletter-btn" type="button">Subscribe</button>
+              </div>
+            </div>
+          </div>
+          <div class="cds--footer__col">
+            <h4>Services</h4>
+            <a href="/signin.html">Apply for a Licence</a>
+            <a href="https://www.bocra.org.bw/">File a Complaint</a>
+            <a href="https://www.bocra.org.bw/">Track Application</a>
+            <a href="https://www.bocra.org.bw/">Verify a Licence</a>
+            <a href="https://nic.bw/">Check .BW Domain</a>
+            <a href="https://www.bocra.org.bw/">Type Approval</a>
+          </div>
+          <div class="cds--footer__col">
+            <h4>Information</h4>
+            <a href="https://www.bocra.org.bw/">Consumer Rights</a>
+            <a href="https://www.bocra.org.bw/">Tariffs</a>
+            <a href="https://www.bocra.org.bw/">FAQs</a>
+            <a href="/ict-licensing-frameworks.html">Regulations</a>
+            <a href="https://www.bocra.org.bw/">Publications Library</a>
+            <a href="https://www.bocra.org.bw/">Annual Reports</a>
+          </div>
+          <div class="cds--footer__col">
+            <h4>About BOCRA</h4>
+            <a href="https://www.bocra.org.bw/">Profile &amp; Mandate</a>
+            <a href="https://www.bocra.org.bw/">Board of Directors</a>
+            <a href="https://www.bocra.org.bw/">Executive Team</a>
+            <a href="https://www.bocra.org.bw/">Careers at BOCRA</a>
+            <a href="https://www.bocra.org.bw/">Strategic Plan</a>
+            <a href="https://www.bocra.org.bw/">International Relations</a>
+          </div>
+          <div class="cds--footer__col">
+            <h4>Digital Services</h4>
+            <a href="/signin.html">BOCRA Portal Login</a>
+            <a href="https://www.bocra.org.bw/">QoS Monitoring</a>
+            <a href="https://www.bocra.org.bw/">Cybersecurity Alerts</a>
+            <a href="https://nic.bw/">Domain Registry</a>
+            <a href="https://www.bocra.org.bw/">Open Data API</a>
+            <a href="https://www.bocra.org.bw/">Developer Resources</a>
+          </div>
+        </div>
+        <div class="cds--footer__bottom">
+          <p>© <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+          <div class="cds--footer__legal">
+            <a href="https://www.bocra.org.bw/">Privacy Notice</a>
+            <a href="https://www.bocra.org.bw/">Accessibility</a>
+            <a href="https://www.bocra.org.bw/">Terms of Use</a>
+            <a href="https://www.bocra.org.bw/">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

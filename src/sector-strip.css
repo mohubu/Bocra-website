@@ -2,8 +2,24 @@
 
 .bocra-sector-strip {
   width: 100%;
-  padding-top: 100px;
+  padding-top: 0px;
   padding-bottom: 100px;
+}
+
+.bocra-sector-strip__intro {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 672px) {
+  .bocra-sector-strip__intro {
+    margin-bottom: 2rem;
+  }
+}
+
+.bocra-sector-strip__heading.bocra-tile-group__heading.expressive-heading-02 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 38px;
 }
 
 .bocra-sector-strip__grid {
@@ -50,7 +66,7 @@ a.bocra-sector-card:focus {
 }
 
 .bocra-sector-card--internet {
-  background-color: rgba(255, 210, 4, 1);
+  background-color: #ffd204;
   --bocra-sector-cta-text: #b37500;
 }
 
@@ -60,8 +76,8 @@ a.bocra-sector-card:focus {
 }
 
 .bocra-sector-card--broadcasting {
-  background: #0d5c2e;
-  --bocra-sector-cta-text: #0d5c2e;
+  background: #008265;
+  --bocra-sector-cta-text: #008265;
 }
 
 .bocra-sector-card--telecom {

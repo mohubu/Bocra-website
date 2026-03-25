@@ -1,0 +1,109 @@
+/* Broadcasting sector theme (shared layout: sector-page.css). */
+
+.bocra-broadcasting-page {
+  --bocra-sector-primary: #008265;
+  --bocra-sector-primary-hover: #006b54;
+  --bocra-sector-ink: #003d30;
+}
+
+/* ── AEM cmp-leadspace-style hero (background media + left-to-right gradient, IBM industries pattern) */
+
+.cmp-leadspace__wrapper.bocra-broadcast-hero {
+  width: 100%;
+  border-bottom: 1px solid var(--bocra-sector-border, #e0e0e0);
+}
+
+.bocra-broadcast-hero__section {
+  margin: 0;
+}
+
+.bocra-broadcast-hero__container {
+  position: relative;
+  min-height: clamp(21rem, 52vw, 36rem);
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+.bocra-broadcast-hero__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bocra-broadcast-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.bocra-broadcast-hero__overlay {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(21rem, 52vw, 36rem);
+  display: flex;
+  align-items: center;
+  /* IBM-style blend: opaque panel left, fade into photograph */
+  background: linear-gradient(
+    105deg,
+    #f4f4f4 0%,
+    #f4f4f4 32%,
+    rgba(244, 244, 244, 0.94) 44%,
+    rgba(244, 244, 244, 0.72) 56%,
+    rgba(244, 244, 244, 0.28) 72%,
+    transparent 88%
+  );
+}
+
+@media (max-width: 671px) {
+  .bocra-broadcast-hero__overlay {
+    background: linear-gradient(
+      180deg,
+      #f4f4f4 0%,
+      rgba(244, 244, 244, 0.96) 42%,
+      rgba(244, 244, 244, 0.55) 68%,
+      rgba(244, 244, 244, 0.2) 100%
+    );
+  }
+
+  .bocra-broadcast-hero__container {
+    min-height: clamp(24rem, 120vw, 30rem);
+  }
+
+  .bocra-broadcast-hero__overlay {
+    min-height: clamp(24rem, 120vw, 30rem);
+  }
+}
+
+.bocra-broadcast-hero__content {
+  padding-top: 2.75rem;
+  padding-bottom: 3.25rem;
+}
+
+@media (min-width: 672px) {
+  .bocra-broadcast-hero__content {
+    padding-top: 3.25rem;
+    padding-bottom: 3.75rem;
+  }
+}
+
+.bocra-broadcast-hero .cmp-leadspace__content-header {
+  margin-bottom: 1.25rem;
+}
+
+.cmp-breadcrumb .body-short-01 {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.bocra-broadcast-hero__heading {
+  max-width: 18ch;
+}
+
+@media (min-width: 1056px) {
+  .bocra-broadcast-hero__heading {
+    max-width: 22ch;
+  }
+}

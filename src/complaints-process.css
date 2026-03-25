@@ -1,0 +1,143 @@
+/* Home — Complaints process (two-column: sector faces + copy + field + CTA) */
+
+.bocra-complaints-process {
+  width: 100%;
+  padding: 100px 0;
+  background: var(--cds-layer-02, #ffffff);
+  border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+}
+
+.bocra-complaints-process__title {
+  font-size: clamp(2rem, 4vw, 2.375rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+  margin: 0 0 2rem;
+}
+
+.bocra-complaints-process__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+@media (max-width: 1055px) {
+  .bocra-complaints-process__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bocra-complaints-process__visual {
+  background: #f4f4f4;
+  min-height: clamp(200px, 28vw, 280px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.bocra-complaints-process__faces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.bocra-complaints-process__face {
+  width: clamp(4.25rem, 10vw, 5.5rem);
+  height: clamp(4.25rem, 10vw, 5.5rem);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.bocra-complaints-process__face--internet {
+  background: #ffd204;
+}
+
+.bocra-complaints-process__face--postal {
+  background: #c60751;
+}
+
+.bocra-complaints-process__face--broadcasting {
+  background: #008265;
+}
+
+.bocra-complaints-process__face--telecom {
+  background: #0073ae;
+}
+
+.bocra-complaints-process__content {
+  max-width: 36rem;
+}
+
+.bocra-complaints-process__text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--cds-text-primary, #161616);
+  margin: 0 0 1.25rem;
+}
+
+.bocra-complaints-process__field {
+  margin: 1.5rem 0 1.5rem;
+}
+
+.bocra-complaints-process__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--cds-text-secondary, #525252);
+  margin-bottom: 0.5rem;
+}
+
+.bocra-complaints-process__input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--cds-text-primary, #161616);
+  background: #f4f4f4;
+  border: none;
+  border-bottom: 1px solid var(--cds-border-strong-01, #8d8d8d);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.bocra-complaints-process__input::placeholder {
+  color: var(--cds-text-placeholder, #a8a8a8);
+}
+
+.bocra-complaints-process__input:hover {
+  background: #e8e8e8;
+}
+
+.bocra-complaints-process__input:focus {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: -2px;
+  background: var(--cds-field-01, #f4f4f4);
+}
+
+.bocra-complaints-process__helper {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--cds-text-helper, #6f6f6f);
+  margin: 0.5rem 0 0;
+}
+
+.bocra-complaints-process__actions {
+  margin-top: 1.75rem;
+}
+
+.bocra-complaints-process__actions .bocra-btn {
+  justify-content: center;
+}

@@ -1,0 +1,255 @@
+/* Telecom statistics — Carbon-style tabs + Chart.js (operator brand colours, Plex, axis tokens). */
+
+.bocra-telecom-stats {
+  /* Read by telecom-stats.js for Chart.js (aligns with Carbon charts / data visualization guidance) */
+  --bocra-chart-font: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --bocra-chart-text-secondary: var(--cds-text-secondary, #525252);
+  --bocra-chart-grid: rgba(22, 22, 22, 0.08);
+
+  width: 100%;
+  padding: 100px 0;
+  background: unset;
+  border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+}
+
+.bocra-telecom-stats__intro {
+  margin-bottom: 1.5rem;
+  max-width: 42rem;
+}
+
+.bocra-telecom-stats__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.32px;
+  text-transform: uppercase;
+  color: var(--cds-text-secondary, #525252);
+  margin: 0 0 0.5rem;
+}
+
+.bocra-telecom-stats__title {
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+  margin: 0 0 0.5rem;
+}
+
+.bocra-telecom-stats__lede {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--cds-text-secondary, #525252);
+  margin: 0;
+}
+
+/* Full-width tab strip (Carbon cds--tabs pattern) */
+.bocra-telecom-stats__tabs-container {
+  margin-top: 1.75rem;
+}
+
+.bocra-telecom-stats__tablist-scroll {
+  position: relative;
+  border-bottom: 1px solid var(--cds-border-strong-01, #8d8d8d);
+}
+
+.bocra-telecom-stats__tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bocra-telecom-stats__tablist::-webkit-scrollbar {
+  height: 4px;
+}
+
+.bocra-telecom-stats__tab {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+.bocra-telecom-stats__tab-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: 0.16px;
+  padding: 0.75rem 1rem 0.875rem;
+  margin: 0;
+  color: var(--cds-text-secondary, #525252);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 0.11s ease,
+    border-color 0.11s ease,
+    background-color 0.11s ease;
+}
+
+.bocra-telecom-stats__tab-btn:hover {
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-telecom-stats__tab-btn:focus {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: -2px;
+}
+
+.bocra-telecom-stats__tab-btn[aria-selected='true'] {
+  color: var(--cds-text-primary, #161616);
+  font-weight: 600;
+  border-bottom-color: var(--cds-border-interactive, var(--bocra-primary, #0073ae));
+}
+
+.bocra-telecom-stats__panels {
+  padding-top: 1.5rem;
+}
+
+.bocra-telecom-stats__panel {
+  display: none;
+}
+
+.bocra-telecom-stats__panel.is-active {
+  display: block;
+}
+
+.bocra-telecom-stats__panel-inner {
+  background: var(--cds-layer-01, #f4f4f4);
+  border: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  padding: 1.25rem 1rem 1rem;
+}
+
+@media (min-width: 672px) {
+  .bocra-telecom-stats__panel-inner {
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+}
+
+.bocra-telecom-stats__chart-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.375;
+  color: var(--cds-text-primary, #161616);
+  margin: 0 0 0.25rem;
+}
+
+.bocra-telecom-stats__chart-sub {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: 0.32px;
+  color: var(--cds-text-secondary, #525252);
+  margin: 0 0 1rem;
+}
+
+.bocra-telecom-stats__chart-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.bocra-telecom-stats__chart-tools-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.32px;
+  text-transform: uppercase;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-telecom-stats__chart-type {
+  display: inline-flex;
+  border: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bocra-telecom-stats__type-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.25;
+  padding: 0.375rem 0.75rem;
+  margin: 0;
+  color: var(--cds-text-secondary, #525252);
+  background: var(--cds-layer-01, #f4f4f4);
+  border: none;
+  border-right: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  cursor: pointer;
+  transition:
+    color 0.11s ease,
+    background-color 0.11s ease;
+}
+
+.bocra-telecom-stats__type-btn:last-child {
+  border-right: none;
+}
+
+.bocra-telecom-stats__type-btn:hover {
+  color: var(--cds-text-primary, #161616);
+  background: var(--cds-layer-hover-01, #e8e8e8);
+}
+
+.bocra-telecom-stats__type-btn:focus {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.bocra-telecom-stats__type-btn.is-selected {
+  color: var(--cds-text-primary, #161616);
+  font-weight: 600;
+  background: var(--cds-layer, #ffffff);
+}
+
+.bocra-telecom-stats__canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: min(380px, 62vw);
+  min-height: 260px;
+}
+
+.bocra-telecom-stats__canvas-wrap canvas {
+  max-height: 100%;
+}
+
+.bocra-telecom-stats__footnote {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--cds-text-helper, #6f6f6f);
+  margin: 1.25rem 0 0;
+  max-width: 52rem;
+}
+
+.bocra-telecom-stats__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--cds-link-primary, var(--bocra-primary, #0073ae));
+  text-decoration: none;
+}
+
+.bocra-telecom-stats__cta:hover {
+  text-decoration: underline;
+}
+
+.bocra-telecom-stats__cta:focus {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}

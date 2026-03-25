@@ -1,0 +1,319 @@
+/* Shared sector pages: IBM-style leadspace + TOC (postal, broadcasting, telecommunications). */
+
+.bocra-sector-page {
+  --bocra-sector-primary: #0f62fe;
+  --bocra-sector-primary-hover: #0353e9;
+  --bocra-sector-ink: #161616;
+  --bocra-sector-border: #e0e0e0;
+  --bocra-sector-surface-subtle: #f4f4f4;
+  background: var(--cds-layer-02, #ffffff);
+}
+
+.bocra-sector-leadspace {
+  width: 100%;
+  border-bottom: 1px solid var(--bocra-sector-border);
+}
+
+.bocra-leadspace__overlay {
+  width: 100%;
+}
+
+.bocra-leadspace__overlay--no-gradient {
+  background: var(--bocra-sector-surface-subtle);
+}
+
+.bocra-leadspace__content {
+  padding: 3rem 0 3.5rem;
+  max-width: 100%;
+}
+
+@media (min-width: 672px) {
+  .bocra-leadspace__content {
+    padding: 4rem 0 4.5rem;
+  }
+}
+
+.bocra-leadspace__row {
+  display: block;
+}
+
+.bocra-leadspace__content-header {
+  margin-bottom: 1.5rem;
+}
+
+.bocra-cmp-breadcrumb {
+  margin: 0 0 1rem;
+}
+
+.bocra-cmp-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-cmp-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bocra-cmp-breadcrumb__item:not(:last-child)::after {
+  content: '/';
+  color: var(--cds-text-placeholder, #a8a8a8);
+  font-weight: 400;
+}
+
+.bocra-cmp-breadcrumb__item-link {
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+}
+
+.bocra-cmp-breadcrumb__item-link:hover {
+  text-decoration: underline;
+}
+
+.bocra-cmp-breadcrumb__item--current {
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-leadspace__heading {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+  max-width: 24ch;
+}
+
+.bocra-leadspace__content-body {
+  max-width: 40rem;
+}
+
+.bocra-leadspace__description {
+  margin: 0;
+}
+
+.bocra-leadspace__copy {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-leadspace__copy p {
+  margin: 0;
+  color: var(--bocra-sector-ink);
+}
+
+.bocra-leadspace__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.bocra-sector-page .bocra-leadspace__action .bocra-btn--primary {
+  background: var(--bocra-sector-primary);
+  border-color: transparent;
+}
+
+.bocra-sector-page .bocra-leadspace__action .bocra-btn--primary:hover {
+  background: var(--bocra-sector-primary-hover);
+}
+
+.bocra-leadspace__btn-tertiary {
+  background: transparent;
+  color: var(--bocra-sector-primary);
+  border: 1px solid var(--bocra-sector-primary);
+}
+
+.bocra-leadspace__btn-tertiary:hover {
+  background: color-mix(in srgb, var(--bocra-sector-primary) 10%, transparent);
+}
+
+.bocra-toc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 2.5rem 3rem;
+  align-items: start;
+  padding: 3rem 0 4.5rem;
+}
+
+@media (max-width: 1055px) {
+  .bocra-toc-layout {
+    grid-template-columns: 1fr;
+    padding-top: 2.5rem;
+  }
+}
+
+.bocra-toc-sidebar {
+  position: sticky;
+  top: 4.5rem;
+  padding-bottom: 1rem;
+}
+
+@media (max-width: 1055px) {
+  .bocra-toc-sidebar {
+    position: static;
+    border-bottom: 1px solid var(--bocra-sector-border);
+    padding-bottom: 1.25rem;
+  }
+}
+
+.bocra-toc-sidebar__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.32px;
+  text-transform: uppercase;
+  color: var(--cds-text-secondary, #525252);
+  margin: 0 0 0.75rem;
+}
+
+.bocra-toc-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1055px) {
+  .bocra-toc-sidebar__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+}
+
+.bocra-toc-sidebar__list a {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+  padding: 0.2rem 0;
+  border-left: 2px solid transparent;
+  padding-left: 0.65rem;
+  margin-left: -0.65rem;
+}
+
+@media (max-width: 1055px) {
+  .bocra-toc-sidebar__list a {
+    border-left: none;
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+    margin-left: 0;
+    background: var(--bocra-sector-surface-subtle);
+    border: 1px solid var(--bocra-sector-border);
+  }
+}
+
+.bocra-toc-sidebar__list a:hover {
+  text-decoration: underline;
+}
+
+.bocra-toc-sidebar__list a:focus {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+.bocra-toc-content {
+  min-width: 0;
+}
+
+.bocra-toc-content__section {
+  scroll-margin-top: 5rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--bocra-sector-border);
+}
+
+.bocra-toc-content__section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.bocra-toc-content__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-toc-content__subtitle {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-toc-content__prose {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--cds-text-primary, #161616);
+  max-width: 68ch;
+}
+
+.bocra-toc-content__prose + .bocra-toc-content__prose {
+  margin-top: 1rem;
+}
+
+.bocra-toc-content__list-item {
+  margin: 0.85rem 0 0;
+  padding-left: 0.25rem;
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-toc-content__list-item strong {
+  font-weight: 600;
+  color: var(--bocra-sector-ink);
+}
+
+.bocra-toc-content__bullet-list {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-toc-content__bullet-list li {
+  margin-bottom: 0.5rem;
+}
+
+.bocra-toc-content__link {
+  color: var(--cds-link-primary, #0f62fe);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.bocra-toc-content__link:hover {
+  text-decoration: underline;
+}
+
+.bocra-toc-content__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1.5rem;
+}

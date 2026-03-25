@@ -13,6 +13,10 @@
   border-bottom: none;
 }
 
+.leadspace-expanded__container.leadspace-expanded__container--tall {
+  padding-top: 100px;
+}
+
 .leadspace-expanded__container--tall .leadspace-expanded__row {
   min-height: 24rem;
 }
@@ -105,19 +109,58 @@
   margin-bottom: 0.5rem;
 }
 
+.expressive-heading-02 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-tile-group__heading.expressive-heading-02 {
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
 .expressive-heading-05,
 .leadspace-expanded__heading {
-  font-size: 52px;
-  font-weight: 300;
+  font-size: 1.875rem; /* 30px — mobile */
+  font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0;
   color: var(--cds-text-primary, #161616);
 }
 
+@media (min-width: 480px) {
+  .expressive-heading-05,
+  .leadspace-expanded__heading {
+    font-size: 2.25rem; /* 36px */
+  }
+}
+
+@media (min-width: 672px) {
+  .expressive-heading-05,
+  .leadspace-expanded__heading {
+    font-size: 3rem; /* 48px */
+  }
+}
+
+@media (min-width: 1056px) {
+  .expressive-heading-05,
+  .leadspace-expanded__heading {
+    font-size: 4.5rem; /* 72px — large / max */
+  }
+}
+
 .text-color-blue-60,
 .enhanced-title {
   color: var(--cds-link-primary, #0f62fe);
+}
+
+.bocra-hero-industry-rotate {
+  transition: color 0.45s ease;
 }
 
 .lead-in {
@@ -200,6 +243,8 @@
 /* Latest news (standalone section below hero) */
 section.cds--grid.bocra-latest-news {
   border-bottom: none;
+  padding-top: 0px;
+  padding-bottom: 100px;
 }
 
 .bocra-latest-news__inner {
@@ -219,29 +264,164 @@ section.cds--grid.bocra-latest-news {
   flex-direction: column;
 }
 
-.leadspace-newsfeed--section {
+.leadspace-newsfeed--tiles {
   height: auto;
   padding: 0;
-  max-width: 48rem;
+  max-width: none;
 }
 
-.leadspace-newsfeed--section .leadspace-newsfeed__list {
-  flex: 0 1 auto;
+/* IBM.com–style tile group: one bordered frame, 1px gutters as dividers, image left / content right */
+.ibmcom-tile-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  background: var(--cds-border-subtle-01, #e0e0e0);
+  border: 1px solid var(--cds-border-subtle-01, #e0e0e0);
 }
 
 @media (min-width: 672px) {
-  .leadspace-newsfeed--section .leadspace-newsfeed__list {
-    display: grid;
+  .ibmcom-tile-group {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
-    align-content: start;
   }
 }
 
 @media (min-width: 1056px) {
-  .leadspace-newsfeed:not(.leadspace-newsfeed--section) {
-    padding: 2rem 0 2rem 1rem;
+  .ibmcom-tile-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.ibmcom-tile {
+  margin: 0;
+  min-width: 0;
+}
+
+.ibmcom-tile[hidden] {
+  display: none !important;
+}
+
+.ibmcom-tile__outer {
+  height: 100%;
+  border: none;
+  background: var(--cds-layer-02, #ffffff);
+}
+
+.ibmcom-tile__wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  min-height: 0;
+  padding: 12px;
+}
+
+.ibmcom-tile__image {
+  flex: 0 0 50%;
+  width: 50%;
+  min-width: 0;
+  align-self: flex-start;
+  position: relative;
+  overflow: hidden;
+  background: var(--cds-layer-accent-01, #e0e0e0);
+}
+
+.ibmcom-tile__image::after {
+  content: '';
+  display: block;
+  padding-bottom: 100%;
+}
+
+.ibmcom-tile__image-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ibmcom-tile__image-el--pos-1 {
+  object-position: 22% center;
+}
+
+.ibmcom-tile__image-el--pos-2 {
+  object-position: 55% center;
+}
+
+.ibmcom-tile__image-el--pos-3 {
+  object-position: 78% center;
+}
+
+.ibmcom-tile__content {
+  padding: 0 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.ibmcom-tile__label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: 0.32px;
+  text-transform: none;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.ibmcom-tile__text {
+  flex: 1;
+  min-height: 0;
+}
+
+.ibmcom-tile__text-inner {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.375;
+  margin: 0;
+  color: var(--cds-text-primary, #161616);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ibmcom-tile__action {
+  align-self: flex-end;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  min-width: 2rem;
+  padding: 0;
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+}
+
+.ibmcom-tile__action:hover {
+  text-decoration: underline;
+}
+
+.ibmcom-tile__action svg {
+  flex-shrink: 0;
+}
+
+.ibmcom-tile__action .cds--assistive-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .leadspace-newsfeed__heading {
@@ -258,81 +438,6 @@ section.cds--grid.bocra-latest-news {
   margin: 0;
   padding: 0;
   flex: 1;
-}
-
-.newsfeed__item {
-  padding: 0 0 1.25rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
-}
-
-.newsfeed__item:last-of-type {
-  border-bottom: none;
-  margin-bottom: 0;
-}
-
-.newsfeed__item[hidden] {
-  display: none !important;
-}
-
-.newsfeed__item p {
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.43;
-  margin: 0 0 0.5rem;
-  color: var(--cds-text-primary, #161616);
-}
-
-.newsfeed__item-footer {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--cds-link-primary, #0f62fe);
-  text-decoration: none;
-}
-
-.newsfeed__item-footer:hover {
-  text-decoration: underline;
-}
-
-.newsfeed__item-footer svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
-  flex-shrink: 0;
-}
-
-.newsfeed__pagination-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-top: auto;
-  padding-top: 1.25rem;
-}
-
-.newsfeed__pagination-container button {
-  min-width: 2.5rem;
-  height: 2.5rem;
-  padding: 0 0.5rem;
-  font-size: 0.875rem;
-  font-family: inherit;
-  color: var(--cds-text-primary, #161616);
-  background: var(--cds-layer-01, #f4f4f4);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background 0.1s;
-}
-
-.newsfeed__pagination-container button:hover {
-  background: var(--cds-layer-hover-01, #e8e8e8);
-}
-
-.newsfeed__pagination-container button.active {
-  background: var(--cds-layer-selected-01, #e0e0e0);
-  border-color: var(--cds-border-strong-01, #8d8d8d);
-  font-weight: 600;
 }
 
 /* Optional Carbon column class hooks (no-op layout; grid handles width) */

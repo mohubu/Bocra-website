@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account | BOCRA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/auth/signin.css" />
+    <link rel="stylesheet" href="../src/styles/auth/forms.css" />
+    <script type="module" src="../src/auth/signup.js"></script>
+  </head>
+  <body class="bocra-signin-body">
+    <header aria-label="BOCRA" class="cds--header">
+      <div class="bocra-shell__contain cds--header__inner">
+        <div class="bx--header__logo">
+          <a aria-label="BOCRA" href="/">
+            <img src="/assets/bocra-logo.svg" alt="BOCRA" width="81" height="32" />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocra-signin" id="main-content">
+      <div class="bocra-shell__contain bocra-signin__inner">
+        <section class="bocra-signin__panel" aria-labelledby="signup-title">
+          <div class="bocra-signin__content">
+            <h1 id="signup-title" class="bocra-signin__title">Create a BOCRA account</h1>
+            <p class="bocra-signin__subtitle">
+              Already have an account? <a href="/auth/signin.html">Sign in</a>
+            </p>
+
+            <form class="bocra-signin__form" id="signup-form" novalidate>
+              <div class="bocra-signin__field">
+                <label for="signup-name">Full name <span class="field-req">*</span></label>
+                <input id="signup-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Thabo Mogale" />
+              </div>
+              <div class="bocra-signin__field">
+                <label for="signup-email">Email <span class="field-req">*</span></label>
+                <input id="signup-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+              </div>
+              <div class="bocra-signin__field">
+                <label for="signup-phone">Phone (optional)</label>
+                <input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="+267..." />
+              </div>
+              <div class="bocra-signin__field">
+                <label for="signup-password">Password <span class="field-req">*</span></label>
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Minimum 8 characters" />
+              </div>
+              <div class="bocra-signin__field">
+                <label for="signup-confirm">Confirm password <span class="field-req">*</span></label>
+                <input id="signup-confirm" name="confirm" type="password" autocomplete="new-password" required placeholder="Re-enter your password" />
+              </div>
+
+              <div id="signup-error" class="auth-error" hidden></div>
+
+              <button class="bocra-signin__submit" type="submit" id="signup-btn">
+                Create account
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+
+            <p class="bocra-signin__help">
+              By creating an account you agree to BOCRA's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.
+            </p>
+          </div>
+        </section>
+
+        <section class="bocra-signin__visual" aria-hidden="true">
+          <div class="bocra-visual bocra-visual--orb"></div>
+          <div class="bocra-visual bocra-visual--path"></div>
+          <div class="bocra-visual bocra-visual--diamond-lg"></div>
+          <div class="bocra-visual bocra-visual--diamond-sm"></div>
+          <div class="bocra-visual bocra-visual--node-a"></div>
+          <div class="bocra-visual bocra-visual--node-b"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bocra-signin-footer">
+      <nav aria-label="Footer">
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms of use</a>
+      </nav>
+      <p>Powered by BOCRA security</p>
+    </footer>
+  </body>
+</html>

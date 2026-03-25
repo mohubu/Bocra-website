@@ -55,15 +55,86 @@ Website portal for the **Botswana Communications Regulatory Authority (BOCRA)** 
    bun run preview
    ```
 
+## Module Status
+
+### Pages
+
+| Status | Page | File | Description |
+|--------|------|------|-------------|
+| ✅ Done | Home | `index.html` | Landing page with hero, news feed, sector cards, self-service grid |
+| ✅ Done | ICT Licensing Frameworks | `ict-licensing-frameworks.html` | Licensing document browser with keyword search & FAQ accordion |
+| ✅ Done | Internet Sector | `internet.html` | Internet regulation overview with sector-specific content |
+| ✅ Done | Sign In | `signin.html` | Authentication form with validation |
+| ✅ Done | Sign Up | `signup.html` | New account registration |
+| ✅ Done | Forgot Password | `forgot-password.html` | Password recovery request |
+| ✅ Done | Reset Password | `reset-password.html` | Password reset form |
+| ✅ Done | Dashboard | `dashboard.html` | Authenticated user portal (licence overview, applications) |
+| ✅ Done | My Complaints | `my-complaints.html` | User's filed complaints list |
+| ✅ Done | File a Complaint | `complaints.html` | Complaint submission form |
+| ✅ Done | Track Complaint | `track-complaint.html` | Complaint status tracker |
+| ✅ Done | Account | `account.html` | User account / profile management |
+
+### Shared Components (JS)
+
+| Status | Module | File | Description |
+|--------|--------|------|-------------|
+| ✅ Done | Global Shell | `src/shell.js` | Header, footer, mobile nav, mega-menu bootstrap |
+| ✅ Done | Mega Menu | `src/mega-menu.js` | Full navigation with 5 sections (About, Licensing, Consumer, Digital, Media) |
+| ✅ Done | Carbon Icons | `src/carbon-icons.jsx` | React-based icon rendering from `@carbon/icons-react` |
+| ✅ Done | News Feed | `src/leadspace-newsfeed.js` | Paginated latest-news carousel on the home page |
+| ✅ Done | Dashboard Logic | `src/dashboard.js` | Dashboard page interactions and sign-out |
+| ✅ Done | Licensing Page | `src/licensing-page.js` | Document filtering, keyword search, tabs |
+| ✅ Done | FAQ Accordion | `src/faq-licensing.js` | Expandable FAQ section for licensing |
+| ✅ Done | Sign-in Logic | `src/signin.js` | Form validation and auth flow |
+
+### Stylesheets (CSS)
+
+| Status | Module | File |
+|--------|--------|------|
+| ✅ Done | Shell & Header | `src/bocra-shell.css` |
+| ✅ Done | Hero / Leadspace | `src/leadspace-expanded.css` |
+| ✅ Done | Sector Cards | `src/sector-strip.css` |
+| ✅ Done | Self-Service Grid | `src/self-service.css` |
+| ✅ Done | Dashboard | `src/dashboard.css` |
+| ✅ Done | ICT Licensing | `src/ict-licensing.css` |
+| ✅ Done | Internet Page | `src/internet-page.css` |
+| ✅ Done | Sign-in | `src/signin.css` |
+
+### Sector Pages (from navigation)
+
+| Status | Section | Notes |
+|--------|---------|-------|
+| ✅ Done | Internet | Built — `internet.html` |
+| 🚧 Pending | Postal | Links to external `bocra.org.bw` — local page not yet built |
+| 🚧 Pending | Broadcasting | Links to external `bocra.org.bw` — local page not yet built |
+| 🚧 Pending | Telecommunications | Links to external `bocra.org.bw` — local page not yet built |
+
+### Mega-Menu Sections (content areas)
+
+| Status | Section | Notes |
+|--------|---------|-------|
+| 🚧 Pending | About BOCRA | Profile, Leadership, Strategy, Careers — all link to external `bocra.org.bw` |
+| ✅ Done | Licensing | Apply, Renew, Type Approval, Framework — portal pages built |
+| 🚧 Pending | Consumer Protection | Rights, Complaints forms built; Tariffs & comparison tools pending |
+| 🚧 Pending | Digital Services | Internet page built; Domain registry, Cybersecurity, Data dashboards pending |
+| 🚧 Pending | Media | Media Centre, Events, Contact — all link to external `bocra.org.bw` |
+
 ## Project Structure
 
 ```
 Bocra-website/
 ├── index.html                      # Home page
-├── ict-licensing-frameworks.html   # ICT licensing frameworks page
-├── dashboard.html                  # Dashboard page
-├── signin.html                     # Sign-in page
+├── ict-licensing-frameworks.html   # ICT licensing frameworks
 ├── internet.html                   # Internet sector page
+├── signin.html                     # Sign-in page
+├── signup.html                     # Sign-up page
+├── forgot-password.html            # Forgot password
+├── reset-password.html             # Reset password
+├── dashboard.html                  # User dashboard
+├── my-complaints.html              # User complaints list
+├── complaints.html                 # File a complaint
+├── track-complaint.html            # Track complaint status
+├── account.html                    # Account management
 ├── vite.config.js                  # Vite configuration (multi-page setup)
 ├── package.json
 ├── public/                         # Static assets (copied as-is to dist)

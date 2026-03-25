@@ -11,13 +11,13 @@ export default defineConfig({
     transformer: 'lightningcss',
   },
   plugins: [react()],
+  resolve: {
+    alias: { '@': resolve(__dirname, 'src') },
+  },
   build: {
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        licensing: resolve(__dirname, 'ict-licensing-frameworks.html'),
-        dashboard: resolve(__dirname, 'dashboard.html'),
-        signin: resolve(__dirname, 'signin.html'),
         internet: resolve(__dirname, 'internet.html'),
         postal: resolve(__dirname, 'postal.html'),
         broadcasting: resolve(__dirname, 'broadcasting.html'),

@@ -1,66 +1,72 @@
 import '@carbon/styles/css/styles.min.css';
+import { requireAuth, setupSignOutButton } from '../lib/auth.js';
+import { API } from '../lib/api.js';
+import { injectYear } from '../lib/utils.js';
 
 const SESSION_KEY = 'bocra_dashboard_session';
-
-/** Prototype counts; replace with API response when available. */
-const DEFAULT_COUNTS = {
-  complaints: 2,
-  licences: 1,
-  applications: 0,
-  typeApproval: 0,
-  domains: 0,
-  payments: 1,
-  messages: 3,
-};
 
 const ACTIONS = [
   {
     id: 'complaints',
-    title: 'Complaints',
-    desc: 'Track and respond to consumer complaints.',
-    href: 'https://www.bocra.org.bw/',
+    title: 'My Complaints',
+    desc: 'View and track your submitted complaints.',
+    href: '/portal/my-complaints.html',
     countKey: 'complaints',
+  },
+  {
+    id: 'file-complaint',
+    title: 'File a Complaint',
+    desc: 'Submit a new complaint to BOCRA.',
+    href: '/portal/complaints.html',
+    countKey: null,
+  },
+  {
+    id: 'track',
+    title: 'Track Complaint',
+    desc: 'Track any complaint by reference number.',
+    href: '/portal/track-complaint.html',
+    countKey: null,
   },
   {
     id: 'licences',
     title: 'Licences',
     desc: 'Active licences and renewals due.',
-    href: './ict-licensing-frameworks.html',
+    href: '/ict-licensing-frameworks.html',
     countKey: 'licences',
   },
   {
     id: 'applications',
     title: 'Applications',
     desc: 'Draft and submitted licence applications.',
-    href: './signin.html',
+    href: '/portal/dashboard.html',
     countKey: 'applications',
   },
   {
     id: 'type-approval',
-    title: 'Type approval',
+    title: 'Type Approval',
     desc: 'Equipment approvals in progress.',
-    href: 'https://www.bocra.org.bw/',
+    href: '/portal/dashboard.html',
     countKey: 'typeApproval',
   },
   {
     id: 'domains',
-    title: '.bw domains',
+    title: '.bw Domains',
     desc: 'Domain registrations linked to your account.',
     href: 'https://nic.bw/',
     countKey: 'domains',
   },
   {
     id: 'payments',
-    title: 'Payments & invoices',
+    title: 'Payments & Invoices',
     desc: 'Outstanding fees and receipts.',
-    href: 'https://www.bocra.org.bw/',
+    href: '/portal/dashboard.html',
     countKey: 'payments',
   },
   {
     id: 'messages',
     title: 'Messages',
     desc: 'Notices and updates from BOCRA.',
-    href: 'https://www.bocra.org.bw/',
+    href: '/portal/dashboard.html',
     countKey: 'messages',
   },
 ];
@@ -68,47 +74,37 @@ const ACTIONS = [
 function readSession() {
   try {
     const raw = sessionStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
 }
 
 function displayNameFromEmail(email) {
   if (!email || typeof email !== 'string') return 'User';
   const local = email.split('@')[0] || '';
-  const words = local.replace(/[._-]+/g, ' ').trim();
-  if (!words) return 'User';
-  return words
-    .split(' ')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-    .join(' ');
+  return local.replace(/[._-]+/g, ' ').trim().split(' ')
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') || 'User';
 }
 
 function formatWhen(iso) {
-  if (!iso) return '—';
+  if (!iso) return '\u2014';
   try {
     const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleString(undefined, {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    });
-  } catch {
-    return iso;
-  }
+    return isNaN(d.getTime()) ? iso : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  } catch { return iso; }
 }
 
-function redirectToSignIn() {
-  const next = encodeURIComponent('dashboard.html');
-  window.location.href = `./signin.html?next=${next}`;
+async function fetchComplaintCount() {
+  try {
+    const res = await fetch(`${API}/api/complaints?page=1&limit=1`, { credentials: 'include' });
+    if (!res.ok) return 0;
+    const data = await res.json();
+    return data.total || 0;
+  } catch { return 0; }
 }
 
-function renderDashboard(session) {
+function renderDashboard(session, counts) {
   const email = session.email || '';
   const name = session.displayName || displayNameFromEmail(email);
-  const counts = { ...DEFAULT_COUNTS, ...(session.counts || {}) };
 
   const greeting = document.getElementById('dashboard-greeting');
   const subtitle = document.getElementById('dashboard-subtitle');
@@ -120,7 +116,7 @@ function renderDashboard(session) {
   const elType = document.getElementById('dashboard-user-type');
   const elLogin = document.getElementById('dashboard-user-last-login');
   if (elName) elName.textContent = name;
-  if (elEmail) elEmail.textContent = email || '—';
+  if (elEmail) elEmail.textContent = email || '\u2014';
   if (elType) elType.textContent = session.accountType || 'Individual';
   if (elLogin) elLogin.textContent = formatWhen(session.signedInAt);
 
@@ -128,12 +124,15 @@ function renderDashboard(session) {
   if (!list) return;
 
   list.innerHTML = ACTIONS.map((action) => {
-    const n = Number(counts[action.countKey] ?? 0);
-    const safe = Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
-    const countClass =
-      safe === 0 ? 'bocra-dashboard-tile__count bocra-dashboard-tile__count--zero' : 'bocra-dashboard-tile__count';
-    const label =
-      safe === 0 ? `${action.title}: no pending items` : `${action.title}: ${safe} pending or in progress`;
+    const n = action.countKey ? Number(counts[action.countKey] ?? 0) : -1;
+    const safe = n >= 0 && Number.isFinite(n) ? Math.max(0, Math.floor(n)) : -1;
+    const countClass = safe === 0
+      ? 'bocra-dashboard-tile__count bocra-dashboard-tile__count--zero'
+      : 'bocra-dashboard-tile__count';
+
+    const countHtml = safe >= 0
+      ? `<span class="${countClass}" aria-label="${action.title}: ${safe} items">${safe}</span>`
+      : '';
 
     return `
       <li>
@@ -142,34 +141,21 @@ function renderDashboard(session) {
             <h3 class="bocra-dashboard-tile__title">${action.title}</h3>
             <p class="bocra-dashboard-tile__desc">${action.desc}</p>
           </div>
-          <span class="${countClass}" aria-label="${label}">${safe}</span>
+          ${countHtml}
         </a>
       </li>`;
   }).join('');
 }
 
-function setupSignOut() {
-  const btn = document.getElementById('dashboard-sign-out');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    sessionStorage.removeItem(SESSION_KEY);
-    window.location.href = './signin.html';
-  });
-}
+document.addEventListener('DOMContentLoaded', async () => {
+  injectYear();
+  const user = await requireAuth();
+  if (!user) return;
+  setupSignOutButton('#dashboard-sign-out');
 
-function setFooterYear() {
-  document.querySelectorAll('[data-bocra-year]').forEach((el) => {
-    el.textContent = String(new Date().getFullYear());
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
   const session = readSession();
-  if (!session || !session.email) {
-    redirectToSignIn();
-    return;
-  }
-  renderDashboard(session);
-  setupSignOut();
-  setFooterYear();
+  const complaintCount = await fetchComplaintCount();
+  const counts = { complaints: complaintCount, licences: 0, applications: 0, typeApproval: 0, domains: 0, payments: 0, messages: 0 };
+
+  renderDashboard(session || { email: user.email, displayName: user.name }, counts);
 });

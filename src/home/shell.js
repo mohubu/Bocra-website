@@ -1,7 +1,7 @@
 import '@carbon/styles/css/styles.min.css';
 // Page-specific styles are loaded via <link> in each HTML file so the browser can
 // fetch CSS in parallel with JS (faster first paint than CSS-only-via-imports).
-import { mountCarbonIcons } from './carbon-icons.jsx';
+import { mountCarbonIcons } from './icons.jsx';
 import './mega-menu.js';
 
 document.addEventListener('DOMContentLoaded', () => {

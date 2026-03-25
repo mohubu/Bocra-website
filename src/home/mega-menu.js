@@ -1,4 +1,4 @@
-import { mountCarbonIcons } from './carbon-icons.jsx';
+import { mountCarbonIcons } from './icons.jsx';
 
 const ARROW =
   '<span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span>';

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File a Complaint | BOCRA Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/portal/dashboard.css" />
+    <link rel="stylesheet" href="../src/styles/portal/complaints.css" />
+    <script type="module" src="../src/portal/complaints.js"></script>
+  </head>
+  <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <a href="#main-content" class="cds--assistive-text bocra-dashboard-skip">Skip to main content</a>
+
+    <header class="bocra-dashboard-header" role="banner">
+      <div class="bocra-shell__contain bocra-dashboard-header__inner">
+        <a href="/portal/dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="/assets/bocra-logo.svg" alt="" width="81" height="32" />
+        </a>
+        <div class="bocra-dashboard-header__actions">
+          <a href="/portal/dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="/portal/my-complaints.html" class="bocra-dashboard-header__link">My Complaints</a>
+          <a href="/portal/account.html" class="bocra-dashboard-header__link">Account</a>
+          <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocra-dashboard-main" id="main-content">
+      <div class="bocra-shell__contain">
+        <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/portal/dashboard.html">Dashboard</a> <span aria-hidden="true">/</span> File a complaint
+        </nav>
+
+        <div class="bocra-dashboard-intro">
+          <h1 class="bocra-dashboard-title">File a complaint</h1>
+          <p class="bocra-dashboard-lead">
+            Have you exhausted your service provider's complaint process without a satisfactory resolution?
+            Submit your complaint to BOCRA for formal review and investigation.
+          </p>
+        </div>
+
+        <!-- Step indicator -->
+        <div class="complaint-steps" role="list" aria-label="Form progress">
+          <div class="complaint-step complaint-step--active" data-step="1" role="listitem">
+            <span class="complaint-step__number">1</span>
+            <span class="complaint-step__label">Service details</span>
+          </div>
+          <div class="complaint-step" data-step="2" role="listitem">
+            <span class="complaint-step__number">2</span>
+            <span class="complaint-step__label">Complaint details</span>
+          </div>
+          <div class="complaint-step" data-step="3" role="listitem">
+            <span class="complaint-step__number">3</span>
+            <span class="complaint-step__label">Review &amp; submit</span>
+          </div>
+        </div>
+
+        <!-- Alert banner (hidden by default) -->
+        <div class="complaint-alert complaint-alert--error" id="form-error" hidden role="alert"></div>
+        <div class="complaint-alert complaint-alert--success" id="form-success" hidden role="status"></div>
+
+        <form id="complaint-form" class="complaint-form" novalidate>
+          <!-- Step 1: Service details -->
+          <fieldset class="complaint-fieldset" id="step-1">
+            <legend class="complaint-fieldset__legend">Service provider &amp; type</legend>
+
+            <div class="complaint-field">
+              <label for="serviceProvider">Service provider <span class="complaint-field__req">*</span></label>
+              <select id="serviceProvider" name="serviceProvider" required>
+                <option value="">Select a provider</option>
+                <option value="BTC">Botswana Telecommunications Corporation (BTC)</option>
+                <option value="Mascom">Mascom Wireless</option>
+                <option value="Orange">Orange Botswana</option>
+                <option value="BotswanaPost">Botswana Post</option>
+                <option value="DStv">DStv / MultiChoice</option>
+                <option value="GabzFM">Gabz FM</option>
+                <option value="YaronaFM">Yarona FM</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="complaint-field">
+              <label for="serviceType">Service type <span class="complaint-field__req">*</span></label>
+              <select id="serviceType" name="serviceType" required>
+                <option value="">Select a service type</option>
+                <option value="mobile">Mobile / Telecommunications</option>
+                <option value="internet">Internet / Broadband</option>
+                <option value="broadcasting">Broadcasting (TV / Radio)</option>
+                <option value="postal">Postal services</option>
+              </select>
+            </div>
+
+            <div class="complaint-field">
+              <label for="operatorRef">Operator complaint reference (if any)</label>
+              <input type="text" id="operatorRef" name="operatorRef" placeholder="e.g. BTC-2025-12345" />
+              <span class="complaint-field__help">Enter the reference number from your original complaint to the service provider.</span>
+            </div>
+
+            <div class="complaint-nav">
+              <span></span>
+              <button type="button" class="bocra-btn bocra-btn--primary" id="btn-next-1">
+                Next: Complaint details
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Step 2: Complaint details -->
+          <fieldset class="complaint-fieldset" id="step-2" hidden>
+            <legend class="complaint-fieldset__legend">Describe your complaint</legend>
+
+            <div class="complaint-field">
+              <label for="subject">Subject / title <span class="complaint-field__req">*</span></label>
+              <input type="text" id="subject" name="subject" required maxlength="200" placeholder="Brief summary of your complaint" />
+            </div>
+
+            <div class="complaint-field">
+              <label for="description">Full description <span class="complaint-field__req">*</span></label>
+              <textarea id="description" name="description" required rows="6" placeholder="Describe what happened, when it started, and what steps you have already taken with the service provider."></textarea>
+              <span class="complaint-field__help">Include dates, locations, and any relevant account numbers.</span>
+            </div>
+
+            <div class="complaint-field">
+              <label for="reliefSought">Relief sought</label>
+              <textarea id="reliefSought" name="reliefSought" rows="3" placeholder="What outcome are you looking for? (e.g. refund, service restoration, compensation)"></textarea>
+            </div>
+
+            <div class="complaint-nav">
+              <button type="button" class="bocra-btn bocra-btn--ghost" id="btn-back-2">
+                <span aria-hidden="true">&larr;</span> Back
+              </button>
+              <button type="button" class="bocra-btn bocra-btn--primary" id="btn-next-2">
+                Next: Review
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Step 3: Review & submit -->
+          <fieldset class="complaint-fieldset" id="step-3" hidden>
+            <legend class="complaint-fieldset__legend">Review your complaint</legend>
+
+            <div class="complaint-review">
+              <dl class="complaint-review__dl">
+                <div class="complaint-review__row">
+                  <dt>Service provider</dt>
+                  <dd id="review-provider">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Service type</dt>
+                  <dd id="review-type">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Subject</dt>
+                  <dd id="review-subject">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Description</dt>
+                  <dd id="review-description">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Relief sought</dt>
+                  <dd id="review-relief">&mdash;</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="complaint-nav">
+              <button type="button" class="bocra-btn bocra-btn--ghost" id="btn-back-3">
+                <span aria-hidden="true">&larr;</span> Edit
+              </button>
+              <button type="submit" class="bocra-btn bocra-btn--primary" id="btn-submit">
+                Submit complaint
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </main>
+
+    <footer class="bocra-dashboard-footer">
+      <div class="bocra-shell__contain bocra-dashboard-footer__inner">
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <nav aria-label="Dashboard footer">
+          <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
+          <a href="/portal/dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

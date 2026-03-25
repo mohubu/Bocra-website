@@ -7,21 +7,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./src/bocra-shell.css" />
-    <link rel="stylesheet" href="./src/dashboard.css" />
-    <link rel="modulepreload" href="./src/dashboard.js" />
-    <script type="module" src="./src/dashboard.js"></script>
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/portal/dashboard.css" />
+    <link rel="modulepreload" href="../src/portal/dashboard.js" />
+    <script type="module" src="../src/portal/dashboard.js"></script>
   </head>
   <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
     <a href="#main-content" class="cds--assistive-text bocra-dashboard-skip">Skip to main content</a>
 
     <header class="bocra-dashboard-header" role="banner">
       <div class="bocra-shell__contain bocra-dashboard-header__inner">
-        <a href="./index.html" class="bocra-dashboard-header__brand" aria-label="BOCRA home">
-          <img src="./assets/bocra-logo.svg" alt="" width="81" height="32" />
+        <a href="/portal/dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="/assets/bocra-logo.svg" alt="" width="81" height="32" />
         </a>
         <div class="bocra-dashboard-header__actions">
-          <a href="./index.html" class="bocra-dashboard-header__link">Public site</a>
+          <a href="/portal/my-complaints.html" class="bocra-dashboard-header__link">My Complaints</a>
+          <a href="/portal/account.html" class="bocra-dashboard-header__link">Account</a>
           <button type="button" class="bocra-dashboard-header__signout" id="dashboard-sign-out">Sign out</button>
         </div>
       </div>
@@ -40,11 +41,11 @@
             <dl class="bocra-dashboard-dl">
               <div class="bocra-dashboard-dl__row">
                 <dt>Name</dt>
-                <dd id="dashboard-user-name">—</dd>
+                <dd id="dashboard-user-name">&mdash;</dd>
               </div>
               <div class="bocra-dashboard-dl__row">
                 <dt>Email</dt>
-                <dd id="dashboard-user-email">—</dd>
+                <dd id="dashboard-user-email">&mdash;</dd>
               </div>
               <div class="bocra-dashboard-dl__row">
                 <dt>Account</dt>
@@ -52,7 +53,7 @@
               </div>
               <div class="bocra-dashboard-dl__row">
                 <dt>Signed in</dt>
-                <dd id="dashboard-user-last-login">—</dd>
+                <dd id="dashboard-user-last-login">&mdash;</dd>
               </div>
             </dl>
           </div>
@@ -68,10 +69,10 @@
 
     <footer class="bocra-dashboard-footer">
       <div class="bocra-shell__contain bocra-dashboard-footer__inner">
-        <p>© <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
         <nav aria-label="Dashboard footer">
           <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
-          <a href="./index.html">Home</a>
+          <a href="/index.html">Public site</a>
         </nav>
       </div>
     </footer>

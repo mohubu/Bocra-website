@@ -5,14 +5,88 @@ const ARROW =
 const MOBILE_CHEVRON =
   '<span class="bocra-carbon-icon-slot bocra-mobile-accordion-chevron" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>';
 
+function linkLabel(link) {
+  return typeof link === 'string' ? link : link.text;
+}
+
+function linkHref(link) {
+  return typeof link === 'string' ? null : link.href ?? null;
+}
+
+function renderMegaMenuLink(link) {
+  const label = linkLabel(link);
+  const href = linkHref(link);
+  if (href) {
+    return `<a href="${href}" class="cds--mega-menu__link">
+          ${label}
+          ${ARROW}
+        </a>`;
+  }
+  return `<button type="button" class="cds--mega-menu__link">
+          ${label}
+          ${ARROW}
+        </button>`;
+}
+
+function sectionPrimaryHref(section) {
+  const first = section.links?.[0];
+  if (!first) return null;
+  return linkHref(first);
+}
+
+function renderFlatMenuRows(sections) {
+  return sections
+    .map((s) => {
+      const href = sectionPrimaryHref(s);
+      if (!href) return '';
+      return `<a href="${href}" class="bocra-mega-menu__flat-link">
+    <span class="bocra-mega-menu__flat-link__body">
+      <span class="bocra-mega-menu__flat-link__title">${s.label}</span>
+      <span class="bocra-mega-menu__flat-link__desc">${s.desc}</span>
+    </span>
+    ${ARROW}
+  </a>`;
+    })
+    .join('');
+}
+
+/** Desktop: all items in #mm-content (no sidebar list). Mobile: same markup in #mm-sidebar-items (content column hidden). */
+function renderFlatMenuContent(data) {
+  const mmContent = qs('mm-content');
+  if (!mmContent || !data?.sections) return;
+  mmContent.innerHTML = `
+    <div class="cds--mega-menu__content-title">${data.title}</div>
+    <div class="bocra-mega-menu__flat" role="list">
+      ${renderFlatMenuRows(data.sections)}
+    </div>`;
+  mountCarbonIcons(mmContent);
+}
+
+function renderMobileFlatMenu(data, sidebarItems) {
+  if (!data || !sidebarItems) return;
+  sidebarItems.innerHTML = `<div class="bocra-mega-menu__flat bocra-mega-menu__flat--mobile" role="list">
+    ${renderFlatMenuRows(data.sections)}
+  </div>`;
+  mountCarbonIcons(sidebarItems);
+}
+
 const menuData = {
   about: {
     title: 'About BOCRA',
+    flatContent: true,
     sections: [
-      { id: 'profile', label: 'Profile & Mandate', desc: "BOCRA's statutory mandate, history, and regulatory framework under the Communications Regulatory Authority Act 2012.", links: ['Mandate & legislation', 'History of regulation', 'Regulatory framework', 'International relations'] },
-      { id: 'leadership', label: 'Leadership', desc: 'Board of Directors, Executive Management Team, and organisational structure.', links: ['Board of directors', 'Executive team', 'Organogram', 'Board committees'] },
-      { id: 'strategy', label: 'Strategy & Plans', desc: "BOCRA's strategic plan, annual performance reports, and corporate objectives.", links: ['Strategic plan 2024–29', 'Annual performance reports', 'Corporate objectives', 'Regulatory agenda'] },
-      { id: 'careers', label: 'Careers & Procurement', desc: 'Current vacancies at BOCRA and supplier or contractor opportunities.', links: ['Current vacancies', 'Internship programme', 'Supplier database (EOI)', 'Tender notices'] },
+      {
+        id: 'profile',
+        label: 'Profile',
+        desc: 'Overview of the Botswana Communications Regulatory Authority, its role, and mandate.',
+        links: [{ text: 'Profile', href: '/profile.html#profile' }],
+      },
+      {
+        id: 'history',
+        label: 'History Of Communication Regulation',
+        desc: 'How communications regulation has developed in Botswana.',
+        links: [{ text: 'History Of Communication Regulation', href: '/profile.html#history' }],
+      },
     ],
   },
   licensing: {
@@ -45,10 +119,26 @@ const menuData = {
   media: {
     title: 'Media',
     sections: [
-      { id: 'mediacenter', label: 'Media Centre', desc: 'Official press releases, speeches, and media resources from BOCRA for journalists and the public.', links: ['Press releases', 'CEO speeches', 'Media kit', 'Photo gallery'] },
-      { id: 'news', label: 'News & Press Releases', desc: 'Latest regulatory news, decisions, and public notices published by BOCRA.', links: ['All news', 'Regulatory decisions', 'Public notices', 'BOCRA Hackathon 2025'] },
-      { id: 'events', label: 'Events & Calendar', desc: 'Upcoming public consultations, stakeholder forums, and industry events organised or attended by BOCRA.', links: ['Event calendar', 'Public consultations', 'Stakeholder forums', 'Subscribe to updates'] },
-      { id: 'contact', label: 'Contact BOCRA', desc: 'Get in touch with BOCRA by phone, email, WhatsApp, or in person at our Independence Avenue offices in Gaborone.', links: ['Contact details', 'Office directions', 'Media enquiries', 'Feedback form'] },
+      {
+        id: 'news',
+        label: 'News',
+        desc: 'Press releases, regulatory notices, and public announcements from BOCRA.',
+        links: [
+          { text: 'All news', href: '/news.html' },
+          { text: 'Press releases', href: 'https://www.bocra.org.bw/' },
+          { text: 'Public notices', href: 'https://www.bocra.org.bw/' },
+        ],
+      },
+      {
+        id: 'events-speeches',
+        label: 'Events and speeches',
+        desc: 'Stakeholder forums, consultations, and official speeches.',
+        links: [
+          { text: 'Events', href: '/news.html#events' },
+          { text: 'Speeches', href: '/news.html#speeches' },
+          { text: 'Public consultations', href: 'https://www.bocra.org.bw/' },
+        ],
+      },
     ],
   },
 };
@@ -124,15 +214,7 @@ function renderSection(section) {
     <div class="cds--mega-menu__content-title">${section.label}</div>
     <div class="cds--mega-menu__content-desc">${section.desc}</div>
     <div class="cds--mega-menu__links">
-      ${section.links
-        .map(
-          (l) => `
-        <button type="button" class="cds--mega-menu__link">
-          ${l}
-          ${ARROW}
-        </button>`
-        )
-        .join('')}
+      ${section.links.map((l) => renderMegaMenuLink(l)).join('')}
     </div>`;
   mountCarbonIcons(mmContent);
 }
@@ -151,15 +233,7 @@ function renderMobileSidebarAccordion(data, sidebarItems) {
     <div class="cds--mega-menu__sidebar-panel${i === 0 ? ' is-open' : ''}" data-panel-for="${s.id}">
       <div class="cds--mega-menu__content-desc">${s.desc}</div>
       <div class="cds--mega-menu__links">
-        ${s.links
-          .map(
-            (l) => `
-          <button type="button" class="cds--mega-menu__link">
-            ${l}
-            ${ARROW}
-          </button>`
-          )
-          .join('')}
+        ${s.links.map((l) => renderMegaMenuLink(l)).join('')}
       </div>
     </div>`
     )
@@ -185,7 +259,22 @@ function openMenu(key) {
   });
 
   sidebarTitle.textContent = data.title;
-  if (isMobileTabletView()) {
+  megaMenu.classList.toggle('bocra-mega-menu--flat', Boolean(data.flatContent));
+
+  if (data.flatContent) {
+    if (isMobileTabletView()) {
+      renderMobileFlatMenu(data, sidebarItems);
+      if (mobileBackTimer) {
+        window.clearTimeout(mobileBackTimer);
+        mobileBackTimer = null;
+      }
+      megaMenu.classList.remove('bocra-mobile-backward');
+      megaMenu.classList.add('bocra-mobile-forward');
+    } else {
+      sidebarItems.innerHTML = '';
+      renderFlatMenuContent(data);
+    }
+  } else if (isMobileTabletView()) {
     renderMobileSidebarAccordion(data, sidebarItems);
     if (mobileBackTimer) {
       window.clearTimeout(mobileBackTimer);
@@ -221,6 +310,7 @@ function closeMenu() {
   }
   if (megaMenu) megaMenu.classList.remove('cds--mega-menu--open');
   if (megaMenu) {
+    megaMenu.classList.remove('bocra-mega-menu--flat');
     megaMenu.classList.remove('bocra-mobile-forward');
     megaMenu.classList.remove('bocra-mobile-backward');
   }
@@ -305,6 +395,7 @@ function initMegaMenu() {
   sidebarItems.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-section]');
     if (!btn || !activeMenu) return;
+    if (menuData[activeMenu].flatContent) return;
     const sectionId = btn.dataset.section;
     const section = menuData[activeMenu].sections.find((s) => s.id === sectionId);
     if (!section) return;

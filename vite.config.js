@@ -18,10 +18,12 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        news: resolve(__dirname, 'news.html'),
         internet: resolve(__dirname, 'internet.html'),
         postal: resolve(__dirname, 'postal.html'),
         broadcasting: resolve(__dirname, 'broadcasting.html'),
         telecommunications: resolve(__dirname, 'telecommunications.html'),
+        profile: resolve(__dirname, 'profile.html'),
       },
     },
   },

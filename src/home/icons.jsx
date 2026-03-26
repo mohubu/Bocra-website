@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import {
   ArrowRight,
+  ChartLine,
   ChevronDown,
   Close,
   DocumentDownload,
@@ -10,6 +11,7 @@ import {
   FaceNeutral,
   FaceSatisfied,
   License,
+  Locked,
   LogoFacebook,
   LogoInstagram,
   LogoLinkedin,
@@ -22,11 +24,14 @@ import {
   PlayFilledAlt,
   Search,
   Security,
+  Star,
+  UserMultiple,
 } from '@carbon/icons-react';
 
 /** Maps `data-carbon-icon` values to @carbon/icons-react components (same glyphs as Carbon Web). */
 const ICONS = {
   ArrowRight,
+  ChartLine,
   ChevronDown,
   Close,
   DocumentDownload,
@@ -36,6 +41,7 @@ const ICONS = {
   FaceNeutral,
   FaceSatisfied,
   License,
+  Locked,
   LogoFacebook,
   LogoInstagram,
   LogoLinkedin,
@@ -48,6 +54,8 @@ const ICONS = {
   PlayFilledAlt,
   Search,
   Security,
+  Star,
+  UserMultiple,
 };
 
 /**

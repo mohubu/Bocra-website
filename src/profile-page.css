@@ -1,0 +1,673 @@
+/* Profile page (IBM About-style leadspace + side navigation). */
+
+.bocra-profile-page {
+  --bocra-sector-primary: #c60751;
+  --bocra-sector-primary-hover: #a50645;
+  --bocra-sector-ink: #3d051c;
+  /* Profile hero: min-height uses svh with a 550px cap from 768px up. */
+  --bocra-profile-hero-min-height: 0;
+}
+
+/* Leadspace hero: full-bleed photo as background of inset container (IBM About pattern). */
+.cmp-leadspace__wrapper.bocra-profile-hero {
+  width: 100%;
+  max-width: 100%;
+  background: var(--cds-layer-02, #ffffff);
+  border-bottom: none;
+  border-image: none;
+}
+
+/* Hero outer width = shell inner column (content max minus horizontal padding). */
+.bocra-profile-hero__container {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+  max-width: min(
+    calc(var(--bocra-content-max-width) - 2 * var(--bocra-content-inline-padding)),
+    calc(100% - 2 * var(--bocra-content-inline-padding))
+  );
+  min-height: clamp(18rem, 55svh, 30rem);
+  background-color: #2b2b2b;
+  background-image:
+    linear-gradient(
+      105deg,
+      rgba(43, 43, 43, 0.97) 0%,
+      rgba(43, 43, 43, 0.9) 35%,
+      rgba(43, 43, 43, 0.5) 55%,
+      rgba(43, 43, 43, 0.12) 75%,
+      transparent 100%
+    ),
+    url('/assets/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .bocra-profile-page {
+    --bocra-profile-hero-min-height: min(75svh, 550px);
+  }
+
+  .bocra-profile-hero__container {
+    min-height: var(--bocra-profile-hero-min-height);
+  }
+}
+
+@media (min-width: 1056px) {
+  .bocra-profile-page {
+    --bocra-profile-hero-min-height: min(78svh, 550px);
+  }
+}
+
+.bocra-profile-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Values band: full-width section between vision and Our Origin (aligned to shell). */
+.bocra-profile-page .bocra-profile-values-band {
+  background: var(--cds-layer-02, #ffffff);
+}
+
+/* Vision band: same layout as newsroom annual promo; image distinct from annual report tile. */
+.bocra-profile-page .bocra-profile-vision-band .bocra-newsroom-annual-report-link {
+  min-height: min(24rem, 75vh);
+}
+
+.bocra-profile-page .bocra-profile-vision-band .bocra-profile-vision-band__visual {
+  background-image: url('/assets/hero.jpg');
+  background-size: cover;
+  background-position: center 42%;
+}
+
+/* Text sits on the dark gradient side; keep type white. */
+.bocra-profile-page .bocra-profile-hero__container .bocra-cmp-breadcrumb__list,
+.bocra-profile-page .bocra-profile-hero__container .cmp-breadcrumb__item {
+  color: #ffffff;
+}
+
+.bocra-profile-page .bocra-profile-hero__container .bocra-cmp-breadcrumb__item-link,
+.bocra-profile-page .bocra-profile-hero__container .cmp-breadcrumb__item-link {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.bocra-profile-page .bocra-profile-hero__container .bocra-cmp-breadcrumb__item-link:hover,
+.bocra-profile-page .bocra-profile-hero__container .cmp-breadcrumb__item-link:hover {
+  text-decoration: underline;
+}
+
+.bocra-profile-page .bocra-profile-hero__container .bocra-cmp-breadcrumb__item--current {
+  color: #ffffff;
+}
+
+.bocra-profile-page .bocra-profile-hero__container .bocra-profile-hero__heading {
+  color: #ffffff;
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.bocra-profile-page .bocra-profile-hero__container .cmp-leadspace__copy {
+  color: #ffffff;
+}
+
+.bocra-profile-page .bocra-profile-hero__container .cmp-leadspace__copy p {
+  color: #ffffff;
+  opacity: 0.95;
+}
+
+.bocra-profile-page .bocra-profile-hero__container .cmp-leadspace__content-body {
+  max-width: 44ch;
+}
+
+.bocra-profile-page .bocra-profile-hero__container .cmp-leadspace__content {
+  padding: 2.75rem 1.25rem 3.25rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 672px) {
+  .bocra-profile-page .bocra-profile-hero__container .cmp-leadspace__content {
+    padding: 3.25rem 2rem 3.75rem;
+  }
+}
+
+.bocra-profile-page .bocra-profile-hero__container .cmp-leadspace__content-header {
+  margin-bottom: 1.25rem;
+}
+
+/* IBM-style “What … does” intro band (full width, two-column flex) */
+.bocra-profile-page .intro-section--flex.fullwidth-intro-section {
+  background: var(--cds-layer-02, #ffffff);
+  border-bottom: none;
+  border-image: none;
+}
+
+.bocra-profile-page .fullwidth-intro-section + .fullwidth-intro-section .intro-section--inner {
+  padding-top: 2.5rem;
+}
+
+@media (min-width: 672px) {
+  .bocra-profile-page .fullwidth-intro-section + .fullwidth-intro-section .intro-section--inner {
+    padding-top: 3rem;
+  }
+}
+
+.bocra-profile-page .intro-section--inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 3rem;
+  align-items: start;
+  padding-top: 3rem;
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 672px) {
+  .bocra-profile-page .intro-section--inner {
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+    gap: 2.5rem 4rem;
+    padding-top: 3.5rem;
+    padding-bottom: 4rem;
+  }
+}
+
+.bocra-profile-page .bocra-origin-intro .intro-section--inner {
+  padding-bottom: 0;
+}
+
+.bocra-profile-page .intro-section--heading-wrapper {
+  min-width: 0;
+}
+
+.bocra-profile-page .expressive-heading-05 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-profile-page #bocra-origin-heading {
+  font-size: 60px;
+}
+
+.bocra-profile-page .enhanced-title {
+  display: inline-block;
+  font-size: 60px;
+}
+
+.bocra-profile-page .intro-section--content-wrapper {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bocra-profile-page .intro-section--content-wrapper .expressive-heading-03 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-profile-page .intro-section--content-wrapper .cms-richtext p {
+  margin: 0;
+  font-size: 24px;
+}
+
+.bocra-profile-page .bocra-origin-intro .cms-richtext p {
+  font-size: 16px;
+}
+
+.bocra-profile-page section[aria-labelledby="what-bocra-does-heading"] .cms-richtext p {
+  font-size: 24px;
+}
+
+.bocra-profile-page .bocra-intro-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.bocra-profile-page .bocra-intro-link-list li {
+  margin: 0;
+  border: none;
+}
+
+.bocra-profile-page .bocra-intro-link-list__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: fit-content;
+  padding: 0.875rem 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.375;
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+  transition: color 0.1s ease;
+}
+
+.bocra-profile-page .bocra-intro-link-list__link:hover {
+  color: var(--cds-link-primary-hover, #0043ce);
+  text-decoration: underline;
+}
+
+.bocra-profile-page .bocra-intro-link-list__link:focus-visible {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+.bocra-profile-page .bocra-intro-link-list__link svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+/* About main body: same vertical rhythm as sector TOC layouts, without the grid wrapper. */
+.bocra-profile-page .bocra-profile-toc-content {
+  padding: 3rem 0 4.5rem;
+}
+
+@media (max-width: 1055px) {
+  .bocra-profile-page .bocra-profile-toc-content {
+    padding-top: 2.5rem;
+  }
+}
+
+/* IBM.com CTA block: left rail heading + right-hand tile grid (Carbon / Plex marketing pattern) */
+.bocra-profile-page .bocra-cta-section--values {
+  margin: 2.5rem 0 3rem;
+  padding-top: 0.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.bocra-profile-page .bocra-values-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 1056px) {
+  .bocra-profile-page .bocra-values-layout {
+    /* Title column + four value tiles (IBM title-plus-items pattern) */
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 2.4fr);
+    gap: 2rem 3rem;
+    align-items: start;
+  }
+}
+
+.bocra-profile-page .bocra-content-block-heading--values-sidebar {
+  margin: 0;
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+  max-width: 14ch;
+}
+
+.bocra-profile-page .bocra-values-layout__grid {
+  min-width: 0;
+}
+
+.bocra-profile-page .bocra-content-layout__body--tight.bocra-values-layout__grid {
+  display: block;
+}
+
+.bocra-profile-page .bocra-values-layout .bocra-helper-wrapper--less-space {
+  margin: 0;
+  padding: 0;
+}
+
+.bocra-profile-page .bocra-cta-block-item-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 672px) {
+  .bocra-profile-page .bocra-cta-block-item-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    row-gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1056px) {
+  .bocra-profile-page .bocra-cta-block-item-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 2.5rem;
+  }
+}
+
+.bocra-profile-page .bocra-cta-block-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.bocra-profile-page .bocra-cta-block-item__media {
+  margin-bottom: 1.125rem;
+  line-height: 0;
+  color: var(--cds-link-primary, #0f62fe);
+}
+
+/* @carbon/icons-react via mountCarbonIcons (data-carbon-icon) */
+.bocra-profile-page .bocra-cta-block-item__carbon-icon {
+  display: inline-flex;
+  line-height: 0;
+  vertical-align: top;
+}
+
+.bocra-profile-page .bocra-cta-block-item__carbon-icon svg {
+  display: block;
+}
+
+.bocra-profile-page .bocra-cta-block-item__heading {
+  margin: 0 0 0.625rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-profile-page .bocra-cta-block-item__copy {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 1rem;
+}
+
+.bocra-profile-page .bocra-cta-block-item__copy p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-profile-page .bocra-cta-block-item__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.375;
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+  outline: none;
+}
+
+.bocra-profile-page .bocra-cta-block-item__cta:hover {
+  color: var(--cds-link-primary-hover, #0043ce);
+  text-decoration: underline;
+}
+
+.bocra-profile-page .bocra-cta-block-item__cta:focus-visible {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+.bocra-profile-page .bocra-cta-block-item__cta svg {
+  flex-shrink: 0;
+}
+
+/* Regulatory history timeline (IBM About–style filter tabs + horizontal media row) */
+.bocra-profile-page .bocra-history-timeline {
+  scroll-margin-top: 5rem;
+  background: var(--cds-layer-02, #ffffff);
+  border-top: none;
+  border-image: none;
+  padding-top: 2.75rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 672px) {
+  .bocra-profile-page .bocra-history-timeline {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+}
+
+.bocra-profile-page .bocra-filter-tabs__desktop {
+  display: block;
+}
+
+.bocra-profile-page .bocra-filter-tabs__mobile {
+  display: none;
+}
+
+@media (max-width: 671px) {
+  .bocra-profile-page .bocra-filter-tabs__desktop {
+    display: none;
+  }
+
+  .bocra-profile-page .bocra-filter-tabs__mobile {
+    display: block;
+  }
+}
+
+.bocra-profile-page .bocra-filter-tabs__tablist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: fit-content;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.bocra-profile-page .bocra-filter-tabs__tablist > li {
+  margin: 0;
+  width: fit-content;
+  flex: 0 0 auto;
+  min-width: max-content;
+}
+
+.bocra-profile-page .bocra-filter-tabs__tab {
+  width: 100%;
+  margin: 0;
+  padding: 0.875rem 48px 1rem;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--cds-text-secondary, #525252);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.bocra-profile-page .bocra-filter-tabs__tab:hover {
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-profile-page .bocra-filter-tabs__tab:focus-visible {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: -2px;
+}
+
+.bocra-profile-page .bocra-filter-tabs__tab--active {
+  color: var(--cds-text-primary, #161616);
+  font-weight: 600;
+  border-bottom-color: var(--bocra-sector-primary, #c60751);
+}
+
+.bocra-profile-page .bocra-history-timeline__panels-wrap {
+  background: unset;
+  border-top: none;
+  border-image: none;
+}
+
+.bocra-profile-page .bocra-filter-tabs__panels {
+  padding: 2rem 0 2.5rem;
+}
+
+@media (min-width: 672px) {
+  .bocra-profile-page .bocra-filter-tabs__panels {
+    padding: 2.5rem 0 3rem;
+  }
+}
+
+.bocra-profile-page .bocra-filter-tabs__panel:not(.bocra-filter-tabs__panel--active) {
+  display: none;
+}
+
+.bocra-profile-page .bocra-filter-tabs__panel--active {
+  display: block;
+}
+
+.bocra-profile-page .bocra-timeline-panel {
+  margin: 0;
+}
+
+.bocra-profile-page .bocra-timeline-panel__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 672px) {
+  .bocra-profile-page .bocra-timeline-panel__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 2rem 3rem;
+    align-items: center;
+  }
+}
+
+.bocra-profile-page .bocra-timeline-panel__date {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-profile-page .bocra-timeline-panel__heading {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--cds-text-primary, #161616);
+}
+
+@media (min-width: 1056px) {
+  .bocra-profile-page .bocra-timeline-panel__heading {
+    font-size: 1.5rem;
+  }
+}
+
+.bocra-profile-page .bocra-timeline-panel__copy .cms-richtext p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-profile-page .bocra-timeline-panel__media {
+  margin: 0;
+  min-width: 0;
+}
+
+.bocra-profile-page .bocra-timeline-panel__media-aspect {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--cds-layer-02, #ffffff);
+  border: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+}
+
+.bocra-profile-page .bocra-timeline-panel__media-aspect img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile accordion (Carbon-like) */
+.bocra-profile-page .bocra-history-accordion {
+  border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+}
+
+.bocra-profile-page .bocra-history-accordion__item {
+  border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+}
+
+.bocra-profile-page .bocra-history-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0 1rem 0.125rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.375;
+  color: var(--cds-text-primary, #161616);
+  cursor: pointer;
+  list-style: none;
+}
+
+.bocra-profile-page .bocra-history-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.bocra-profile-page .bocra-history-accordion__summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.125rem) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.bocra-profile-page .bocra-history-accordion__item[open] .bocra-history-accordion__summary::after {
+  transform: translateY(0.125rem) rotate(225deg);
+}
+
+.bocra-profile-page .bocra-history-accordion__body {
+  padding: 0 0 1.25rem;
+}
+
+.bocra-profile-page .bocra-timeline-panel--accordion .bocra-timeline-panel__row {
+  gap: 1.25rem;
+}

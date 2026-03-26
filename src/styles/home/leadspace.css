@@ -270,6 +270,31 @@ section.cds--grid.bocra-latest-news {
   max-width: none;
 }
 
+.bocra-latest-news__heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.bocra-latest-news__heading {
+  margin: 0;
+}
+
+.bocra-latest-news__view-all {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bocra-latest-news__view-all:hover {
+  text-decoration: underline;
+}
+
 /* IBM.com–style tile group: one bordered frame, 1px gutters as dividers, image left / content right */
 .ibmcom-tile-group {
   display: grid;

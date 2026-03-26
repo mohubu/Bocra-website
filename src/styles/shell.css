@@ -379,6 +379,17 @@ main.bocra-main {
   max-height: min(480px, 70vh);
 }
 
+/* About (flat): no left sidebar list — all destinations live in #mm-content */
+@media (min-width: 1056px) {
+  .bocra-mega-menu--flat .cds--mega-menu__layout {
+    grid-template-columns: 1fr 260px;
+  }
+
+  .bocra-mega-menu--flat .cds--mega-menu__sidebar {
+    display: none;
+  }
+}
+
 @media (max-width: 1055px) {
   .cds--mega-menu__layout {
     grid-template-columns: 200px 1fr 220px;
@@ -731,6 +742,79 @@ main.bocra-main {
 .cds--mega-menu__link:hover {
   color: var(--cds-link-primary-hover, #0043ce);
   text-decoration: underline;
+}
+
+/* Flat mega menu (single column of links + descriptions, no nested link lists) */
+.bocra-mega-menu__flat {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+}
+
+.bocra-mega-menu__flat .cds--mega-menu__content-title {
+  margin-bottom: 1rem;
+}
+
+.bocra-mega-menu__flat-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.1s;
+}
+
+.bocra-mega-menu__flat-link:last-child {
+  border-bottom: none;
+}
+
+.bocra-mega-menu__flat-link:hover .bocra-mega-menu__flat-link__title {
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: underline;
+}
+
+.bocra-mega-menu__flat-link__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.bocra-mega-menu__flat-link__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-mega-menu__flat-link__desc {
+  font-size: 0.875rem;
+  color: var(--cds-text-secondary, #525252);
+  line-height: 1.5;
+}
+
+.bocra-mega-menu__flat-link .bocra-carbon-icon-slot {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  opacity: 0.45;
+}
+
+.bocra-mega-menu__flat-link:hover .bocra-carbon-icon-slot {
+  opacity: 0.85;
+}
+
+@media (max-width: 1055px) {
+  .bocra-mega-menu__flat--mobile {
+    padding: 0 0 0.5rem;
+  }
+
+  .bocra-mega-menu__flat--mobile .bocra-mega-menu__flat-link {
+    padding: 0.75rem 1rem;
+    margin: 0 -1rem;
+    border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  }
 }
 
 .cds--mega-menu__aside {

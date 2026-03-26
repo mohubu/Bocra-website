@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Botswana Communications Regulatory Authority</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles/shell.css" />
+    <link rel="stylesheet" href="./src/sector-page.css" />
+    <link rel="stylesheet" href="./src/styles/pages/newsroom.css" />
+    <link rel="stylesheet" href="./src/profile-page.css" />
+    <link rel="modulepreload" href="./src/home/shell.js" />
+    <script type="module" src="./src/home/shell.js"></script>
+    <script type="module" src="./src/pages/profile-timeline.js"></script>
+  </head>
+  <body class="bocra-site" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <a href="#main-content" class="cds--assistive-text" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0">Skip to main content</a>
+
+    <header class="cds--header" role="banner">
+      <div class="bocra-shell__contain cds--header__inner">
+        <a href="/" class="cds--header__name" aria-label="BOCRA Home">
+          <img class="bocra-logo" src="./assets/bocra-logo.svg" width="81" height="32" alt="" />
+        </a>
+
+        <button
+          type="button"
+          class="bocra-header__menu-toggle"
+          id="bocra-menu-toggle"
+          aria-expanded="false"
+          aria-controls="bocra-header-nav"
+          aria-label="Open menu"
+        >
+          <span
+            class="bocra-carbon-icon-slot bocra-header__menu-toggle-icon bocra-header__menu-toggle-icon--open"
+            data-carbon-icon="Menu"
+            data-carbon-size="20"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="bocra-carbon-icon-slot bocra-header__menu-toggle-icon bocra-header__menu-toggle-icon--close"
+            data-carbon-icon="Close"
+            data-carbon-size="20"
+            aria-hidden="true"
+          ></span>
+        </button>
+
+        <nav class="cds--header__nav" id="bocra-header-nav" aria-label="BOCRA main navigation">
+          <button type="button" class="cds--header__menu-item" data-menu="about" aria-expanded="false" aria-haspopup="true">
+            About
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="cds--header__menu-item" data-menu="licensing" aria-expanded="false" aria-haspopup="true">
+            Licensing
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="cds--header__menu-item" data-menu="consumer" aria-expanded="false" aria-haspopup="true">
+            Consumer Protection
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="cds--header__menu-item" data-menu="digital" aria-expanded="false" aria-haspopup="true">
+            Digital Services
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="cds--header__menu-item" data-menu="media" aria-expanded="false" aria-haspopup="true">
+            Media
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="ChevronDown" data-carbon-size="16" aria-hidden="true"></span>
+          </button>
+        </nav>
+
+        <div class="cds--header__global">
+          <a class="cds--header__action" href="/ict-licensing-frameworks.html#doc-keyword" aria-label="Search documents">
+            <span class="bocra-carbon-icon-slot" data-carbon-icon="Search" data-carbon-size="20" aria-hidden="true"></span>
+          </a>
+          <a class="cds--btn--primary signin" href="/signin.html">Sign in</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="cds--mega-menu" id="mega-menu" role="navigation" aria-label="Sub-navigation">
+      <div class="bocra-shell__contain">
+        <div class="cds--mega-menu__layout">
+          <div class="cds--mega-menu__sidebar">
+            <div class="cds--mega-menu__sidebar-title" id="mm-sidebar-title"></div>
+            <div id="mm-sidebar-items"></div>
+          </div>
+          <div class="cds--mega-menu__content" id="mm-content"></div>
+          <div class="cds--mega-menu__aside">
+            <div class="cds--mega-menu__aside-title">Quick actions</div>
+            <a class="cds--mega-menu__action" href="/signin.html">
+              Online Portal <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span>
+            </a>
+            <a class="cds--mega-menu__action" href="https://www.bocra.org.bw/">
+              Type Approval <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span>
+            </a>
+            <a class="cds--mega-menu__action" href="https://www.bocra.org.bw/">
+              Licence Verification <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span>
+            </a>
+            <a class="cds--mega-menu__action" href="https://nic.bw/">
+              Register a Domain <span class="bocra-carbon-icon-slot" data-carbon-icon="ArrowRight" data-carbon-size="16" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cds--mega-menu__overlay" id="mm-overlay" aria-hidden="true"></div>
+
+    <main class="bocra-main bocra-sector-page bocra-profile-page" id="main-content">
+      <div class="cmp-leadspace__wrapper bocra-profile-hero">
+        <section class="cmp-leadspace__section bocra-profile-hero__section" aria-labelledby="profile-leadspace-heading">
+          <!-- Inset leadspace: same max-width as main content (IBM About — hero does not span full viewport). -->
+          <div class="bocra-shell__contain bocra-profile-hero__container">
+            <div class="cmp-leadspace__content bocra-profile-hero__content">
+              <div class="cmp-leadspace__row cmp-leadspace__content-header bocra-leadspace__content-header">
+                <nav class="cmp-breadcrumb bocra-cmp-breadcrumb" aria-label="Breadcrumb" role="navigation">
+                  <ol class="cmp-breadcrumb__list bocra-cmp-breadcrumb__list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                    <li class="cmp-breadcrumb__item bocra-cmp-breadcrumb__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                      <a class="cmp-breadcrumb__item-link bocra-cmp-breadcrumb__item-link" itemprop="item" href="/">
+                        <span class="body-short-01" itemprop="name">Home</span>
+                      </a>
+                      <meta itemprop="position" content="1" />
+                    </li>
+                    <li class="cmp-breadcrumb__item bocra-cmp-breadcrumb__item bocra-cmp-breadcrumb__item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                      <span class="body-short-01" itemprop="name">About</span>
+                      <meta itemprop="position" content="2" />
+                    </li>
+                  </ol>
+                </nav>
+
+                <h1 class="cmp-leadspace__heading bocra-leadspace__heading bocra-profile-hero__heading" id="profile-leadspace-heading">
+                  About BOCRA
+                </h1>
+              </div>
+
+              <div class="cmp-leadspace__content-body">
+                <div class="cmp-leadspace__row">
+                  <div class="cmp-leadspace__description">
+                    <div class="cmp-leadspace__copy bocra-leadspace__copy" id="profile-leadspace-subheading">
+                      <div class="cms-richtext">
+                        <p>About BOCRA’s mandate, direction, and how we deliver regulatory outcomes for Botswana’s communications sector.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cmp-leadspace__action bocra-leadspace__action" role="group" aria-label="Profile actions">
+                  <a class="bocra-btn bocra-btn--primary" href="/signin.html">Apply For A License</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="intro-section--flex fullwidth-intro-section" aria-labelledby="what-bocra-does-heading">
+        <div class="bocra-shell__contain intro-section--inner">
+          <div class="intro-section--heading-wrapper">
+            <h2 class="expressive-heading-05" id="what-bocra-does-heading">
+              <span class="enhanced-title">What BOCRA does</span>
+            </h2>
+          </div>
+          <div class="intro-section--content-wrapper">
+            <div class="expressive-heading-03">
+              <div class="cms-richtext">
+                <p>
+                  BOCRA’s mission is to regulate the communications sector for the promotion of competition, innovation, consumer protection and universal access—supporting a connected and digitally driven society through fair, transparent and forward-looking oversight of telecommunications, ICT, broadcasting, postal services and related matters.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="bocra-newsroom-annual-band cds--grid theme-white bocra-profile-vision-band"
+        aria-labelledby="profile-vision-heading"
+      >
+        <div class="bocra-shell__contain bocra-newsroom-annual-band__contain">
+          <article
+            class="bocra-newsroom-annual-report-link bocra-newsroom-annual-report-link--static cds--css-grid"
+            aria-labelledby="profile-vision-heading"
+          >
+            <div class="cds--col-span-8 first bocra-newsroom-annual-report__copy">
+              <div class="wd_featureboxes_middle_feature wd_featureboxes-vertical">
+                <div id="bocra-featurebox-profile-vision" class="wd_featurebox_container wd_featurebox-standard">
+                  <div class="wd_featurebox_title">Vision</div>
+                  <div class="wd_featurebox">
+                    <h2 id="profile-vision-heading">A connected and digitally driven society</h2>
+                    <p>
+                      The outcome BOCRA pursues through fair, transparent regulation of telecommunications, ICT, broadcasting,
+                      postal services and related matters in Botswana.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cds--col-span-8 bocra-newsroom-annual-report__visual bocra-profile-vision-band__visual" aria-hidden="true"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bocra-profile-values-band" aria-labelledby="profile-values-heading">
+        <div class="bocra-shell__contain">
+          <div class="bocra-cta-section bocra-cta-section--values" id="profile-values" aria-labelledby="profile-values-heading">
+            <div class="bocra-content-layout bocra-content-layout--with-children bocra-values-layout">
+              <h3 class="bocra-content-block-heading bocra-content-block-heading--values-sidebar" id="profile-values-heading">
+                Values
+              </h3>
+              <div class="bocra-content-layout__body bocra-content-layout__body--tight bocra-values-layout__grid">
+                <div class="bocra-helper-wrapper bocra-helper-wrapper--less-space">
+                  <div class="bocra-cta-block-item-row" role="list">
+                    <article class="bocra-cta-block-item" role="listitem">
+                      <div class="bocra-cta-block-item__media" aria-hidden="true">
+                        <span
+                          class="bocra-carbon-icon-slot bocra-cta-block-item__carbon-icon"
+                          data-carbon-icon="Star"
+                          data-carbon-size="32"
+                        ></span>
+                      </div>
+                      <h4 class="bocra-cta-block-item__heading">Excellence</h4>
+                      <div class="bocra-cta-block-item__copy">
+                        <p>
+                          We will strive to be the world-class leader in the provision of regulatory services through committed teams and
+                          impeccable customer service.
+                        </p>
+                      </div>
+                      <a
+                        class="bocra-cta-block-item__cta"
+                        href="https://www.bocra.org.bw/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Learn more
+                        <svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" aria-hidden="true" viewBox="0 0 20 20">
+                          <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+                        </svg>
+                      </a>
+                    </article>
+                    <article class="bocra-cta-block-item" role="listitem">
+                      <div class="bocra-cta-block-item__media" aria-hidden="true">
+                        <span
+                          class="bocra-carbon-icon-slot bocra-cta-block-item__carbon-icon"
+                          data-carbon-icon="ChartLine"
+                          data-carbon-size="32"
+                        ></span>
+                      </div>
+                      <h4 class="bocra-cta-block-item__heading">Proactiveness</h4>
+                      <div class="bocra-cta-block-item__copy">
+                        <p>
+                          We will be forward looking in the delivery of our mandate, to keep up with evolving industry trends.
+                        </p>
+                      </div>
+                      <a
+                        class="bocra-cta-block-item__cta"
+                        href="https://www.bocra.org.bw/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Learn more
+                        <svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" aria-hidden="true" viewBox="0 0 20 20">
+                          <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+                        </svg>
+                      </a>
+                    </article>
+                    <article class="bocra-cta-block-item" role="listitem">
+                      <div class="bocra-cta-block-item__media" aria-hidden="true">
+                        <span
+                          class="bocra-carbon-icon-slot bocra-cta-block-item__carbon-icon"
+                          data-carbon-icon="Locked"
+                          data-carbon-size="32"
+                        ></span>
+                      </div>
+                      <h4 class="bocra-cta-block-item__heading">Integrity</h4>
+                      <div class="bocra-cta-block-item__copy">
+                        <p>
+                          In the execution of our mandate we will demonstrate openness, honesty and accountability in all our decisions.
+                        </p>
+                      </div>
+                      <a
+                        class="bocra-cta-block-item__cta"
+                        href="https://www.bocra.org.bw/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Learn more
+                        <svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" aria-hidden="true" viewBox="0 0 20 20">
+                          <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+                        </svg>
+                      </a>
+                    </article>
+                    <article class="bocra-cta-block-item" role="listitem">
+                      <div class="bocra-cta-block-item__media" aria-hidden="true">
+                        <span
+                          class="bocra-carbon-icon-slot bocra-cta-block-item__carbon-icon"
+                          data-carbon-icon="UserMultiple"
+                          data-carbon-size="32"
+                        ></span>
+                      </div>
+                      <h4 class="bocra-cta-block-item__heading">People</h4>
+                      <div class="bocra-cta-block-item__copy">
+                        <p>
+                          We believe that our people are key to driving our success through their commitment and excellence. We shall therefore
+                          harness and develop individual skills and strengths to work as one.
+                        </p>
+                      </div>
+                      <a
+                        class="bocra-cta-block-item__cta"
+                        href="https://www.bocra.org.bw/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Learn more
+                        <svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" aria-hidden="true" viewBox="0 0 20 20">
+                          <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+                        </svg>
+                      </a>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro-section--flex fullwidth-intro-section bocra-origin-intro" aria-labelledby="bocra-origin-heading">
+        <div class="bocra-shell__contain intro-section--inner">
+          <div class="intro-section--heading-wrapper">
+            <h2 class="expressive-heading-05" id="bocra-origin-heading">Our Origin</h2>
+          </div>
+          <div class="intro-section--content-wrapper">
+            <div class="expressive-heading-03">
+              <div class="cms-richtext">
+                <p>
+                  Botswana Communications Regulatory Authority (BOCRA) was established through the Communications Regulatory Authority Act, 2012 (CRA Act) on the 1st of April 2013 to regulate the communications sector in Botswana, comprising telecommunications, Internet and Information and Communications Technologies (ICTs), radio communications, broadcasting, postal services and related matters. The CRA Act replaced the Broadcasting Act [Cap 72:04], the Telecommunications Act [Cap 72:03], and caused the amendment of the Postal Services Act to create a converged or an integrated regulatory authority for the communications industry.
+                </p>
+              </div>
+            </div>
+            <ul class="bocra-intro-link-list" role="list">
+              <li>
+                <a class="bocra-intro-link-list__link" href="/profile.html#history">
+                  Learn more about our regulatory history
+                  <svg focusable="false" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+                    <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="bocra-history-timeline"
+        id="history"
+        aria-label="History of communication regulation"
+        data-bocra-history-tabs
+      >
+        <div class="bocra-filter-tabs">
+          <div class="bocra-filter-tabs__desktop">
+            <div class="bocra-shell__contain">
+              <ol
+                role="tablist"
+                class="bocra-filter-tabs__tablist"
+                aria-label="Regulatory history by period"
+              >
+                <li role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="bocra-history-tab-0"
+                    class="bocra-filter-tabs__tab bocra-filter-tabs__tab--active"
+                    aria-selected="true"
+                    aria-controls="bocra-history-panel-0"
+                    tabindex="0"
+                  >
+                    1996–1999
+                  </button>
+                </li>
+                <li role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="bocra-history-tab-1"
+                    class="bocra-filter-tabs__tab"
+                    aria-selected="false"
+                    aria-controls="bocra-history-panel-1"
+                    tabindex="-1"
+                  >
+                    2000–2006
+                  </button>
+                </li>
+                <li role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="bocra-history-tab-2"
+                    class="bocra-filter-tabs__tab"
+                    aria-selected="false"
+                    aria-controls="bocra-history-panel-2"
+                    tabindex="-1"
+                  >
+                    2007–2010
+                  </button>
+                </li>
+                <li role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="bocra-history-tab-3"
+                    class="bocra-filter-tabs__tab"
+                    aria-selected="false"
+                    aria-controls="bocra-history-panel-3"
+                    tabindex="-1"
+                  >
+                    2011–2015
+                  </button>
+                </li>
+                <li role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="bocra-history-tab-4"
+                    class="bocra-filter-tabs__tab"
+                    aria-selected="false"
+                    aria-controls="bocra-history-panel-4"
+                    tabindex="-1"
+                  >
+                    2016–2023
+                  </button>
+                </li>
+                <li role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="bocra-history-tab-5"
+                    class="bocra-filter-tabs__tab"
+                    aria-selected="false"
+                    aria-controls="bocra-history-panel-5"
+                    tabindex="-1"
+                  >
+                    2024–present
+                  </button>
+                </li>
+              </ol>
+            </div>
+
+            <div class="bocra-history-timeline__panels-wrap">
+              <div class="bocra-shell__contain">
+                <div class="bocra-filter-tabs__panels">
+                  <div
+                    role="tabpanel"
+                    id="bocra-history-panel-0"
+                    class="bocra-filter-tabs__panel bocra-filter-tabs__panel--active"
+                    aria-labelledby="bocra-history-tab-0"
+                  >
+                    <article class="bocra-timeline-panel">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 1996</p>
+                          <h3 class="bocra-timeline-panel__heading">Liberalisation begins</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              Approval of the Telecommunications Act of 1996 [No. 15 of 1996]; establishment of the Botswana Telecommunications Authority (BTA) and the beginning of liberalisation of the telecommunications market.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/telecoms.png"
+                              width="960"
+                              height="540"
+                              alt="Telecommunications sector imagery"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                  <div
+                    role="tabpanel"
+                    id="bocra-history-panel-1"
+                    class="bocra-filter-tabs__panel"
+                    aria-labelledby="bocra-history-tab-1"
+                    hidden
+                  >
+                    <article class="bocra-timeline-panel">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 2000</p>
+                          <h3 class="bocra-timeline-panel__heading">Institutional growth and regional leadership</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              Hosting of the Telecommunications Regulators Association of Southern Africa (TRASA) programme office. BOCRA moved into its own building (the current office). National roaming was suspended. BOCRA issued two rulings directing Botswana Telecommunications Corporation (BTC) to provide leased line capacity to two Internet service providers (ISPs).
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/hero.jpg"
+                              width="960"
+                              height="540"
+                              alt="BOCRA building exterior"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                  <div
+                    role="tabpanel"
+                    id="bocra-history-panel-2"
+                    class="bocra-filter-tabs__panel"
+                    aria-labelledby="bocra-history-tab-2"
+                    hidden
+                  >
+                    <article class="bocra-timeline-panel">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 2007</p>
+                          <h3 class="bocra-timeline-panel__heading">Service-neutral licensing</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              Introduction of the service-neutral licensing regime, leading to the birth of the BTC mobile phone service arm—beMOBILE.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/Untitled%20design%20(22).png"
+                              width="960"
+                              height="540"
+                              alt="Mobile communications services"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                  <div
+                    role="tabpanel"
+                    id="bocra-history-panel-3"
+                    class="bocra-filter-tabs__panel"
+                    aria-labelledby="bocra-history-tab-3"
+                    hidden
+                  >
+                    <article class="bocra-timeline-panel">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 2011</p>
+                          <h3 class="bocra-timeline-panel__heading">Cost models and tariffs</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              Directive on the implementation of the recommendations of the cost model and pricing framework for communications services in Botswana, leading to the reduction of wholesale and retail tariffs.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/Annual%20report.png"
+                              width="960"
+                              height="540"
+                              alt="Annual report cover"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                  <div
+                    role="tabpanel"
+                    id="bocra-history-panel-4"
+                    class="bocra-filter-tabs__panel"
+                    aria-labelledby="bocra-history-tab-4"
+                    hidden
+                  >
+                    <article class="bocra-timeline-panel">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 2016</p>
+                          <h3 class="bocra-timeline-panel__heading">Summits, ICT licensing and postal</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              BOCRA facilitated hosting of the Africa Internet Summit (AIS16) and the World Telecommunication Indicators Symposium (WTIS). BOCRA implemented the new ICT licensing framework and licensed postal operators under the new licensing framework.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/Postal.png"
+                              width="960"
+                              height="540"
+                              alt="Postal services"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                  <div
+                    role="tabpanel"
+                    id="bocra-history-panel-5"
+                    class="bocra-filter-tabs__panel"
+                    aria-labelledby="bocra-history-tab-5"
+                    hidden
+                  >
+                    <article class="bocra-timeline-panel">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">2024–present</p>
+                          <h3 class="bocra-timeline-panel__heading">Converged regulation today</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              BOCRA continues as Botswana’s integrated communications regulator under the Communications Regulatory Authority Act, 2012—overseeing telecommunications, Internet and ICTs, broadcasting, postal services and related matters in support of competition, innovation, consumer protection and universal access.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/name-photo.png"
+                              width="960"
+                              height="540"
+                              alt="BOCRA leadership"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bocra-filter-tabs__mobile">
+            <div class="bocra-shell__contain">
+              <div class="bocra-history-accordion">
+                <details class="bocra-history-accordion__item" open>
+                  <summary class="bocra-history-accordion__summary">1996–1999</summary>
+                  <div class="bocra-history-accordion__body">
+                    <article class="bocra-timeline-panel bocra-timeline-panel--accordion">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 1996</p>
+                          <h3 class="bocra-timeline-panel__heading">Liberalisation begins</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              Approval of the Telecommunications Act of 1996 [No. 15 of 1996]; establishment of the Botswana Telecommunications Authority (BTA) and the beginning of liberalisation of the telecommunications market.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/telecoms.png"
+                              width="960"
+                              height="540"
+                              alt="Telecommunications sector imagery"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                </details>
+                <details class="bocra-history-accordion__item">
+                  <summary class="bocra-history-accordion__summary">2000–2006</summary>
+                  <div class="bocra-history-accordion__body">
+                    <article class="bocra-timeline-panel bocra-timeline-panel--accordion">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 2000</p>
+                          <h3 class="bocra-timeline-panel__heading">Institutional growth and regional leadership</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              Hosting of the Telecommunications Regulators Association of Southern Africa (TRASA) programme office. BOCRA moved into its own building (the current office). National roaming was suspended. BOCRA issued two rulings directing Botswana Telecommunications Corporation (BTC) to provide leased line capacity to two Internet service providers (ISPs).
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/hero.jpg"
+                              width="960"
+                              height="540"
+                              alt="BOCRA building exterior"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                </details>
+                <details class="bocra-history-accordion__item">
+                  <summary class="bocra-history-accordion__summary">2007–2010</summary>
+                  <div class="bocra-history-accordion__body">
+                    <article class="bocra-timeline-panel bocra-timeline-panel--accordion">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 2007</p>
+                          <h3 class="bocra-timeline-panel__heading">Service-neutral licensing</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              Introduction of the service-neutral licensing regime, leading to the birth of the BTC mobile phone service arm—beMOBILE.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/Untitled%20design%20(22).png"
+                              width="960"
+                              height="540"
+                              alt="Mobile communications services"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                </details>
+                <details class="bocra-history-accordion__item">
+                  <summary class="bocra-history-accordion__summary">2011–2015</summary>
+                  <div class="bocra-history-accordion__body">
+                    <article class="bocra-timeline-panel bocra-timeline-panel--accordion">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 2011</p>
+                          <h3 class="bocra-timeline-panel__heading">Cost models and tariffs</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              Directive on the implementation of the recommendations of the cost model and pricing framework for communications services in Botswana, leading to the reduction of wholesale and retail tariffs.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/Annual%20report.png"
+                              width="960"
+                              height="540"
+                              alt="Annual report cover"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                </details>
+                <details class="bocra-history-accordion__item">
+                  <summary class="bocra-history-accordion__summary">2016–2023</summary>
+                  <div class="bocra-history-accordion__body">
+                    <article class="bocra-timeline-panel bocra-timeline-panel--accordion">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">1 January 2016</p>
+                          <h3 class="bocra-timeline-panel__heading">Summits, ICT licensing and postal</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              BOCRA facilitated hosting of the Africa Internet Summit (AIS16) and the World Telecommunication Indicators Symposium (WTIS). BOCRA implemented the new ICT licensing framework and licensed postal operators under the new licensing framework.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/Postal.png"
+                              width="960"
+                              height="540"
+                              alt="Postal services"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                </details>
+                <details class="bocra-history-accordion__item">
+                  <summary class="bocra-history-accordion__summary">2024–present</summary>
+                  <div class="bocra-history-accordion__body">
+                    <article class="bocra-timeline-panel bocra-timeline-panel--accordion">
+                      <div class="bocra-timeline-panel__row">
+                        <div class="bocra-timeline-panel__copy">
+                          <p class="bocra-timeline-panel__date">2024–present</p>
+                          <h3 class="bocra-timeline-panel__heading">Converged regulation today</h3>
+                          <div class="cms-richtext">
+                            <p>
+                              BOCRA continues as Botswana’s integrated communications regulator under the Communications Regulatory Authority Act, 2012—overseeing telecommunications, Internet and ICTs, broadcasting, postal services and related matters in support of competition, innovation, consumer protection and universal access.
+                            </p>
+                          </div>
+                        </div>
+                        <figure class="bocra-timeline-panel__media">
+                          <div class="bocra-timeline-panel__media-aspect">
+                            <img
+                              src="./assets/name-photo.png"
+                              width="960"
+                              height="540"
+                              alt="BOCRA leadership"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        </figure>
+                      </div>
+                    </article>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cds--tableofcontents__content" role="region" aria-label="About BOCRA content">
+        <div class="cds--tableofcontents__content-wrapper bocra-shell__contain">
+          <div class="bocra-toc-content bocra-profile-toc-content">
+              <section class="bocra-toc-content__section" id="profile" aria-label="Profile">
+                <h3 class="bocra-toc-content__subtitle">Core Business</h3>
+                <p class="bocra-toc-content__prose">
+                  The BOCRA will take the lead in areas that drive the advancement of the communications sector with the ultimate goal to drive the development of and enable universal access to enhanced services, economic opportunities, employment creation and sustainable growth necessary for the achievement of a Digitally Connected Society.
+                </p>
+                <p class="bocra-toc-content__prose">
+                  To achieve this goal, BOCRA will pursue six key success factors or strategic pillars as follows:
+                </p>
+                <ul class="bocra-toc-content__bullet-list">
+                  <li><strong>Competition</strong></li>
+                  <li><strong>Universal Access and Service</strong></li>
+                  <li><strong>Consumer Protection</strong></li>
+                  <li><strong>Resource Optimisation</strong></li>
+                  <li><strong>Talent Management</strong></li>
+                  <li><strong>Stakeholder Engagement</strong></li>
+                </ul>
+              </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer" class="cds--footer" role="contentinfo" aria-label="footer">
+      <div class="cds--footer__inner">
+        <div class="cds--footer__top">
+          <div class="cds--footer__brand">
+            <div class="cds--footer__wordmark">
+              <img class="cds--footer__brand-logo" src="./assets/bocra-logo-light.svg" width="81" height="32" alt="BOCRA" />
+            </div>
+            <p class="cds--footer__tagline">Regulating Botswana's communications sector in the public interest</p>
+            <div class="cds--footer__newsletter">
+              <p>Subscribe to regulatory updates</p>
+              <div class="cds--footer__newsletter-row">
+                <input class="cds--footer__newsletter-input" type="email" placeholder="your@email.com" aria-label="Email for newsletter" />
+                <button class="cds--footer__newsletter-btn" type="button">Subscribe</button>
+              </div>
+            </div>
+          </div>
+          <div class="cds--footer__col">
+            <h4>Services</h4>
+            <a href="/signin.html">Apply for a Licence</a>
+            <a href="https://www.bocra.org.bw/">File a Complaint</a>
+            <a href="https://www.bocra.org.bw/">Track Application</a>
+            <a href="https://www.bocra.org.bw/">Verify a Licence</a>
+            <a href="https://nic.bw/">Check .BW Domain</a>
+            <a href="https://www.bocra.org.bw/">Type Approval</a>
+          </div>
+          <div class="cds--footer__col">
+            <h4>Information</h4>
+            <a href="https://www.bocra.org.bw/">Consumer Rights</a>
+            <a href="https://www.bocra.org.bw/">Tariffs</a>
+            <a href="https://www.bocra.org.bw/">FAQs</a>
+            <a href="/ict-licensing-frameworks.html">Regulations</a>
+            <a href="https://www.bocra.org.bw/">Publications Library</a>
+            <a href="https://www.bocra.org.bw/">Annual Reports</a>
+          </div>
+          <div class="cds--footer__col">
+            <h4>About BOCRA</h4>
+            <a href="/profile.html#profile">Profile</a>
+            <a href="/profile.html#history">History Of Communication Regulation</a>
+          </div>
+          <div class="cds--footer__col">
+            <h4>Digital Services</h4>
+            <a href="/signin.html">BOCRA Portal Login</a>
+            <a href="https://www.bocra.org.bw/">QoS Monitoring</a>
+            <a href="https://www.bocra.org.bw/">Cybersecurity Alerts</a>
+            <a href="https://nic.bw/">Domain Registry</a>
+            <a href="https://www.bocra.org.bw/">Open Data API</a>
+            <a href="https://www.bocra.org.bw/">Developer Resources</a>
+          </div>
+        </div>
+        <div class="cds--footer__bottom">
+          <p>© <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+          <div class="cds--footer__legal">
+            <a href="https://www.bocra.org.bw/">Privacy Notice</a>
+            <a href="https://www.bocra.org.bw/">Accessibility</a>
+            <a href="https://www.bocra.org.bw/">Terms of Use</a>
+            <a href="https://www.bocra.org.bw/">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

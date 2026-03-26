@@ -1,0 +1,875 @@
+/* BOCRA Newsroom — IBM Newsroom–inspired editorial layout (content is BOCRA-specific). */
+
+.bocra-newsroom-page {
+  background: var(--cds-layer-02, #ffffff);
+}
+
+.bocra-newsroom-masthead {
+  padding: 100px 0 2rem;
+}
+
+.bocra-newsroom-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24px;
+  text-transform: uppercase;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-newsroom-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-newsroom-section-label {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--cds-text-primary, #161616);
+}
+
+/* IBM Newsroom–style featured row (two-column: hero + teaser stack) */
+.ibm-pt-10 {
+  padding-top: 2.5rem;
+}
+
+.ibm-pb-4 {
+  padding-bottom: 1rem;
+}
+
+.ibm-pt-4 {
+  padding-top: 1rem;
+}
+
+.bocra-newsroom-feature-band {
+  border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+}
+
+/* IBM-style spacing aliases for newsroom featured band */
+.bocra-newsroom-page .ibm-mt-4 {
+  margin-top: 1rem;
+}
+
+.bocra-newsroom-page .ibm-mt-8 {
+  margin-top: 2rem;
+}
+
+.bocra-newsroom-page .ibm-mb-8 {
+  margin-bottom: 2rem;
+}
+
+/* Standalone band — IBM Newsroom places the annual report promo after the featured row. */
+.bocra-newsroom-annual-band {
+  padding: 2.5rem 0 3rem;
+  background: var(--cds-layer-02, #ffffff);
+}
+
+.bocra-newsroom-annual-band__contain {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.bocra-newsroom-annual-band .bocra-newsroom-annual-report-link {
+  min-height: min(28rem, 85vh);
+}
+
+@media (max-width: 1055px) {
+  .bocra-newsroom-annual-band .bocra-newsroom-annual-report-link {
+    min-height: 0;
+  }
+}
+
+/* Annual report promo tile (text + visual) */
+.bocra-newsroom-annual-report-link {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  align-items: stretch;
+  min-height: 0;
+  text-decoration: none;
+  color: inherit;
+  border: none;
+  border-image: none;
+  background: var(--cds-layer-01, #f4f4f4);
+  transition: background-color 0.15s ease;
+}
+
+.bocra-newsroom-annual-report-link:hover {
+  background: var(--cds-layer-hover-01, #e8e8e8);
+}
+
+.bocra-newsroom-annual-report-link:focus-visible {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+/* Non-interactive tile (e.g. profile vision band reusing annual layout) */
+.bocra-newsroom-annual-report-link--static {
+  cursor: default;
+}
+
+.bocra-newsroom-annual-report-link--static:hover {
+  background: var(--cds-layer-01, #f4f4f4);
+}
+
+.bocra-newsroom-annual-report-link--static:focus-visible {
+  outline: none;
+}
+
+.cds--css-grid.bocra-newsroom-annual-report-link {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (min-width: 1056px) {
+  .bocra-newsroom-annual-report-link {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* IBM Newsroom middle-feature text column (wd_featurebox-standard) */
+.bocra-newsroom-annual-report__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2rem 1.5rem 2.25rem;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background-color: rgba(244, 244, 244, 1);
+}
+
+@media (min-width: 672px) {
+  .bocra-newsroom-annual-report__copy {
+    padding: 2.5rem 2.25rem 2.75rem;
+  }
+}
+
+.bocra-newsroom-annual-report__copy .wd_featureboxes_middle_feature {
+  width: 100%;
+  max-width: 36rem;
+  align-self: center;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  text-align: left;
+}
+
+.bocra-newsroom-annual-report__copy .wd_featurebox_container.wd_featurebox-standard {
+  margin: 0;
+}
+
+.bocra-newsroom-annual-report__copy #bocra-featurebox-annual,
+.bocra-newsroom-annual-report__copy #bocra-featurebox-profile-vision {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.bocra-newsroom-annual-report__copy .wd_featurebox_title {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.16px;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-newsroom-annual-report__copy .wd_featurebox-standard .wd_featurebox h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-newsroom-annual-report__copy .wd_featurebox-standard .wd_featurebox h2 + p {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-newsroom-annual-report__copy .wd_featurebox-standard .wd_featurebox {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.bocra-newsroom-annual-report__copy .bocra-newsroom-annual-report__cta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  margin-top: auto;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--cds-link-primary, #0f62fe);
+}
+
+.bocra-newsroom-annual-report__copy .bocra-newsroom-annual-report__cta-icon {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.bocra-newsroom-annual-report-link:hover .bocra-newsroom-annual-report__cta-line {
+  text-decoration: underline;
+}
+
+.bocra-newsroom-annual-report__visual {
+  min-height: 200px;
+  background-color: var(--cds-layer-accent-01, #e0e0e0);
+  background-image: url('/assets/Annual report.png');
+  background-size: cover;
+  background-position: center;
+}
+
+@media (min-width: 1056px) {
+  .bocra-newsroom-annual-report__visual {
+    min-height: 220px;
+  }
+}
+
+.bocra-newsroom-ibm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Align featured row to shell container; Carbon grid adds 16px horizontal padding by default. */
+.cds--css-grid.bocra-newsroom-ibm-grid {
+  margin-bottom: 2.5rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (min-width: 1056px) {
+  .bocra-newsroom-ibm-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 2rem 2.5rem;
+  }
+}
+
+.think-content-row,
+.cds--col-span-8 {
+  min-width: 0;
+}
+
+.bocra-newsroom-wd-item {
+  position: relative;
+}
+
+/* Wrapper around <picture> — badge must NOT sit inside <picture> (invalid HTML; browsers can drop the image). */
+.bocra-newsroom-wd-media {
+  position: relative;
+  display: block;
+  margin: 0 0 1.25rem;
+  overflow: hidden;
+  background: var(--cds-layer-01, #f4f4f4);
+}
+
+.bocra-newsroom-wd-item--featured .bocra-newsroom-wd-media {
+  margin: 0 0 1.5rem;
+}
+
+.bocra-newsroom-wd-media picture {
+  display: block;
+  margin: 0;
+  line-height: 0;
+}
+
+.bocra-newsroom-wd-picture__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #ffffff;
+  background-image: none;
+  background-color: var(--bocra-gold);
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.bocra-newsroom-wd-item--featured {
+  background: var(--cds-layer-01, #f4f4f4);
+  padding: 1.25rem 1.25rem 1.5rem;
+  border: none;
+}
+
+.bocra-newsroom-wd-item--featured .wd_category_link {
+  color: var(--cds-link-primary, #0f62fe);
+}
+
+.bocra-newsroom-wd-item--featured .item_date {
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-newsroom-wd-item--featured .item_name {
+  font-weight: 600;
+}
+
+.bocra-newsroom-wd-img {
+  width: 100%;
+  display: block;
+  height: auto;
+  min-height: 12rem;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.bocra-newsroom-wd-hit-area {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bocra-newsroom-wd-hit-area:hover .item_name {
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: underline;
+}
+
+/* Teaser row hover is handled below (IBM Newsroom: full-row background tint; no headline underline). */
+
+.bocra-newsroom-wd-hit-area:focus-visible {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+.bocra-newsroom-wd-teaser-grid .item > a:focus-visible {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+.wd_thumbnail {
+  display: none;
+}
+
+.wd_category_date_wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0;
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.wd_layout-inline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline;
+}
+
+.wd_category_link_list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wd_category_link {
+  display: inline;
+}
+
+.wd_date_divider {
+  color: var(--cds-text-placeholder, #a8a8a8);
+}
+
+.item_date {
+  display: inline;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.item_name {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-newsroom-wd-teaser-grid .item .item_name {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.375;
+  letter-spacing: 0;
+  margin-bottom: 0.25rem;
+  color: var(--cds-text-primary, #161616);
+  text-decoration: none;
+  transition:
+    color 70ms cubic-bezier(0.2, 0, 0.38, 0.9),
+    text-decoration-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.bocra-newsroom-wd-more,
+.wd_more {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cds-link-primary, #0f62fe);
+}
+
+.bocra-newsroom-wd-hit-area:hover .bocra-newsroom-wd-more,
+.bocra-newsroom-wd-hit-area:hover .wd_more {
+  text-decoration: underline;
+}
+
+.bocra-newsroom-wd-teaser-grid .item > a svg {
+  transition: transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+/* Right column featurebox */
+.wd_featurebox {
+  border: none;
+}
+
+.bocra-newsroom-wd-teaser-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* IBM Newsroom teaser row: text block left, thumbnail right (DOM: picture then a). */
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 1rem 1.25rem;
+  padding: 16px;
+  border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  border-radius: 2px;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12:last-child {
+  border-bottom: none;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 > a {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 400;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 picture {
+  order: 2;
+  flex: 0 0 clamp(6.5rem, 20vw, 10.5rem);
+  width: clamp(6.5rem, 20vw, 10.5rem);
+  max-width: 36%;
+  height: 100%;
+  margin: 0;
+  background: var(--cds-layer-01, #f4f4f4);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 picture img {
+  width: 100%;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+/* IBM Newsroom teaser typography (single wrapping <a>; focus ring preserved — do not set outline: none here). */
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 > a {
+  border-radius: 2px;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 .wd_category_date_wrap {
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.2857;
+}
+
+.bocra-newsroom-wd-teaser-grid .wd_category_link {
+  color: var(--cds-link-primary, #0f62fe);
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 .item_date {
+  color: var(--cds-text-secondary, #525252);
+  font-weight: 400;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 .wd_date_divider {
+  color: var(--cds-text-placeholder, #a8a8a8);
+}
+
+/* IBM Newsroom: hover/focus fills the whole teaser row; headline stays plain (no underline). */
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12:has(> a:hover),
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12:has(> a:focus-visible) {
+  background-color: var(--cds-layer-hover-01, #e8e8e8);
+}
+
+.bocra-newsroom-wd-teaser-grid .item .item_name a {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 > a:hover .wd_category_date_wrap,
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 > a:focus-visible .wd_category_date_wrap {
+  text-decoration: none;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 > a:hover .wd_category_link,
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 > a:focus-visible .wd_category_link {
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 > a:hover svg,
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 > a:focus-visible svg {
+  color: var(--cds-link-primary-hover, #0043ce);
+  transform: translateX(3px);
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12:has(> a:hover) picture img,
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12:has(> a:focus-visible) picture img {
+  transform: scale(1.02);
+}
+
+.bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 svg {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--cds-link-primary, #0f62fe);
+}
+
+@media (max-width: 671px) {
+  .bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 {
+    flex-direction: column;
+  }
+
+  .bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 picture {
+    order: -1;
+    max-width: 100%;
+    width: 100%;
+    flex: none;
+    height: auto;
+  }
+
+  .bocra-newsroom-wd-teaser-grid .item.cds--col-span-12 picture img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.bocra-newsroom-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-newsroom-meta__sep {
+  margin: 0 0.35rem;
+  color: var(--cds-text-placeholder, #a8a8a8);
+}
+
+.bocra-newsroom-text-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+  width: fit-content;
+}
+
+.bocra-newsroom-text-link:hover {
+  text-decoration: underline;
+}
+
+/* IBM Newsroom “Latest news” band: think-content-row + wd_featureboxes_bottom card grid */
+.bocra-newsroom-latest-band {
+  padding: 0 0 3.5rem;
+  border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  background: var(--cds-layer-02, #ffffff);
+}
+
+.cds--css-grid.bocra-newsroom-latest-grid {
+  padding-top: 100px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.bocra-newsroom-latest-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+
+/* IBM: “Latest news” heading in left column, card grid in wide column (Carbon lg-ish). */
+@media (min-width: 768px) {
+  .bocra-newsroom-latest-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+}
+
+.bocra-newsroom-latest-grid .think-content-row h2 {
+  margin: 0 0 0.35rem;
+}
+
+#newsroom-latest-heading {
+  font-weight: 400;
+  font-size: 38px;
+}
+
+.bocra-newsroom-latest-grid .think-content-row p {
+  margin: 0;
+}
+
+.bocra-newsroom-latest-band .wd_featureboxes_bottom .wd_featurebox-teaser .wd_featurebox {
+  border: none;
+}
+
+/*
+ * Latest news teaser grid — must NOT use Carbon’s .cds--css-grid--condensed on this node:
+ * @carbon/styles (loaded via shell.js) overrides later and breaks our 3-column layout.
+ * IBM DOM still uses .item.cds--col-span-4 for semantics; layout is this 3-column grid.
+ */
+.bocra-newsroom-latest-band .wd_featurebox .bocra-newsroom-latest-teaser-grid {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 767px) {
+  .bocra-newsroom-latest-band .wd_featurebox .bocra-newsroom-latest-teaser-grid {
+    grid-template-columns: 1fr;
+    column-gap: 1.25rem;
+    row-gap: 2.25rem;
+  }
+}
+
+/* Carbon’s .cds--col-span-4 sets grid-column: span 4 (for a 16-col grid). On our 3-col grid that breaks rows — reset. */
+.bocra-newsroom-latest-teaser-grid > .item.cds--col-span-4 {
+  grid-column: auto;
+  max-width: 100%;
+}
+
+.bocra-newsroom-wd-bottom-grid .item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* IBM pattern: one outer <a> wraps image → meta → title → svg (no nested links). */
+.bocra-newsroom-wd-bottom-grid .item > a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 420px;
+  padding: 0;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 400;
+  border-radius: 0;
+  transition: color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.bocra-newsroom-wd-bottom-grid .item > a > .wd_featurebox_img {
+  order: 0;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.bocra-newsroom-wd-bottom-grid .item > a > .wd_category_date_wrap {
+  order: 1;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.bocra-newsroom-wd-bottom-grid .item > a > .item_name {
+  order: 2;
+}
+
+.bocra-newsroom-wd-bottom-grid .item > a:focus-visible {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+.bocra-newsroom-wd-bottom-grid .wd_featurebox_img {
+  margin: 0 0 1rem;
+  overflow: hidden;
+  background: var(--cds-layer-01, #f4f4f4);
+  line-height: 0;
+}
+
+.bocra-newsroom-wd-bottom-grid .wd_featurebox_img img {
+  width: 100%;
+  display: block;
+  border: 0;
+  vertical-align: top;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+/* Carbon body-short-01 — IBM Newsroom category | date row */
+.bocra-newsroom-wd-bottom-grid .wd_category_date_wrap {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  margin: 0 0 0.5rem;
+  font-size: var(--cds-body-short-01-font-size, 0.875rem);
+  line-height: var(--cds-body-short-01-line-height, 1.28572);
+  letter-spacing: var(--cds-body-short-01-letter-spacing, 0.16px);
+  font-weight: var(--cds-body-short-01-font-weight, 400);
+}
+
+.bocra-newsroom-wd-bottom-grid .wd_category_link {
+  color: var(--cds-link-primary, #0f62fe);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.bocra-newsroom-wd-bottom-grid .item_date {
+  color: var(--cds-text-secondary, #525252);
+  font-weight: 400;
+}
+
+.bocra-newsroom-wd-bottom-grid .wd_date_divider {
+  color: var(--cds-text-placeholder, #a8a8a8);
+}
+
+/* IBM Newsroom teaser headline — Plex title (below category/date, above arrow). */
+.bocra-newsroom-wd-bottom-grid .item_name {
+  flex: 0 1 auto;
+  align-self: stretch;
+  width: 100%;
+  margin: 0;
+  font-size: var(--cds-heading-03-font-size, 1.25rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: var(--cds-heading-03-letter-spacing, 0);
+  color: var(--cds-text-primary, #161616);
+}
+
+.bocra-newsroom-wd-bottom-grid .item svg {
+  order: 3;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--cds-link-primary, #0f62fe);
+  transition:
+    color 70ms cubic-bezier(0.2, 0, 0.38, 0.9),
+    transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.bocra-newsroom-wd-bottom-grid .item > a:hover .item_name,
+.bocra-newsroom-wd-bottom-grid .item > a:focus-visible .item_name {
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: underline;
+}
+
+.bocra-newsroom-wd-bottom-grid .item > a:hover .wd_featurebox_img img,
+.bocra-newsroom-wd-bottom-grid .item > a:focus-visible .wd_featurebox_img img {
+  transform: scale(1.02);
+}
+
+.bocra-newsroom-wd-bottom-grid .item > a:hover svg,
+.bocra-newsroom-wd-bottom-grid .item > a:focus-visible svg {
+  color: var(--cds-link-primary-hover, #0043ce);
+  transform: translateX(3px);
+}
+
+.bocra-newsroom-latest__cta-row {
+  margin: 1.75rem 0 0;
+  text-align: right;
+}
+
+.bocra-newsroom-latest__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.375;
+  color: var(--cds-link-primary, #0f62fe);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--cds-link-primary, #0f62fe);
+  border-bottom: 1px solid var(--cds-link-primary, #0f62fe);
+  cursor: pointer;
+  transition:
+    background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9),
+    color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.bocra-newsroom-latest__cta:hover {
+  background-color: var(--cds-layer-hover-01, #e8e8e8);
+  color: var(--cds-link-primary-hover, #0043ce);
+  border-color: var(--cds-link-primary-hover, #0043ce);
+}
+
+.bocra-newsroom-latest__cta:focus-visible {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: 2px;
+}
+
+.bocra-newsroom-subsection {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+}
+
+.bocra-newsroom-subsection h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.bocra-newsroom-subsection p {
+  margin: 0;
+  max-width: 52ch;
+  line-height: 1.65;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.bocra-newsroom-subsection .bocra-newsroom-text-link {
+  margin-top: 1rem;
+}

@@ -760,7 +760,7 @@ main.bocra-main {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.875rem 0;
+  padding: 0.875rem 12px;
   border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
   text-decoration: none;
   color: inherit;
@@ -806,6 +806,11 @@ main.bocra-main {
 }
 
 @media (max-width: 1055px) {
+  #mm-sidebar-items {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .bocra-mega-menu__flat--mobile {
     padding: 0 0 0.5rem;
   }

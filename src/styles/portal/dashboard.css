@@ -7,6 +7,23 @@
   color: var(--cds-text-primary, #161616);
 }
 
+/* Hide portal content until auth check completes — show loading text */
+.bocra-dashboard-body:not(.bocra-authed) .bocra-dashboard-main,
+.bocra-dashboard-body:not(.bocra-authed) .bocra-dashboard-footer {
+  display: none;
+}
+.bocra-dashboard-body:not(.bocra-authed) .bocra-dashboard-header__actions {
+  visibility: hidden;
+}
+.bocra-dashboard-body:not(.bocra-authed)::after {
+  content: 'Loading...';
+  display: block;
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #525252;
+  font-size: 0.875rem;
+}
+
 .bocra-dashboard-skip {
   position: absolute;
   width: 1px;

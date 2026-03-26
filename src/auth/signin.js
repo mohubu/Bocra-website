@@ -3,11 +3,13 @@ import { API } from '../lib/api.js';
 
 const SESSION_KEY = 'bocra_dashboard_session';
 
+console.log('[BOCRA signin] API base URL:', JSON.stringify(API));
+
 function nextPathFromQuery() {
   const params = new URLSearchParams(window.location.search);
   const next = params.get('next');
   if (!next || next.includes('://') || next.startsWith('//')) return '/portal/dashboard.html';
-  if (next.endsWith('.html')) return `/portal/${next.replace(/^\.?\//, '')}`;
+  if (next.startsWith('/')) return next;
   return '/portal/dashboard.html';
 }
 
@@ -25,11 +27,14 @@ function showError(msg) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('.bocra-signin__form');
-  if (!form) return;
+  if (!form) { console.error('[BOCRA signin] Form not found!'); return; }
+
+  console.log('[BOCRA signin] Form found, email field:', !!document.getElementById('signin-email'), 'password field:', !!document.getElementById('signin-password'));
 
   // Add password field if not present
   const emailField = document.querySelector('.bocra-signin__field');
   if (emailField && !document.getElementById('signin-password')) {
+    console.log('[BOCRA signin] Adding password field dynamically');
     const pwField = document.createElement('div');
     pwField.className = 'bocra-signin__field';
     pwField.innerHTML = `
@@ -46,6 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = (emailInput?.value || '').trim();
     const password = (pwInput?.value || '').trim();
 
+    console.log('[BOCRA signin] Submit:', { email, passwordLength: password.length, apiUrl: `${API}/api/auth/sign-in/email` });
+
     if (!email) return showError('Please enter your email.');
     if (!password) return showError('Please enter your password.');
 
@@ -53,22 +60,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
 
     try {
-      const res = await fetch(`${API}/api/auth/sign-in/email`, {
+      const url = `${API}/api/auth/sign-in/email`;
+      console.log('[BOCRA signin] Fetching:', url);
+
+      const res = await fetch(url, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
 
+      console.log('[BOCRA signin] Response status:', res.status, res.statusText);
+
       if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || 'Invalid email or password.');
+        const text = await res.text();
+        console.error('[BOCRA signin] Error response body:', text);
+        let errMsg = 'Invalid email or password.';
+        try { errMsg = JSON.parse(text).message || errMsg; } catch {}
+        throw new Error(errMsg);
       }
 
       const data = await res.json();
+      console.log('[BOCRA signin] Success, user:', data.user?.email, 'role:', data.user?.role);
       const user = data.user || {};
 
-      // Store session info for dashboard
       const payload = {
         email: user.email || email,
         displayName: user.name || email.split('@')[0],
@@ -80,10 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload)); } catch {}
 
-      window.location.href = nextPathFromQuery();
+      const nextPath = nextPathFromQuery();
+      console.log('[BOCRA signin] Redirecting to:', nextPath);
+      window.location.href = nextPath;
     } catch (err) {
+      console.error('[BOCRA signin] Error:', err);
       showError(err.message);
-      if (btn) { btn.disabled = false; btn.innerHTML = 'Continue <span aria-hidden="true">&rarr;</span>'; }
+      if (btn) { btn.disabled = false; btn.innerHTML = 'Sign in <span aria-hidden="true">&rarr;</span>'; }
     }
   });
 });

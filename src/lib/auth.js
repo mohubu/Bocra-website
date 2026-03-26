@@ -3,19 +3,24 @@ import { API } from './api.js';
 const SESSION_KEY = 'bocra_dashboard_session';
 
 export async function getSession() {
-  const res = await fetch(`${API}/api/auth/get-session`, { credentials: 'include' });
-  if (!res.ok) return null;
-  const data = await res.json();
-  return data?.user || null;
+  try {
+    const res = await fetch(`${API}/api/auth/get-session`, { credentials: 'include' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.user || null;
+  } catch {
+    return null;
+  }
 }
 
 export async function requireAuth() {
   const user = await getSession();
   if (!user) {
-    const current = window.location.pathname.split('/').pop() || '';
-    window.location.href = `/auth/signin.html?next=${encodeURIComponent(current)}`;
+    const returnTo = window.location.pathname + window.location.search;
+    window.location.href = `/auth/signin.html?next=${encodeURIComponent(returnTo)}`;
     return null;
   }
+  document.body.classList.add('bocra-authed');
   return user;
 }
 

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Management | BOCRA Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/portal/dashboard.css" />
+    <link rel="stylesheet" href="../src/styles/portal/content.css" />
+    <script type="module" src="../src/portal/content.js"></script>
+  </head>
+  <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <a href="#main-content" class="cds--assistive-text bocra-dashboard-skip">Skip to main content</a>
+
+    <header class="bocra-dashboard-header" role="banner">
+      <div class="bocra-shell__contain bocra-dashboard-header__inner">
+        <a href="/portal/dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="/assets/bocra-logo.svg" alt="" width="81" height="32" />
+        </a>
+        <div class="bocra-dashboard-header__actions">
+          <a href="/portal/dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="/portal/content.html" class="bocra-dashboard-header__link">Content</a>
+          <a href="/portal/account.html" class="bocra-dashboard-header__link">Account</a>
+          <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocra-dashboard-main" id="main-content">
+      <div class="bocra-shell__contain">
+
+        <!-- Access denied (hidden by default, shown for non-staff) -->
+        <div id="cms-access-denied" hidden>
+          <div class="cms-alert cms-alert--error">
+            <strong>Access denied.</strong> Content management is only available to staff and administrators.
+          </div>
+          <p style="margin-top:1rem"><a href="/portal/dashboard.html" class="bocra-btn bocra-btn--primary">Return to dashboard</a></p>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════
+             LIST VIEW
+             ═══════════════════════════════════════════════ -->
+        <div id="cms-list-view">
+          <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/portal/dashboard.html">Dashboard</a> <span aria-hidden="true">/</span> Content management
+          </nav>
+
+          <div class="bocra-dashboard-intro cms-intro-row">
+            <div>
+              <h1 class="bocra-dashboard-title">Content Management</h1>
+              <p class="bocra-dashboard-lead">Create, review, and publish content for the BOCRA website.</p>
+            </div>
+            <button type="button" class="bocra-btn bocra-btn--primary" id="cms-btn-create">
+              Create new item <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <!-- Alert banner (list) -->
+          <div id="cms-list-alert" class="cms-alert" hidden></div>
+
+          <!-- Filters -->
+          <div class="cms-filters" id="cms-filters">
+            <div class="cms-filter">
+              <label for="cms-status">Status</label>
+              <select id="cms-status">
+                <option value="all">All statuses</option>
+                <option value="draft">Draft</option>
+                <option value="under_review">Under review</option>
+                <option value="approved">Approved</option>
+                <option value="published">Published</option>
+                <option value="superseded">Superseded</option>
+              </select>
+            </div>
+            <div class="cms-filter">
+              <label for="cms-search">Search</label>
+              <input type="text" id="cms-search" placeholder="Search by title..." />
+            </div>
+          </div>
+
+          <!-- Loading -->
+          <div class="cms-loading" id="cms-loading">Loading content items...</div>
+
+          <!-- Empty state -->
+          <div class="cms-empty" id="cms-empty" hidden>
+            <p id="cms-empty-text">No content items found.</p>
+          </div>
+
+          <!-- Items table -->
+          <div class="cms-table-wrap" id="cms-table-wrap" hidden>
+            <table class="cms-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Sector</th>
+                  <th>Type</th>
+                  <th>Version</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cms-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="cms-pagination" id="cms-pagination" hidden>
+            <button type="button" class="bocra-btn bocra-btn--ghost" id="cms-prev" disabled>&larr; Previous</button>
+            <span id="cms-page-info">Page 1</span>
+            <button type="button" class="bocra-btn bocra-btn--ghost" id="cms-next">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════
+             DETAIL / EDIT VIEW
+             ═══════════════════════════════════════════════ -->
+        <div id="cms-editor-view" hidden>
+          <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/portal/dashboard.html">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <a href="#" id="cms-breadcrumb-list">Content management</a>
+            <span aria-hidden="true">/</span>
+            <span id="cms-breadcrumb-current">New item</span>
+          </nav>
+
+          <button type="button" class="bocra-btn bocra-btn--ghost cms-back-btn" id="cms-btn-back">
+            &larr; Back to list
+          </button>
+
+          <h1 class="bocra-dashboard-title" id="cms-editor-title">New content item</h1>
+
+          <!-- Alert banner (editor) -->
+          <div id="cms-editor-alert" class="cms-alert" hidden></div>
+
+          <!-- Metadata (shown when editing existing item) -->
+          <div class="cms-metadata" id="cms-metadata" hidden>
+            <div class="cms-meta-item">
+              <span class="cms-meta-label">Version</span>
+              <span class="cms-meta-value" id="cms-meta-version">1</span>
+            </div>
+            <div class="cms-meta-item">
+              <span class="cms-meta-label">Status</span>
+              <span id="cms-meta-status-badge"></span>
+            </div>
+            <div class="cms-meta-item">
+              <span class="cms-meta-label">Created</span>
+              <span class="cms-meta-value" id="cms-meta-created">&mdash;</span>
+            </div>
+            <div class="cms-meta-item">
+              <span class="cms-meta-label">Updated</span>
+              <span class="cms-meta-value" id="cms-meta-updated">&mdash;</span>
+            </div>
+            <div class="cms-meta-item" id="cms-meta-published-wrap" hidden>
+              <span class="cms-meta-label">Published</span>
+              <span class="cms-meta-value" id="cms-meta-published">&mdash;</span>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <form id="cms-form" class="cms-form" autocomplete="off">
+            <div class="cms-field">
+              <label for="cms-field-title">Title <span class="cms-required">*</span></label>
+              <input type="text" id="cms-field-title" name="title" required placeholder="Enter content title" />
+            </div>
+
+            <div class="cms-field-row">
+              <div class="cms-field">
+                <label for="cms-field-sector">Sector <span class="cms-required">*</span></label>
+                <select id="cms-field-sector" name="sector" required>
+                  <option value="">Select sector</option>
+                  <option value="telecoms">Telecoms</option>
+                  <option value="broadcasting">Broadcasting</option>
+                  <option value="postal">Postal</option>
+                  <option value="spectrum">Spectrum</option>
+                  <option value="internet">Internet</option>
+                  <option value="general">General</option>
+                </select>
+              </div>
+
+              <div class="cms-field">
+                <label for="cms-field-type">Document type <span class="cms-required">*</span></label>
+                <select id="cms-field-type" name="documentType" required>
+                  <option value="">Select type</option>
+                  <option value="regulation">Regulation</option>
+                  <option value="decision">Decision</option>
+                  <option value="consultation">Consultation</option>
+                  <option value="report">Report</option>
+                  <option value="guideline">Guideline</option>
+                  <option value="framework">Framework</option>
+                  <option value="notice">Notice</option>
+                  <option value="annual_report">Annual Report</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cms-field">
+              <label for="cms-field-body">Body <span class="cms-required">*</span></label>
+              <textarea id="cms-field-body" name="body" required rows="10" placeholder="Enter the content body..."></textarea>
+            </div>
+          </form>
+
+          <!-- Workflow actions -->
+          <div class="cms-workflow" id="cms-workflow">
+            <!-- Buttons inserted dynamically by JS -->
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="bocra-dashboard-footer">
+      <div class="bocra-shell__contain bocra-dashboard-footer__inner">
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <nav aria-label="Dashboard footer">
+          <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
+          <a href="/portal/dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+/* ── Breadcrumb ── */
+.bocra-breadcrumb-nav {
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  color: #525252;
+}
+.bocra-breadcrumb-nav a {
+  color: var(--bocra-primary, #0073ae);
+  text-decoration: none;
+}
+.bocra-breadcrumb-nav a:hover { text-decoration: underline; }
+
+/* ── Step indicator ── */
+.sp-steps {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.sp-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  color: #8d8d8d;
+  border-bottom: 2px solid transparent;
+}
+.sp-step--active {
+  color: var(--bocra-primary, #0073ae);
+  font-weight: 600;
+  border-bottom-color: var(--bocra-primary, #0073ae);
+}
+.sp-step--done {
+  color: #198038;
+}
+.sp-step__number {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e0e0e0;
+  color: #525252;
+}
+.sp-step--active .sp-step__number {
+  background: var(--bocra-primary, #0073ae);
+  color: #fff;
+}
+.sp-step--done .sp-step__number {
+  background: #198038;
+  color: #fff;
+}
+
+/* ── Alerts ── */
+.sp-alert {
+  padding: 0.875rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.sp-alert--error {
+  background: #fff1f1;
+  border-left: 3px solid #da1e28;
+  color: #da1e28;
+}
+.sp-alert--success {
+  background: #defbe6;
+  border-left: 3px solid #198038;
+  color: #161616;
+}
+.sp-alert--success a {
+  color: var(--bocra-primary, #0073ae);
+  font-weight: 600;
+}
+
+/* ── Fieldset & fields ── */
+.sp-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.sp-fieldset__legend {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+.sp-field {
+  margin-bottom: 1.25rem;
+}
+.sp-field label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #525252;
+  margin-bottom: 0.35rem;
+}
+.sp-field__req {
+  color: #da1e28;
+}
+.sp-field input,
+.sp-field select,
+.sp-field textarea {
+  width: 100%;
+  max-width: 32rem;
+  border: none;
+  border-bottom: 1px solid #c6c6c6;
+  background: #f4f4f4;
+  padding: 0.625rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #161616;
+  box-sizing: border-box;
+}
+.sp-field input:focus,
+.sp-field select:focus,
+.sp-field textarea:focus {
+  outline: 2px solid var(--bocra-primary, #0073ae);
+  outline-offset: -2px;
+  border-bottom-color: var(--bocra-primary, #0073ae);
+}
+
+/* ── Navigation buttons ── */
+.sp-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* ── Review ── */
+.sp-review {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  max-width: 36rem;
+}
+.sp-review__dl { margin: 0; }
+.sp-review__row {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 0.875rem;
+}
+.sp-review__row:last-child { border-bottom: none; }
+.sp-review__row dt { color: #525252; margin: 0; }
+.sp-review__row dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+/* ── Shared button styles ── */
+.bocra-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.bocra-btn--primary {
+  background: var(--bocra-primary, #0073ae);
+  color: #fff;
+}
+.bocra-btn--primary:hover { background: #005a8c; }
+.bocra-btn--primary:disabled { background: #c6c6c6; cursor: not-allowed; }
+.bocra-btn--ghost {
+  background: transparent;
+  color: var(--bocra-primary, #0073ae);
+}
+.bocra-btn--ghost:hover { background: #e8e8e8; }
+
+@media (max-width: 671px) {
+  .sp-steps { flex-wrap: wrap; }
+  .sp-step__label { display: none; }
+  .sp-review__row { grid-template-columns: 1fr; gap: 0.125rem; }
+  .sp-nav { flex-direction: column-reverse; gap: 0.75rem; }
+}

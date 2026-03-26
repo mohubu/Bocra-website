@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Spectrum Assignments | BOCRA Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/portal/dashboard.css" />
+    <link rel="stylesheet" href="../src/styles/portal/my-spectrum.css" />
+    <script type="module" src="../src/portal/my-spectrum.js"></script>
+  </head>
+  <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <a href="#main-content" class="cds--assistive-text bocra-dashboard-skip">Skip to main content</a>
+
+    <header class="bocra-dashboard-header" role="banner">
+      <div class="bocra-shell__contain bocra-dashboard-header__inner">
+        <a href="/portal/dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="/assets/bocra-logo.svg" alt="" width="81" height="32" />
+        </a>
+        <div class="bocra-dashboard-header__actions">
+          <a href="/portal/dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="/portal/my-licences.html" class="bocra-dashboard-header__link">Licences</a>
+          <a href="/portal/my-spectrum.html" class="bocra-dashboard-header__link">Spectrum</a>
+          <a href="/portal/account.html" class="bocra-dashboard-header__link">Account</a>
+          <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocra-dashboard-main" id="main-content">
+      <div class="bocra-shell__contain">
+        <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/portal/dashboard.html">Dashboard</a> <span aria-hidden="true">/</span> Spectrum assignments
+        </nav>
+
+        <div class="bocra-dashboard-intro" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+          <div>
+            <h1 class="bocra-dashboard-title">My spectrum assignments</h1>
+            <p class="bocra-dashboard-lead">View and track all spectrum assignment applications you have submitted to BOCRA.</p>
+          </div>
+          <a href="/portal/apply-spectrum.html" class="bocra-btn bocra-btn--primary" style="white-space:nowrap">
+            Apply for spectrum <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Filters -->
+        <div class="sp-filters" id="sp-filters">
+          <div class="sp-filter">
+            <label for="sp-status">Status</label>
+            <select id="sp-status">
+              <option value="all">All statuses</option>
+              <option value="submitted">Submitted</option>
+              <option value="coordination">Coordination</option>
+              <option value="technical_review">Technical review</option>
+              <option value="assigned">Assigned</option>
+              <option value="rejected">Rejected</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+          <div class="sp-filter">
+            <label for="sp-licence-type">Licence type</label>
+            <select id="sp-licence-type">
+              <option value="all">All types</option>
+              <option value="point_to_point">Point to point</option>
+              <option value="point_to_multipoint">Point to multipoint</option>
+              <option value="amateur_radio">Amateur radio</option>
+              <option value="private_radio">Private radio</option>
+              <option value="aircraft_radio">Aircraft radio</option>
+              <option value="cb_radio">CB radio</option>
+              <option value="radio_frequency">Radio frequency</option>
+              <option value="radio_dealer">Radio dealer</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="sp-loading" id="sp-loading">Loading spectrum assignments...</div>
+
+        <!-- Empty state -->
+        <div class="sp-empty" id="sp-empty" hidden>
+          <p>You haven't submitted any spectrum assignment applications yet.</p>
+          <a href="/portal/apply-spectrum.html" class="bocra-btn bocra-btn--primary">Apply for spectrum <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <!-- Table -->
+        <div class="sp-table-wrap" id="sp-table-wrap" hidden>
+          <table class="sp-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Licence type</th>
+                <th>Frequency band</th>
+                <th>Status</th>
+                <th>Assigned frequency</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="sp-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="sp-pagination" id="sp-pagination" hidden>
+          <button type="button" class="bocra-btn bocra-btn--ghost" id="sp-prev" disabled>&larr; Previous</button>
+          <span id="sp-page-info">Page 1</span>
+          <button type="button" class="bocra-btn bocra-btn--ghost" id="sp-next">Next &rarr;</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bocra-dashboard-footer">
+      <div class="bocra-shell__contain bocra-dashboard-footer__inner">
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <nav aria-label="Dashboard footer">
+          <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
+          <a href="/portal/dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

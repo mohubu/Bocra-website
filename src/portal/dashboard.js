@@ -29,45 +29,45 @@ const ACTIONS = [
   },
   {
     id: 'licences',
-    title: 'Licences',
-    desc: 'Active licences and renewals due.',
-    href: '/ict-licensing-frameworks.html',
+    title: 'My Licences',
+    desc: 'Active licences, applications, and renewals.',
+    href: '/portal/my-licences.html',
     countKey: 'licences',
   },
   {
-    id: 'applications',
-    title: 'Applications',
-    desc: 'Draft and submitted licence applications.',
-    href: '/portal/dashboard.html',
-    countKey: 'applications',
+    id: 'apply-licence',
+    title: 'Apply for Licence',
+    desc: 'Submit a new licence application.',
+    href: '/portal/apply-licence.html',
+    countKey: null,
   },
   {
     id: 'type-approval',
-    title: 'Type Approval',
-    desc: 'Equipment approvals in progress.',
-    href: '/portal/dashboard.html',
-    countKey: 'typeApproval',
+    title: 'Type Approvals',
+    desc: 'Equipment type approval applications.',
+    href: '/portal/my-type-approvals.html',
+    countKey: 'typeApprovals',
+  },
+  {
+    id: 'spectrum',
+    title: 'Spectrum',
+    desc: 'Frequency assignments and applications.',
+    href: '/portal/my-spectrum.html',
+    countKey: 'spectrum',
+  },
+  {
+    id: 'notifications',
+    title: 'Notifications',
+    desc: 'Notices and updates from BOCRA.',
+    href: '#',
+    countKey: 'notifications',
   },
   {
     id: 'domains',
     title: '.bw Domains',
     desc: 'Domain registrations linked to your account.',
     href: 'https://nic.bw/',
-    countKey: 'domains',
-  },
-  {
-    id: 'payments',
-    title: 'Payments & Invoices',
-    desc: 'Outstanding fees and receipts.',
-    href: '/portal/dashboard.html',
-    countKey: 'payments',
-  },
-  {
-    id: 'messages',
-    title: 'Messages',
-    desc: 'Notices and updates from BOCRA.',
-    href: '/portal/dashboard.html',
-    countKey: 'messages',
+    countKey: null,
   },
 ];
 
@@ -93,12 +93,21 @@ function formatWhen(iso) {
   } catch { return iso; }
 }
 
-async function fetchComplaintCount() {
+async function fetchCount(endpoint) {
   try {
-    const res = await fetch(`${API}/api/complaints?page=1&limit=1`, { credentials: 'include' });
+    const res = await fetch(`${API}/api/${endpoint}?page=1&limit=1`, { credentials: 'include' });
     if (!res.ok) return 0;
     const data = await res.json();
     return data.total || 0;
+  } catch { return 0; }
+}
+
+async function fetchNotificationCount() {
+  try {
+    const res = await fetch(`${API}/api/notifications?unread=true&limit=1`, { credentials: 'include' });
+    if (!res.ok) return 0;
+    const data = await res.json();
+    return data.unreadCount || 0;
   } catch { return 0; }
 }
 
@@ -154,8 +163,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupSignOutButton('#dashboard-sign-out');
 
   const session = readSession();
-  const complaintCount = await fetchComplaintCount();
-  const counts = { complaints: complaintCount, licences: 0, applications: 0, typeApproval: 0, domains: 0, payments: 0, messages: 0 };
+  const [complaints, licences, typeApprovals, spectrum, notifs] = await Promise.all([
+    fetchCount('complaints'),
+    fetchCount('licences'),
+    fetchCount('type-approvals'),
+    fetchCount('spectrum'),
+    fetchNotificationCount(),
+  ]);
+  const counts = { complaints, licences, typeApprovals, spectrum, notifications: notifs };
 
   renderDashboard(session || { email: user.email, displayName: user.name }, counts);
 });

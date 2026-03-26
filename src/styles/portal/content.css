@@ -1,0 +1,354 @@
+/* ══════════════════════════════════════════════
+   Content Management — CMS Panel Styles
+   Prefix: cms-
+   ══════════════════════════════════════════════ */
+
+/* ── Breadcrumb (reuse pattern) ── */
+.bocra-breadcrumb-nav {
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  color: #525252;
+}
+.bocra-breadcrumb-nav a {
+  color: var(--bocra-primary, #0073ae);
+  text-decoration: none;
+}
+.bocra-breadcrumb-nav a:hover {
+  text-decoration: underline;
+}
+
+/* ── Intro row (title + action button) ── */
+.cms-intro-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ── Buttons ── */
+.bocra-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+.bocra-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.bocra-btn--primary {
+  background: var(--bocra-primary, #0073ae);
+  color: #fff;
+}
+.bocra-btn--primary:hover:not(:disabled) {
+  background: #005a8c;
+}
+.bocra-btn--ghost {
+  background: transparent;
+  color: var(--bocra-primary, #0073ae);
+}
+.bocra-btn--ghost:hover:not(:disabled) {
+  background: #e8e8e8;
+}
+.bocra-btn--ghost:disabled {
+  color: #c6c6c6;
+  cursor: not-allowed;
+}
+
+/* Workflow-specific button colors */
+.cms-btn--teal {
+  background: #005d5d;
+  color: #fff;
+}
+.cms-btn--teal:hover:not(:disabled) {
+  background: #004c4c;
+}
+.cms-btn--blue {
+  background: #0043ce;
+  color: #fff;
+}
+.cms-btn--blue:hover:not(:disabled) {
+  background: #002d9c;
+}
+.cms-btn--green {
+  background: #198038;
+  color: #fff;
+}
+.cms-btn--green:hover:not(:disabled) {
+  background: #0e6027;
+}
+
+/* ── Alert banners ── */
+.cms-alert {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+  border-left: 3px solid transparent;
+}
+.cms-alert--success {
+  background: #defbe6;
+  border-left-color: #198038;
+  color: #0e6027;
+}
+.cms-alert--error {
+  background: #fff1f1;
+  border-left-color: #da1e28;
+  color: #da1e28;
+}
+
+/* ── Filters ── */
+.cms-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.cms-filter label {
+  display: block;
+  font-size: 0.75rem;
+  color: #525252;
+  margin-bottom: 0.25rem;
+}
+.cms-filter select,
+.cms-filter input {
+  height: 2.25rem;
+  border: none;
+  border-bottom: 1px solid #c6c6c6;
+  background: #f4f4f4;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: #161616;
+  min-width: 10rem;
+}
+.cms-filter select:focus,
+.cms-filter input:focus {
+  outline: 2px solid var(--bocra-primary, #0073ae);
+  outline-offset: -2px;
+}
+
+/* ── Loading / Empty ── */
+.cms-loading,
+.cms-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #525252;
+  font-size: 0.875rem;
+}
+.cms-empty .bocra-btn {
+  margin-top: 1rem;
+}
+
+/* ── Table ── */
+.cms-table-wrap {
+  overflow-x: auto;
+}
+.cms-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.cms-table th {
+  text-align: left;
+  padding: 0.75rem;
+  background: #fff;
+  border-bottom: 2px solid #e0e0e0;
+  font-weight: 600;
+  color: #161616;
+  white-space: nowrap;
+}
+.cms-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e0e0e0;
+  background: #fff;
+  vertical-align: top;
+}
+.cms-table tr:hover td {
+  background: #f4f4f4;
+}
+.cms-td-title {
+  font-weight: 500;
+  max-width: 20rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cms-td-version {
+  font-size: 0.75rem;
+  color: #525252;
+  white-space: nowrap;
+}
+
+/* ── Status badge ── */
+.cms-status-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ── Edit link in table ── */
+.cms-edit-link {
+  background: none;
+  border: none;
+  color: var(--bocra-primary, #0073ae);
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0;
+}
+.cms-edit-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Pagination ── */
+.cms-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  font-size: 0.875rem;
+}
+
+/* ── Back button ── */
+.cms-back-btn {
+  margin-bottom: 1rem;
+  padding-left: 0;
+}
+
+/* ── Metadata bar ── */
+.cms-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  font-size: 0.8125rem;
+}
+.cms-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.cms-meta-label {
+  color: #525252;
+  font-weight: 400;
+}
+.cms-meta-value {
+  color: #161616;
+  font-weight: 500;
+}
+
+/* ── Form ── */
+.cms-form {
+  max-width: 48rem;
+}
+.cms-field {
+  margin-bottom: 1.25rem;
+}
+.cms-field label {
+  display: block;
+  font-size: 0.75rem;
+  color: #525252;
+  margin-bottom: 0.375rem;
+  font-weight: 500;
+}
+.cms-required {
+  color: #da1e28;
+}
+.cms-field input[type="text"],
+.cms-field select {
+  width: 100%;
+  height: 2.5rem;
+  border: none;
+  border-bottom: 1px solid #c6c6c6;
+  background: #f4f4f4;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #161616;
+  box-sizing: border-box;
+}
+.cms-field input[type="text"]:focus,
+.cms-field select:focus,
+.cms-field textarea:focus {
+  outline: 2px solid var(--bocra-primary, #0073ae);
+  outline-offset: -2px;
+}
+.cms-field input:disabled,
+.cms-field select:disabled,
+.cms-field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.cms-field textarea {
+  width: 100%;
+  min-height: 12rem;
+  max-width: 48rem;
+  border: none;
+  border-bottom: 1px solid #c6c6c6;
+  background: #f4f4f4;
+  padding: 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #161616;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.cms-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ── Workflow actions ── */
+.cms-workflow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+  max-width: 48rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 671px) {
+  .cms-intro-row {
+    flex-direction: column;
+  }
+  .cms-filters {
+    flex-direction: column;
+  }
+  .cms-filter select,
+  .cms-filter input {
+    width: 100%;
+  }
+  .cms-field-row {
+    grid-template-columns: 1fr;
+  }
+  .cms-metadata {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .cms-td-title {
+    max-width: 10rem;
+  }
+}

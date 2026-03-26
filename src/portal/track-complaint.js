@@ -1,5 +1,5 @@
 import '@carbon/styles/css/styles.min.css';
-import { requireAuth, setupSignOutButton } from '../lib/auth.js';
+import { getSession, setupSignOutButton } from '../lib/auth.js';
 import { API } from '../lib/api.js';
 import { formatDate, formatDateTime, injectYear } from '../lib/utils.js';
 
@@ -76,10 +76,17 @@ async function trackComplaint(ref) {
 
 document.addEventListener('DOMContentLoaded', async () => {
   injectYear();
-  const user = await requireAuth();
-  if (!user) return;
+  document.body.classList.add('bocra-authed');
 
-  setupSignOutButton();
+  // Track page is public — sign-out button only works if logged in
+  const user = await getSession();
+  if (user) {
+    setupSignOutButton();
+  } else {
+    const signOutBtn = document.getElementById('btn-sign-out');
+    if (signOutBtn) signOutBtn.textContent = 'Sign in';
+    signOutBtn?.addEventListener('click', () => { window.location.href = '/auth/signin.html'; });
+  }
 
   // Check URL param
   const params = new URLSearchParams(window.location.search);

@@ -1,0 +1,264 @@
+/* ── Documents page ── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Hero */
+.docs-hero {
+  background: #f4f4f4;
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.docs-hero__title {
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #161616;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+.docs-hero__lead {
+  font-size: 1.05rem;
+  color: #525252;
+  max-width: 680px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Filters */
+.docs-filters {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 1.5rem;
+  align-items: flex-end;
+}
+
+.docs-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.docs-filter-group label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #525252;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.docs-filter-group select,
+.docs-filter-group input[type="text"] {
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #8d8d8d;
+  border-radius: 0;
+  background: #fff;
+  color: #161616;
+  min-width: 160px;
+  box-sizing: border-box;
+}
+
+.docs-filter-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23161616' d='M6 8.3L1.2 3.5l.8-.8L6 6.7l4-4 .8.8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+}
+
+.docs-filter-group--search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.docs-filter-group--search input[type="text"] {
+  width: 100%;
+}
+
+.docs-filter-group select:focus,
+.docs-filter-group input[type="text"]:focus {
+  outline: 2px solid #0f62fe;
+  outline-offset: -2px;
+}
+
+/* Content section */
+.docs-content-section {
+  padding: 0 0 3rem;
+}
+
+/* Table */
+.docs-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.docs-table thead th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #525252;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #e0e0e0;
+  background: #f4f4f4;
+  white-space: nowrap;
+}
+
+.docs-table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: background 0.1s;
+}
+
+.docs-table tbody tr:hover {
+  background: #f4f4f4;
+}
+
+.docs-table tbody td {
+  padding: 0.875rem 1rem;
+  color: #393939;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.docs-table__title {
+  min-width: 200px;
+  font-weight: 500;
+}
+
+.docs-table__title a {
+  color: #0f62fe;
+  text-decoration: none;
+}
+
+.docs-table__title a:hover {
+  text-decoration: underline;
+}
+
+.docs-table__summary {
+  color: #6f6f6f;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.docs-table__date {
+  white-space: nowrap;
+  color: #6f6f6f;
+}
+
+/* Badges */
+.docs-badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Pagination */
+.docs-pagination {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+  padding: 2rem 0 0;
+  flex-wrap: wrap;
+}
+
+.docs-page-btn {
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  color: #161616;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.docs-page-btn:hover {
+  background: #e0e0e0;
+}
+
+.docs-page-btn--active {
+  background: #0f62fe;
+  color: #fff;
+  border-color: #0f62fe;
+}
+
+/* Loading / Empty */
+.docs-loading,
+.docs-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 0.9375rem;
+  color: #6f6f6f;
+}
+
+/* ── Responsive ── */
+@media (max-width: 672px) {
+  .docs-hero__title {
+    font-size: 1.75rem;
+  }
+
+  .docs-filters {
+    flex-direction: column;
+  }
+
+  .docs-filter-group select,
+  .docs-filter-group input[type="text"] {
+    min-width: 100%;
+  }
+
+  .docs-table thead {
+    display: none;
+  }
+
+  .docs-table tbody tr {
+    display: block;
+    padding: 1rem 0;
+  }
+
+  .docs-table tbody td {
+    display: block;
+    padding: 0.25rem 0;
+    text-align: left;
+  }
+
+  .docs-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #525252;
+    display: block;
+    margin-bottom: 0.125rem;
+  }
+
+  .docs-table__summary {
+    max-width: 100%;
+  }
+}

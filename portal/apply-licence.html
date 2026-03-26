@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply for a Licence | BOCRA Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/portal/dashboard.css" />
+    <link rel="stylesheet" href="../src/styles/portal/apply-licence.css" />
+    <script type="module" src="../src/portal/apply-licence.js"></script>
+  </head>
+  <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <a href="#main-content" class="cds--assistive-text bocra-dashboard-skip">Skip to main content</a>
+
+    <header class="bocra-dashboard-header" role="banner">
+      <div class="bocra-shell__contain bocra-dashboard-header__inner">
+        <a href="/portal/dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="/assets/bocra-logo.svg" alt="" width="81" height="32" />
+        </a>
+        <div class="bocra-dashboard-header__actions">
+          <a href="/portal/dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="/portal/my-licences.html" class="bocra-dashboard-header__link">My Licences</a>
+          <a href="/portal/complaints.html" class="bocra-dashboard-header__link">File Complaint</a>
+          <a href="/portal/account.html" class="bocra-dashboard-header__link">Account</a>
+          <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocra-dashboard-main" id="main-content">
+      <div class="bocra-shell__contain">
+        <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/portal/dashboard.html">Dashboard</a> <span aria-hidden="true">/</span>
+          <a href="/portal/my-licences.html">My licences</a> <span aria-hidden="true">/</span> Apply for a licence
+        </nav>
+
+        <div class="bocra-dashboard-intro">
+          <h1 class="bocra-dashboard-title">Apply for a licence</h1>
+          <p class="bocra-dashboard-lead">
+            Complete the form below to submit a licence application to BOCRA for review and approval.
+          </p>
+        </div>
+
+        <!-- Step indicator -->
+        <div class="complaint-steps" role="list" aria-label="Form progress">
+          <div class="complaint-step complaint-step--active" data-step="1" role="listitem">
+            <span class="complaint-step__number">1</span>
+            <span class="complaint-step__label">Licence details</span>
+          </div>
+          <div class="complaint-step" data-step="2" role="listitem">
+            <span class="complaint-step__number">2</span>
+            <span class="complaint-step__label">Service details</span>
+          </div>
+          <div class="complaint-step" data-step="3" role="listitem">
+            <span class="complaint-step__number">3</span>
+            <span class="complaint-step__label">Review &amp; submit</span>
+          </div>
+        </div>
+
+        <!-- Alert banner (hidden by default) -->
+        <div class="complaint-alert complaint-alert--error" id="form-error" hidden role="alert"></div>
+        <div class="complaint-alert complaint-alert--success" id="form-success" hidden role="status"></div>
+
+        <form id="licence-form" class="complaint-form" novalidate>
+          <!-- Step 1: Licence category & type -->
+          <fieldset class="complaint-fieldset" id="step-1">
+            <legend class="complaint-fieldset__legend">Licence category &amp; type</legend>
+
+            <div class="complaint-field">
+              <label for="category">Licence category <span class="complaint-field__req">*</span></label>
+              <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="NFP">Network Facilities Provider (NFP)</option>
+                <option value="SAP">Service Application Provider (SAP)</option>
+                <option value="CSP">Content Services Provider (CSP)</option>
+                <option value="spectrum">Spectrum</option>
+                <option value="postal">Postal</option>
+                <option value="radio_dealer">Radio dealer</option>
+                <option value="amateur_radio">Amateur radio</option>
+                <option value="aircraft_radio">Aircraft radio</option>
+                <option value="cb_radio">CB radio</option>
+                <option value="private_radio">Private radio</option>
+              </select>
+            </div>
+
+            <div class="complaint-field">
+              <label for="licenceType">Licence type <span class="complaint-field__req">*</span></label>
+              <input type="text" id="licenceType" name="licenceType" required placeholder="e.g. Individual, Class, Temporary" />
+              <span class="complaint-field__help">Specify the type of licence you are applying for.</span>
+            </div>
+
+            <div class="complaint-field">
+              <label for="companyName">Company name <span class="complaint-field__req">*</span></label>
+              <input type="text" id="companyName" name="companyName" required placeholder="Registered company name" />
+            </div>
+
+            <div class="complaint-field">
+              <label for="companyRegNumber">Company registration number <span class="complaint-field__req">*</span></label>
+              <input type="text" id="companyRegNumber" name="companyRegNumber" required placeholder="e.g. BW00001234567" />
+            </div>
+
+            <div class="complaint-nav">
+              <span></span>
+              <button type="button" class="bocra-btn bocra-btn--primary" id="btn-next-1">
+                Next: Service details
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Step 2: Service details -->
+          <fieldset class="complaint-fieldset" id="step-2" hidden>
+            <legend class="complaint-fieldset__legend">Service details</legend>
+
+            <div class="complaint-field">
+              <label for="serviceArea">Service area <span class="complaint-field__req">*</span></label>
+              <input type="text" id="serviceArea" name="serviceArea" required placeholder="e.g. Nationwide, Gaborone, South-East district" />
+              <span class="complaint-field__help">Describe the geographic area where the service will be provided.</span>
+            </div>
+
+            <div class="complaint-field">
+              <label for="technicalDetails">Technical details <span class="complaint-field__req">*</span></label>
+              <textarea id="technicalDetails" name="technicalDetails" required rows="6" placeholder="Describe the technical specifications, equipment, and infrastructure for the proposed service."></textarea>
+            </div>
+
+            <div class="complaint-field">
+              <label for="businessPlan">Business plan <span class="complaint-field__req">*</span></label>
+              <textarea id="businessPlan" name="businessPlan" required rows="6" placeholder="Provide a summary of your business plan, including target market, projected investment, and timeline."></textarea>
+            </div>
+
+            <div class="complaint-nav">
+              <button type="button" class="bocra-btn bocra-btn--ghost" id="btn-back-2">
+                <span aria-hidden="true">&larr;</span> Back
+              </button>
+              <button type="button" class="bocra-btn bocra-btn--primary" id="btn-next-2">
+                Next: Review
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Step 3: Review & submit -->
+          <fieldset class="complaint-fieldset" id="step-3" hidden>
+            <legend class="complaint-fieldset__legend">Review your application</legend>
+
+            <div class="complaint-review">
+              <dl class="complaint-review__dl">
+                <div class="complaint-review__row">
+                  <dt>Category</dt>
+                  <dd id="review-category">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Licence type</dt>
+                  <dd id="review-licenceType">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Company name</dt>
+                  <dd id="review-companyName">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Registration no.</dt>
+                  <dd id="review-companyRegNumber">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Service area</dt>
+                  <dd id="review-serviceArea">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Technical details</dt>
+                  <dd id="review-technicalDetails">&mdash;</dd>
+                </div>
+                <div class="complaint-review__row">
+                  <dt>Business plan</dt>
+                  <dd id="review-businessPlan">&mdash;</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="complaint-nav">
+              <button type="button" class="bocra-btn bocra-btn--ghost" id="btn-back-3">
+                <span aria-hidden="true">&larr;</span> Edit
+              </button>
+              <button type="submit" class="bocra-btn bocra-btn--primary" id="btn-submit">
+                Submit application
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </main>
+
+    <footer class="bocra-dashboard-footer">
+      <div class="bocra-shell__contain bocra-dashboard-footer__inner">
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <nav aria-label="Dashboard footer">
+          <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
+          <a href="/portal/dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

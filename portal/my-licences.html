@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Licences | BOCRA Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/portal/dashboard.css" />
+    <link rel="stylesheet" href="../src/styles/portal/my-licences.css" />
+    <script type="module" src="../src/portal/my-licences.js"></script>
+  </head>
+  <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+    <a href="#main-content" class="cds--assistive-text bocra-dashboard-skip">Skip to main content</a>
+
+    <header class="bocra-dashboard-header" role="banner">
+      <div class="bocra-shell__contain bocra-dashboard-header__inner">
+        <a href="/portal/dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard">
+          <img src="/assets/bocra-logo.svg" alt="" width="81" height="32" />
+        </a>
+        <div class="bocra-dashboard-header__actions">
+          <a href="/portal/dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="/portal/my-licences.html" class="bocra-dashboard-header__link">My Licences</a>
+          <a href="/portal/complaints.html" class="bocra-dashboard-header__link">File Complaint</a>
+          <a href="/portal/account.html" class="bocra-dashboard-header__link">Account</a>
+          <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bocra-dashboard-main" id="main-content">
+      <div class="bocra-shell__contain">
+        <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/portal/dashboard.html">Dashboard</a> <span aria-hidden="true">/</span> My licences
+        </nav>
+
+        <div class="bocra-dashboard-intro" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+          <div>
+            <h1 class="bocra-dashboard-title">My licences</h1>
+            <p class="bocra-dashboard-lead">View and manage all licence applications you have submitted to BOCRA.</p>
+          </div>
+          <a href="/portal/apply-licence.html" class="bocra-btn bocra-btn--primary" style="white-space:nowrap">
+            Apply for a licence <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Filters -->
+        <div class="lic-filters" id="lic-filters">
+          <div class="lic-filter">
+            <label for="lic-status">Status</label>
+            <select id="lic-status">
+              <option value="all">All statuses</option>
+              <option value="draft">Draft</option>
+              <option value="submitted">Submitted</option>
+              <option value="under_review">Under review</option>
+              <option value="technical_assessment">Technical assessment</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+          <div class="lic-filter">
+            <label for="lic-category">Category</label>
+            <select id="lic-category">
+              <option value="all">All categories</option>
+              <option value="NFP">NFP</option>
+              <option value="SAP">SAP</option>
+              <option value="CSP">CSP</option>
+              <option value="spectrum">Spectrum</option>
+              <option value="postal">Postal</option>
+              <option value="radio_dealer">Radio dealer</option>
+              <option value="amateur_radio">Amateur radio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="lic-loading" id="lic-loading">Loading licences...</div>
+
+        <!-- Empty state -->
+        <div class="lic-empty" id="lic-empty" hidden>
+          <p>You haven't submitted any licence applications yet.</p>
+          <a href="/portal/apply-licence.html" class="bocra-btn bocra-btn--primary">Apply for a licence <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <!-- Licences table -->
+        <div class="lic-table-wrap" id="lic-table-wrap" hidden>
+          <table class="lic-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Category</th>
+                <th>Licence type</th>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="lic-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="lic-pagination" id="lic-pagination" hidden>
+          <button type="button" class="bocra-btn bocra-btn--ghost" id="lic-prev" disabled>&larr; Previous</button>
+          <span id="lic-page-info">Page 1</span>
+          <button type="button" class="bocra-btn bocra-btn--ghost" id="lic-next">Next &rarr;</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bocra-dashboard-footer">
+      <div class="bocra-shell__contain bocra-dashboard-footer__inner">
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <nav aria-label="Dashboard footer">
+          <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
+          <a href="/portal/dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

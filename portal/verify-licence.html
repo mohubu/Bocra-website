@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-carbon-theme="white">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify a Licence | BOCRA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/styles/shell.css" />
+    <link rel="stylesheet" href="../src/styles/portal/dashboard.css" />
+    <link rel="stylesheet" href="../src/styles/portal/verify-licence.css" />
+    <script type="module" src="../src/portal/verify-licence.js"></script>
+  </head>
+  <body class="bocra-dashboard-body" style="font-family: 'IBM Plex Sans', system-ui, sans-serif">
+
+    <header class="bocra-dashboard-header" role="banner">
+      <div class="bocra-shell__contain bocra-dashboard-header__inner">
+        <a href="/portal/dashboard.html" class="bocra-dashboard-header__brand" aria-label="BOCRA dashboard" id="header-brand">
+          <img src="/assets/bocra-logo.svg" alt="" width="81" height="32" />
+        </a>
+        <div class="bocra-dashboard-header__actions" id="header-actions">
+          <a href="/portal/dashboard.html" class="bocra-dashboard-header__link">Dashboard</a>
+          <a href="/portal/my-licences.html" class="bocra-dashboard-header__link">My Licences</a>
+          <a href="/portal/account.html" class="bocra-dashboard-header__link">Account</a>
+          <button type="button" class="bocra-dashboard-header__signout" id="btn-sign-out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main style="flex:1 0 auto; padding: 2rem 0 3rem" id="main-content">
+      <div class="bocra-shell__contain">
+        <nav class="bocra-breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:1rem;font-size:.8125rem;color:#525252">
+          <a href="/portal/dashboard.html" style="color:var(--bocra-primary,#0073ae);text-decoration:none">Dashboard</a>
+          <span aria-hidden="true"> / </span> Verify licence
+        </nav>
+
+        <h1 style="margin:0 0 .5rem;font-size:1.75rem;font-weight:400">Verify a licence</h1>
+        <p style="margin:0 0 2rem;font-size:.875rem;color:#525252;max-width:36rem;line-height:1.5">
+          Enter the licence reference number to verify its authenticity and current status.
+        </p>
+
+        <!-- Search form -->
+        <div class="verify-search" id="verify-search">
+          <div class="verify-search__field">
+            <label for="refInput">Reference number</label>
+            <div class="verify-search__row">
+              <input type="text" id="refInput" placeholder="e.g. BOCRA-LIC-20260301-0001" autocomplete="off" />
+              <button type="button" class="bocra-btn bocra-btn--primary" id="btn-verify">
+                Verify
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div class="verify-alert verify-alert--error" id="verify-error" hidden role="alert"></div>
+
+        <!-- Results -->
+        <div id="verify-result" hidden>
+          <div class="verify-card">
+            <div class="verify-card__header">
+              <div>
+                <h2 class="verify-card__ref" id="result-ref">&mdash;</h2>
+                <p class="verify-card__company" id="result-company">&mdash;</p>
+              </div>
+              <span class="verify-status" id="result-status">&mdash;</span>
+            </div>
+            <dl class="verify-card__dl">
+              <div class="verify-card__dl-row">
+                <dt>Category</dt>
+                <dd id="result-category">&mdash;</dd>
+              </div>
+              <div class="verify-card__dl-row">
+                <dt>Licence type</dt>
+                <dd id="result-licenceType">&mdash;</dd>
+              </div>
+              <div class="verify-card__dl-row">
+                <dt>Service area</dt>
+                <dd id="result-serviceArea">&mdash;</dd>
+              </div>
+              <div class="verify-card__dl-row">
+                <dt>Valid from</dt>
+                <dd id="result-validFrom">&mdash;</dd>
+              </div>
+              <div class="verify-card__dl-row">
+                <dt>Valid to</dt>
+                <dd id="result-validTo">&mdash;</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bocra-dashboard-footer">
+      <div class="bocra-shell__contain bocra-dashboard-footer__inner">
+        <p>&copy; <span data-bocra-year></span> Botswana Communications Regulatory Authority</p>
+        <nav aria-label="Footer" id="footer-nav">
+          <a href="https://www.bocra.org.bw/">bocra.org.bw</a>
+          <a href="/portal/dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

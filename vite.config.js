@@ -11,6 +11,14 @@ export default defineConfig({
     transformer: 'lightningcss',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api': {
+        target: process.env.VITE_API_PROXY_TARGET || 'http://localhost:8100',
+        changeOrigin: true,
+      },
+    },
+  },
   resolve: {
     alias: { '@': resolve(__dirname, 'src') },
   },
